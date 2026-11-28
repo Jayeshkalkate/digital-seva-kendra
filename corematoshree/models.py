@@ -130,6 +130,10 @@ class Appointment(models.Model):
     full_name = models.CharField("Full Name", max_length=150, db_index=True)
     phone = models.CharField("Phone", max_length=15, validators=[phone_validator], db_index=True)
     email = models.EmailField("Email", blank=True, db_index=True)
+    notification_consent = models.BooleanField(
+        "Allow SMS/WhatsApp updates", default=False,
+        help_text="Customer opted in to appointment updates and reminders.",
+    )
     service = models.ForeignKey(
         Service,
         on_delete=models.CASCADE,
@@ -146,6 +150,7 @@ class Appointment(models.Model):
         db_index=True,
     )
     created_at = models.DateTimeField("Created At", auto_now_add=True, db_index=True)
+    updated_at = models.DateTimeField("Updated At", auto_now=True, db_index=True)
 
     class Meta:
         ordering = ["-created_at"]
@@ -175,6 +180,12 @@ class Appointment(models.Model):
                 raise ValidationError(
                     {"appointment_time": "Appointment time must be between 09:00 AM and 05:00 PM."}
                 )
+            if self.appointment_time.minute % 15 or self.appointment_time.second or self.appointment_time.microsecond:
+                raise ValidationError(
+                    {"appointment_time": "Please choose a 15-minute appointment slot."}
+                )
+        if self.appointment_date == timezone.localdate() and self.appointment_time and self.appointment_time <= timezone.localtime().time().replace(second=0, microsecond=0):
+            raise ValidationError({"appointment_time": "Please choose a future time for today's appointment."})
 
     def __str__(self):
         return f"{self.full_name} - {self.service.name}"
@@ -564,6 +575,10 @@ class Application(models.Model):
     )
     full_name = models.CharField("Full Name", max_length=150, db_index=True)
     phone = models.CharField("Phone", max_length=15, validators=[phone_validator], db_index=True)
+    notification_consent = models.BooleanField(
+        "Allow SMS/WhatsApp updates", default=False,
+        help_text="Customer opted in to application status updates and reminders.",
+    )
     email = models.EmailField("Email", db_index=True)
     address = models.TextField("Address")
     extra_data = models.JSONField("Extra Data", blank=True, null=True)
@@ -920,3 +935,56 @@ class RateLimitBucket(models.Model):
 
     def __str__(self):
         return f"Rate-limit bucket ({self.key[:10]}…)"
+
+
+class CustomerDocument(models.Model):
+    """Private customer document locker, separate from an application upload."""
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="locker_documents")
+    title = models.CharField(max_length=180)
+    category = models.CharField(max_length=80, blank=True)
+    file = models.FileField(upload_to="customer-locker/%Y/%m/%d/", storage=EncryptedDocumentStorage())
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["user", "category", "created_at"], name="locker_user_cat_date_idx")]
+
+    def __str__(self):
+        return f"{self.title} ({self.user_id})"
+
+
+class FormCompletionMetric(models.Model):
+    """Anonymous-friendly instrumentation for manual-vs-OCR application completion time."""
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    service = models.ForeignKey(Service, on_delete=models.SET_NULL, null=True, blank=True)
+    elapsed_seconds = models.PositiveIntegerField()
+    used_ocr = models.BooleanField(default=False, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["used_ocr", "created_at"], name="form_metric_ocr_date_idx")]
+
+
+class NotificationDispatchLog(models.Model):
+    """Idempotency log for automated SMS/WhatsApp messages and reminders."""
+    key = models.CharField(max_length=190, unique=True)
+    channel = models.CharField(max_length=20, blank=True)
+    status = models.CharField(max_length=20, default="pending")
+    provider_message_id = models.CharField(max_length=120, blank=True)
+    error = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+
+class JobFeedSnapshot(models.Model):
+    """Last scheduled external job-feed scrape, shared across web and cron processes."""
+    payload = models.JSONField(default=list, blank=True)
+    fetched_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Job feed snapshot"
+        verbose_name_plural = "Job feed snapshots"

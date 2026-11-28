@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Receipt Verification | Matoshree Cyber{% endblock %}
+{% block content %}
+<section class="container" style="max-width:760px;padding:4rem 1rem;">
+  {% if valid %}
+    <div class="alert alert-success"><h1><i class="fas fa-shield-check"></i> Receipt Verified</h1><p>This receipt is valid in the Matoshree Cyber records.</p></div>
+    <div class="card p-4"><p><strong>Receipt:</strong> {{ application.receipt_number }}</p><p><strong>Application:</strong> {{ application.application_number }}</p><p><strong>Service:</strong> {{ application.service.name }}</p><p><strong>Payment status:</strong> {{ application.get_payment_status_display }}</p><p><strong>Verified record:</strong> {{ application.payment_date|date:"d M Y, h:i A" }}</p></div>
+  {% else %}<div class="alert alert-danger"><h1>Receipt could not be verified</h1><p>The QR code is invalid, expired or does not match a paid receipt.</p></div>{% endif %}
+</section>
+{% endblock %}

@@ -675,8 +675,18 @@
         <hr />
 
         <!-- Form with submit handling -->
+        <p><a href="{% url 'document_checklist' %}?service={{ service.id }}"><i class="fas fa-clipboard-check"></i> Check which documents you already have</a> · <a href="{% url 'document_locker' %}"><i class="fas fa-vault"></i> My document locker</a></p>
         <form method="post" enctype="multipart/form-data" novalidate onsubmit="disableSubmitButton(this)">
           {% csrf_token %}
+          <div class="alert alert-info" id="ocrAssistant" style="margin-bottom:1.25rem;">
+            <strong><i class="fas fa-wand-magic-sparkles"></i> Smart form assistant (OCR)</strong>
+            <p class="mb-2">Upload a clear ID/address document to suggest your name, phone, email and address. Review every field before submitting.</p>
+            <div style="display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;">
+              <input type="file" id="ocrDocument" accept=".pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp" class="form-control" style="max-width:360px;">
+              <button type="button" id="ocrRunButton" class="btn btn-outline-info"><i class="fas fa-file-search"></i> Read document</button>
+            </div>
+            <small id="ocrMessage" aria-live="polite">OCR runs on this server; extracted text is not saved.</small>
+          </div>
 
           <!-- Personal Details -->
           <h5>Personal Details</h5>
@@ -711,6 +721,11 @@
             {% if form.address.errors %}
             <div class="text-danger">{{ form.address.errors }}</div>
             {% endif %}
+          </div>
+
+          <div class="form-check my-3">
+            {{ form.notification_consent }}
+            <label class="form-check-label" for="{{ form.notification_consent.id_for_label }}">{{ form.notification_consent.label }}</label>
           </div>
 
           <hr />
@@ -784,6 +799,30 @@
       // Return true to allow the form to submit
       return true;
     };
+
+    // ---- OCR assistant: suggestions are inserted into editable form fields ----
+    var ocrButton = document.getElementById('ocrRunButton');
+    if (ocrButton) {
+      ocrButton.addEventListener('click', async function () {
+        var fileInput = document.getElementById('ocrDocument');
+        var message = document.getElementById('ocrMessage');
+        if (!fileInput.files || !fileInput.files[0]) { message.textContent = 'Choose a document first.'; return; }
+        var data = new FormData(); data.append('document', fileInput.files[0]); data.append('service_id', '{{ service.id }}');
+        var csrf = document.querySelector('[name=csrfmiddlewaretoken]');
+        ocrButton.disabled = true; message.textContent = 'Reading document…';
+        try {
+          var response = await fetch('{% url "ocr_prefill" %}', { method: 'POST', body: data, headers: csrf ? {'X-CSRFToken': csrf.value} : {} });
+          var result = await response.json();
+          if (!response.ok || !result.ok) throw new Error(result.error || 'OCR could not read this file.');
+          Object.entries(result.fields || {}).forEach(function(entry) {
+            var field = document.getElementById('id_' + entry[0]);
+            if (field && entry[1]) { field.value = entry[1]; field.dispatchEvent(new Event('input', {bubbles:true})); }
+          });
+          message.textContent = 'Suggestions added. Please verify all details before submitting.';
+        } catch (error) { message.textContent = error.message; }
+        finally { ocrButton.disabled = false; }
+      });
+    }
 
     // ---- Client-side validation for phone (only digits, 10-15) ----
     var phoneField = document.querySelector('input[name="phone"]');

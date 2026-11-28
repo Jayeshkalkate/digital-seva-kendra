@@ -1131,9 +1131,12 @@
                             <ul class="dropdown-menu" role="menu">
                                 <li role="none"><a href="{% url 'profile' %}" role="menuitem"><i class="fas fa-user" aria-hidden="true"></i> Profile</a></li>
                                 <li role="none"><a href="{% url 'my_applications' %}" role="menuitem"><i class="fas fa-file-alt" aria-hidden="true"></i> My Applications</a></li>
+                                <li role="none"><a href="{% url 'document_checklist' %}" role="menuitem"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Document Checklist</a></li>
+                                <li role="none"><a href="{% url 'document_locker' %}" role="menuitem"><i class="fas fa-vault" aria-hidden="true"></i> Document Locker</a></li>
                                 <li role="none"><a href="{% url 'notifications' %}" role="menuitem"><i class="fas fa-bell" aria-hidden="true"></i> Notifications</a></li>
                                 {% if user.role == 'admin' or user.role == 'superadmin' %}
                                     <li role="none"><a href="{% url 'admin_dashboard' %}" role="menuitem"><i class="fas fa-tachometer-alt" aria-hidden="true"></i> Admin Dashboard</a></li>
+                                    <li role="none"><a href="{% url 'form_efficiency_report' %}" role="menuitem"><i class="fas fa-stopwatch" aria-hidden="true"></i> Form Efficiency</a></li>
                                 {% endif %}
                                 {% if user.role == 'superadmin' %}
                                     <li role="none"><a href="{% url 'superadmin_dashboard' %}" role="menuitem"><i class="fas fa-crown" aria-hidden="true"></i> Super Admin</a></li>

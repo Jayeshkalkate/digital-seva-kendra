@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: matoshree
+      POSTGRES_USER: matoshree
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-matoshree-local-only}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U matoshree -d matoshree"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://matoshree:${POSTGRES_PASSWORD:-matoshree-local-only}@db:5432/matoshree
+      DB_SSL: "False"
+      ALLOWED_HOSTS: "localhost,127.0.0.1,web"
+      DEBUG: "True"
+      SECRET_KEY: ${SECRET_KEY:-local-docker-development-only-change-me}
+    ports:
+      - "8000:8000"
+    volumes:
+      - media_data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  media_data:

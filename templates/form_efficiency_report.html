@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Form Completion Metrics | Matoshree Cyber{% endblock %}
+{% block content %}
+<section class="container" style="max-width:900px;padding:3rem 1rem;">
+  <h1>Application Form Efficiency</h1><p>Instrumented elapsed time from opening the service form to successful submission.</p>
+  <div class="row g-3">
+    <div class="col-md-6"><div class="card p-4 h-100"><h2>Manual entry</h2><p class="display-5">{% if summary.manual.average_seconds %}{{ summary.manual.average_seconds }}s{% else %}—{% endif %}</p><p class="text-muted">Average across {{ summary.manual.count }} measured submissions.</p></div></div>
+    <div class="col-md-6"><div class="card p-4 h-100"><h2>OCR-assisted</h2><p class="display-5">{% if summary.ocr.average_seconds %}{{ summary.ocr.average_seconds }}s{% else %}—{% endif %}</p><p class="text-muted">Average across {{ summary.ocr.count }} measured submissions.</p></div></div>
+  </div>
+  {% if comparison %}
+    <div class="alert alert-info mt-3">
+      {% if comparison.faster %}
+        <strong>Observed average time saved:</strong> {{ comparison.seconds }} seconds{% if comparison.percent is not None %} ({{ comparison.percent }}%){% endif %} with OCR assistance.
+      {% else %}
+        <strong>Observed difference:</strong> OCR-assisted submissions took {{ comparison.seconds }} seconds{% if comparison.percent is not None %} ({{ comparison.percent }}%){% endif %} longer on average.
+      {% endif %}
+      Based on the currently recorded submissions only.
+    </div>
+  {% endif %}
+  <p class="small text-muted mt-3">These are measured application-session times, not a controlled study. Collect enough submissions in both groups before publishing a before/after claim.</p>
+</section>
+{% endblock %}

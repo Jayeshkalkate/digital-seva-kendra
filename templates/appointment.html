@@ -675,6 +675,7 @@
           <span class="required-star">*</span>
         </label>
         {{ form.appointment_time }}
+        <div id="slotAvailability" class="helper-text" aria-live="polite">Choose a date to load the available appointment slots.</div>
         <span class="helper-text">
           <i class="fas fa-info-circle"></i>
           Available slots: 9:00 AM – 5:00 PM (15‑minute intervals)
@@ -686,6 +687,11 @@
         {% if form.appointment_time.errors %}
         <div class="error-message">{{ form.appointment_time.errors }}</div>
         {% endif %}
+      </div>
+
+      <div class="form-group form-check mt-3">
+        {{ form.notification_consent }}
+        <label class="form-check-label" for="{{ form.notification_consent.id_for_label }}">{{ form.notification_consent.label }}</label>
       </div>
 
       <!-- Message -->
@@ -747,6 +753,24 @@
       dateInput.min = year + "-" + month + "-" + day;
     }
     setMinDate();
+
+    // Calendar availability: show booked slots before the customer submits.
+    var bookedSlots = [];
+    async function refreshAvailableSlots() {
+      if (!dateInput.value) return;
+      var info = document.getElementById('slotAvailability');
+      if (info) info.textContent = 'Checking available slots…';
+      try {
+        var response = await fetch('/appointment/available-slots/?date=' + encodeURIComponent(dateInput.value));
+        var data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || 'Availability could not be loaded.');
+        bookedSlots = data.slots.filter(function (slot) { return !slot.available; }).map(function (slot) { return slot.time; });
+        var available = data.slots.filter(function (slot) { return slot.available; }).map(function (slot) { return slot.time; });
+        if (info) info.textContent = available.length ? ('Available: ' + available.join(', ') + (bookedSlots.length ? ' · Already booked: ' + bookedSlots.join(', ') : '')) : 'No slots are available on this date. Please choose another date.';
+      } catch (error) { bookedSlots = []; if (info) info.textContent = error.message; }
+    }
+    dateInput.addEventListener('change', refreshAvailableSlots);
+    if (dateInput.value) refreshAvailableSlots();
 
     // ---- Restrict time to 09:00 – 17:00, 15‑min steps ----
     function setTimeConstraints() {
@@ -820,7 +844,7 @@
         var totalMinutes = hours * 60 + minutes;
         var minMinutes = 9 * 60; // 09:00
         var maxMinutes = 17 * 60; // 17:00
-        if (totalMinutes < minMinutes || totalMinutes > maxMinutes) {
+        if (totalMinutes < minMinutes || totalMinutes > maxMinutes || bookedSlots.indexOf(timeInput.value) !== -1) {
           setError(timeGroup);
           isValid = false;
         }

@@ -1,16 +1,10 @@
 services:
   - type: web
     name: matoshree-cyber
-    runtime: python
+    runtime: docker
     plan: free
     region: oregon
-    buildCommand: |
-      pip install --upgrade pip
-      pip install setuptools wheel
-      pip install -r requirements.txt
-      python manage.py migrate --noinput
-      python manage.py collectstatic --noinput
-    startCommand: gunicorn Matoshree.wsgi:application --workers 2 --timeout 60
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /healthz/
     envVars:
       - key: DATABASE_URL
@@ -53,6 +47,20 @@ services:
         value: "https://matoshree-cyber.onrender.com/auth/google/callback/"
       - key: FILE_ENCRYPTION_KEY
         sync: false
+      - key: FAST2SMS_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_SMS_FROM
+        sync: false
+      - key: TWILIO_WHATSAPP_FROM
+        sync: false
+      - key: NOTIFICATION_CHANNEL
+        value: "sms"
+      - key: TESSERACT_LANG
+        value: "eng+mar"
       - key: PAYMENT_GATEWAY
         value: "manual"
       - key: RAZORPAY_KEY_ID
@@ -83,3 +91,44 @@ services:
         value: noindex
 
 # Use a free external PostgreSQL provider such as Supabase. Set DATABASE_URL in the Render dashboard.
+
+  # Scheduled worker: refresh the shared job feed and send idempotent reminders.
+  # Render Cron is billed separately from the web service (see README).
+  - type: cron
+    name: matoshree-cyber-scheduled-tasks
+    runtime: python
+    plan: starter
+    region: oregon
+    schedule: "0 */6 * * *"
+    buildCommand: |
+      pip install --upgrade pip
+      pip install setuptools wheel
+      pip install -r requirements.txt
+    startCommand: python manage.py run_scheduled_tasks
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "matoshree-cyber.onrender.com,localhost,127.0.0.1"
+      - key: DB_SSL
+        value: "True"
+      - key: BASE_URL
+        value: "https://matoshree-cyber.onrender.com"
+      - key: FAST2SMS_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_SMS_FROM
+        sync: false
+      - key: TWILIO_WHATSAPP_FROM
+        sync: false
+      - key: NOTIFICATION_CHANNEL
+        value: "sms"

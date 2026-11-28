@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Document Checklist | Matoshree Cyber{% endblock %}
+{% block content %}
+<section class="container" style="max-width:980px;padding:3rem 1rem;">
+  <h1><i class="fas fa-clipboard-check"></i> Document Checklist Assistant</h1>
+  <p>Choose a service to see its required documents. When signed in, we also compare the requirements with documents in your private locker.</p>
+  <form method="get" class="card p-3 mb-4">
+    <label for="service">Select a service</label>
+    <select class="form-control" id="service" name="service" required>
+      <option value="">Choose service</option>
+      {% for item in services %}<option value="{{ item.id }}" {% if selected_service.id == item.id %}selected{% endif %}>{{ item.name }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-primary mt-3" type="submit">Check documents</button>
+  </form>
+  {% if selected_service %}
+    <h2>{{ selected_service.name }}</h2>
+    {% if checklist.items %}
+      <div class="list-group">
+      {% for item in checklist.items %}
+        <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span>{{ item.name }}</span>
+          {% if item.available %}<span class="badge badge-success">In your locker</span>{% else %}<span class="badge badge-warning">Missing{% if not user.is_authenticated %} – sign in to compare your locker{% endif %}</span>{% endif %}
+        </div>
+      {% endfor %}
+      </div>
+      {% if checklist.missing %}<p class="mt-3"><strong>Still needed:</strong> {{ checklist.missing|join:", " }}</p>{% else %}<div class="alert alert-success mt-3">All listed documents appear to be available in your locker. Confirm the latest version before applying.</div>{% endif %}
+    {% else %}<div class="alert alert-info">No required documents have been configured for this service yet. Contact the center before submitting.</div>{% endif %}
+    {% if user.is_authenticated %}<a class="btn btn-outline-primary mt-3" href="{% url 'document_locker' %}">Open my document locker</a>{% else %}<a class="btn btn-outline-primary mt-3" href="{% url 'login' %}">Sign in to compare your documents</a>{% endif %}
+  {% endif %}
+</section>
+{% endblock %}

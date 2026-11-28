@@ -78,6 +78,12 @@ class ContactForm(forms.ModelForm):
 
 
 class AppointmentForm(forms.ModelForm):
+    notification_consent = forms.BooleanField(
+        required=False,
+        label="I agree to receive appointment updates and reminders by SMS/WhatsApp.",
+        widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
+    )
+
     def clean(self):
         cleaned_data = super().clean()
         appointment_date = cleaned_data.get('appointment_date')
@@ -89,6 +95,10 @@ class AppointmentForm(forms.ModelForm):
             minutes = appointment_time.hour * 60 + appointment_time.minute
             if minutes < 9 * 60 or minutes > 17 * 60:
                 raise forms.ValidationError("Appointment time must be between 09:00 AM and 05:00 PM.")
+            if appointment_time.minute % 15 or appointment_time.second or appointment_time.microsecond:
+                raise forms.ValidationError("Please choose a 15-minute appointment slot.")
+        if appointment_date == timezone.localdate() and appointment_time and appointment_time <= timezone.localtime().time().replace(second=0, microsecond=0):
+            raise forms.ValidationError("Please choose a future time for today's appointment.")
         if appointment_date and appointment_time:
             from .models import Appointment
             conflict = Appointment.objects.filter(
@@ -106,7 +116,7 @@ class AppointmentForm(forms.ModelForm):
         model = Appointment
         fields = (
             "full_name", "phone", "email", "service",
-            "appointment_date", "appointment_time", "message",
+            "appointment_date", "appointment_time", "message", "notification_consent",
         )
         widgets = {
             "full_name": forms.TextInput(attrs={"class": "form-control", "placeholder": "Full Name"}),
@@ -186,6 +196,9 @@ class GovernmentSchemeForm(forms.ModelForm):
         }
         
 class AppointmentFormDashboard(AppointmentForm):
+    # Staff edits scheduling/status fields only; never toggle customer messaging consent.
+    notification_consent = None
+
     class Meta:
         model = Appointment
         fields = (
@@ -249,6 +262,11 @@ class BusinessInfoForm(forms.ModelForm):
 # Application & Document Forms
 # ==========================
 class ApplicationForm(forms.ModelForm):
+    notification_consent = forms.BooleanField(
+        required=False,
+        label="I agree to receive application status updates and reminders by SMS/WhatsApp.",
+        widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
+    )
     extra_data = forms.CharField(
         label="Additional Information",
         required=False,
@@ -258,7 +276,7 @@ class ApplicationForm(forms.ModelForm):
 
     class Meta:
         model = Application
-        fields = ("full_name", "phone", "email", "address", "extra_data")
+        fields = ("full_name", "phone", "email", "address", "extra_data", "notification_consent")
         widgets = {
             "full_name": forms.TextInput(attrs={"class": "form-control", "placeholder": "Full Name"}),
             "phone": forms.TextInput(attrs={"class": "form-control", "placeholder": "Phone Number"}),

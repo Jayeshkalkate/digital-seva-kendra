@@ -26,6 +26,7 @@ from .models import (
     Application,
     DocumentUpload,
     PaymentLog, ApplicationStatusHistory, Notification, AuditLog,
+    CustomerDocument, FormCompletionMetric, NotificationDispatchLog, JobFeedSnapshot,
 )
 
 
@@ -391,3 +392,31 @@ class PaymentLogAdmin(admin.ModelAdmin):
         'application', 'event_type', 'amount',
         'webhook_data', 'ip_address', 'user_agent', 'created_at'
     )
+
+@admin.register(CustomerDocument)
+class CustomerDocumentAdmin(admin.ModelAdmin):
+    list_display = ("title", "user", "category", "created_at")
+    list_filter = ("category", "created_at")
+    search_fields = ("title", "user__username", "user__email")
+    readonly_fields = ("created_at", "updated_at")
+
+
+@admin.register(FormCompletionMetric)
+class FormCompletionMetricAdmin(admin.ModelAdmin):
+    list_display = ("service", "used_ocr", "elapsed_seconds", "created_at")
+    list_filter = ("used_ocr", "service", "created_at")
+    readonly_fields = ("user", "service", "used_ocr", "elapsed_seconds", "created_at")
+
+
+@admin.register(NotificationDispatchLog)
+class NotificationDispatchLogAdmin(admin.ModelAdmin):
+    list_display = ("key", "channel", "status", "created_at")
+    list_filter = ("channel", "status", "created_at")
+    search_fields = ("key", "provider_message_id", "error")
+    readonly_fields = ("key", "channel", "status", "provider_message_id", "error", "created_at")
+
+
+@admin.register(JobFeedSnapshot)
+class JobFeedSnapshotAdmin(admin.ModelAdmin):
+    list_display = ("id", "fetched_at")
+    readonly_fields = ("payload", "fetched_at")

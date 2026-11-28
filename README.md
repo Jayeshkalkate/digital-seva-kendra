@@ -154,3 +154,43 @@ Notes
   (e.g. UptimeRobot, 5-minute interval) pinging `https://matoshree-cyber.onrender.com/healthz/`.
   Render gives 750 free instance hours per workspace per month; one always-on service uses
   about 744, so this only fits if it is your only free web service.
+
+
+## Customer workflow upgrades
+
+### Document checklist and private locker
+
+- `/document-checklist/` lets a customer select a service and see its `RequiredDocument` checklist. Signed-in customers also see which names match their private locker.
+- `/document-locker/` stores customer documents separately from an application, using the existing encrypted document storage backend. Customers can download or remove only their own files.
+- Configure `FILE_ENCRYPTION_KEY` and keep it backed up. Locker files use the same key and encrypted storage approach as existing application uploads.
+
+### OCR application prefill
+
+The application form includes a document assistant that reads JPG/PNG/TIFF/WEBP images and text PDFs; scanned PDFs are rendered via Poppler and read by Tesseract (first three pages). OCR is local to the web container and extracted text is returned to the signed-in customer, not stored. Suggested name, phone, email and address fields are editable and must be reviewed before submission. Deploy with the provided Dockerfile to include `tesseract-ocr` and `poppler-utils`; on a host without those binaries, OCR returns a clear setup message. Optional `TESSERACT_CMD` and `TESSERACT_LANG` configure the engine; the provided Docker image installs English and Marathi language data (`eng+mar`).
+
+### SMS / WhatsApp notifications
+
+Set one supported provider: `FAST2SMS_API_KEY` for SMS in India, or `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_SMS_FROM` for SMS. For WhatsApp, configure `TWILIO_WHATSAPP_FROM` (a Twilio-enabled WhatsApp sender) and set `NOTIFICATION_CHANNEL=whatsapp`. Customers explicitly opt in using an unchecked checkbox on the appointment/application form; scheduled reminders and status changes are not sent without consent. Provider templates/registration, sender verification, destination-country rules, and usage charges remain the operator's responsibility. In particular, proactive WhatsApp messages normally need an approved provider template; configure the appropriate template workflow with your WhatsApp provider before enabling scheduled messages. When no provider is configured, the app records `not_configured` instead of pretending a message was sent. Application status changes, appointment bookings and staff-edited appointment status/time changes can trigger a message. Delivery attempts are logged and use idempotency keys to avoid duplicate reminders.
+
+### Appointment availability
+
+`/appointment/available-slots/?date=YYYY-MM-DD` returns 15-minute slots from 09:00–17:00, with already-booked slots marked unavailable. The booking form refreshes the slot calendar when a date is picked; server-side form validation (including the 15-minute increment) and the database uniqueness constraint remain authoritative. Appointment bookings and staff edits to status/date/time can trigger notifications.
+
+### QR-verifiable receipts
+
+Paid receipt PDFs now include a signed QR verification URL. `/receipt/verify/<token>/` checks the signature, receipt number, payment state and application record; it does not expose customer phone/email/address.
+
+### Scheduled job feed and reminders
+
+Run `python manage.py refresh_job_feed` to scrape external job sources and persist the result in `JobFeedSnapshot`. The web app reads that shared PostgreSQL snapshot, so web and cron processes do not depend on separate in-memory caches. Run `python manage.py send_pending_reminders` for stale pending applications and next-day appointments. Pending applications are reminded at most once per ISO week while they remain in the same status; appointment reminders are keyed to each appointment date. `python manage.py run_scheduled_tasks` runs both jobs independently, so a scrape failure does not suppress customer reminders. The Render Blueprint includes a Cron service scheduled every six hours; Render cron jobs are separately billed and currently have a minimum monthly charge, so remove that service if you prefer another scheduler. See [Render Cron Jobs](https://render.com/docs/cronjobs).
+
+### Form time measurement
+
+The application form records elapsed time from the form GET to a successful submit, grouping submissions by whether the OCR assistant was used. Admins can view `/form-efficiency/`, which reports manual and OCR-assisted averages and an observed time difference when both groups contain data. Use a sufficiently large, representative sample and compare manual vs OCR-assisted averages; the instrumentation is not a controlled experiment and should not be presented as causal proof until evaluated.
+
+### CI and Docker
+
+- `Dockerfile` installs PostgreSQL client build tools, Tesseract and Poppler, then runs migrations, collects static assets and starts Gunicorn.
+- `docker-compose.yml` starts Django with PostgreSQL and persistent media volumes. Copy `.env.example` to `.env` before running `docker compose up --build`.
+- `.github/workflows/ci.yml` compiles Python, runs Django checks, checks for migration drift, and runs the test suite on push and pull request.
+- `corematoshree/views/` now splits the former monolithic `views.py` into authentication, public, dashboard, applications, payments, reports, system and shared helper modules. `corematoshree.views` re-exports them to keep the URL configuration stable.
