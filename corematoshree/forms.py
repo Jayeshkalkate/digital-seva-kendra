@@ -80,7 +80,7 @@ class ContactForm(forms.ModelForm):
 class AppointmentForm(forms.ModelForm):
     notification_consent = forms.BooleanField(
         required=False,
-        label="I agree to receive appointment updates and reminders by SMS/WhatsApp.",
+        label="I agree to receive appointment updates and reminders by SMS.",
         widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
     )
 
@@ -264,7 +264,7 @@ class BusinessInfoForm(forms.ModelForm):
 class ApplicationForm(forms.ModelForm):
     notification_consent = forms.BooleanField(
         required=False,
-        label="I agree to receive application status updates and reminders by SMS/WhatsApp.",
+        label="I agree to receive application status updates and reminders by SMS.",
         widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
     )
     extra_data = forms.CharField(

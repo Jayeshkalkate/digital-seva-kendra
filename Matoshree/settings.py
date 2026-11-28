@@ -144,13 +144,8 @@ else:
 
 GST_RATE = config('GST_RATE', default=0.18, cast=float)
 
-# Optional customer communications and OCR settings. Providers are disabled until configured.
-TWILIO_ACCOUNT_SID = config('TWILIO_ACCOUNT_SID', default='')
-TWILIO_AUTH_TOKEN = config('TWILIO_AUTH_TOKEN', default='')
-TWILIO_SMS_FROM = config('TWILIO_SMS_FROM', default='')
-TWILIO_WHATSAPP_FROM = config('TWILIO_WHATSAPP_FROM', default='')
+# Automated customer SMS uses Fast2SMS only. WhatsApp links on public pages are manual contact links.
 FAST2SMS_API_KEY = config('FAST2SMS_API_KEY', default='')
-NOTIFICATION_CHANNEL = config('NOTIFICATION_CHANNEL', default='sms')
 TESSERACT_CMD = config('TESSERACT_CMD', default='')
 TESSERACT_LANG = config('TESSERACT_LANG', default='eng+mar')
 

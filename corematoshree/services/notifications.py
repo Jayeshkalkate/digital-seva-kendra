@@ -1,7 +1,10 @@
-"""SMS/WhatsApp delivery helpers. Providers remain optional and are enabled by env vars."""
+"""Customer SMS notifications delivered through Fast2SMS only.
+
+WhatsApp remains available as a user-initiated contact link on public pages; the
+application does not send automated WhatsApp messages or depend on Twilio.
+"""
 import logging
 import re
-from urllib.parse import urljoin
 
 import requests
 from django.conf import settings
@@ -24,33 +27,23 @@ def normalize_indian_phone(value):
     return ""
 
 
-def _send_twilio(phone, body, whatsapp=False):
-    sid = getattr(settings, "TWILIO_ACCOUNT_SID", "")
-    token = getattr(settings, "TWILIO_AUTH_TOKEN", "")
-    sender = getattr(settings, "TWILIO_WHATSAPP_FROM" if whatsapp else "TWILIO_SMS_FROM", "")
-    if not (sid and token and sender):
-        return None
-    recipient = f"whatsapp:{phone}" if whatsapp else phone
-    sender = sender if sender.startswith("whatsapp:") or not whatsapp else f"whatsapp:{sender}"
-    response = requests.post(
-        f"https://api.twilio.com/2010-04-01/Accounts/{sid}/Messages.json",
-        data={"From": sender, "To": recipient, "Body": body},
-        auth=(sid, token), timeout=15,
-    )
-    response.raise_for_status()
-    payload = response.json()
-    return payload.get("sid", "")
-
-
 def _send_fast2sms(phone, body):
+    """Send one SMS through Fast2SMS Quick SMS API (route=q)."""
     api_key = getattr(settings, "FAST2SMS_API_KEY", "")
     if not api_key:
         return None
+
     digits = phone.lstrip("+")
     response = requests.post(
         "https://www.fast2sms.com/dev/bulkV2",
         headers={"authorization": api_key, "Content-Type": "application/json"},
-        json={"route": "q", "message": body[:900], "language": "english", "flash": 0, "numbers": digits[-10:]},
+        json={
+            "route": "q",
+            "message": body[:900],
+            "language": "english",
+            "flash": 0,
+            "numbers": digits[-10:],
+        },
         timeout=15,
     )
     response.raise_for_status()
@@ -60,15 +53,16 @@ def _send_fast2sms(phone, body):
     return str(payload.get("request_id", ""))
 
 
-def send_customer_message(phone, body, *, idempotency_key, prefer_whatsapp=False):
-    """Send via configured WhatsApp/SMS provider and persist idempotent delivery status.
+def send_customer_message(phone, body, *, idempotency_key):
+    """Send an opted-in customer SMS via Fast2SMS and persist its delivery attempt.
 
-    This intentionally never falls back to a fake successful delivery. If provider credentials
-    are absent, a pending/failed log is written and the caller can still continue the workflow.
+    No Twilio or WhatsApp API fallback is used. If Fast2SMS is not configured,
+    the dispatch is marked not_configured rather than pretending it was sent.
     """
     normalized = normalize_indian_phone(phone)
     if not normalized:
         return False
+
     try:
         log, created = NotificationDispatchLog.objects.get_or_create(
             key=idempotency_key,
@@ -77,36 +71,31 @@ def send_customer_message(phone, body, *, idempotency_key, prefer_whatsapp=False
     except IntegrityError:
         log = NotificationDispatchLog.objects.get(key=idempotency_key)
         created = False
+
     if not created and log.status == "sent":
         return True
 
     try:
-        message_id = None
-        if prefer_whatsapp and getattr(settings, "TWILIO_WHATSAPP_FROM", ""):
-            message_id = _send_twilio(normalized, body, whatsapp=True)
-            channel = "whatsapp"
-        elif getattr(settings, "FAST2SMS_API_KEY", ""):
-            message_id = _send_fast2sms(normalized, body)
-            channel = "sms"
-        else:
-            message_id = _send_twilio(normalized, body, whatsapp=False)
-            channel = "sms"
+        message_id = _send_fast2sms(normalized, body)
         if message_id is None:
             log.status = "not_configured"
-            log.error = "No SMS/WhatsApp provider credentials configured."
-            log.save(update_fields=["status", "error"])
+            log.channel = "sms"
+            log.error = "FAST2SMS_API_KEY is not configured."
+            log.save(update_fields=["status", "channel", "error"])
             return False
-        log.channel = channel
+
+        log.channel = "sms"
         log.status = "sent"
         log.provider_message_id = str(message_id)
         log.error = ""
         log.save(update_fields=["channel", "status", "provider_message_id", "error"])
         return True
-    except Exception as exc:  # noqa: BLE001 - do not break the underlying application flow
-        logger.exception("Customer notification delivery failed")
+    except Exception as exc:  # noqa: BLE001 - notification failure must not break customer workflows
+        logger.exception("Fast2SMS customer notification failed")
+        log.channel = "sms"
         log.status = "failed"
         log.error = str(exc)[:2000]
-        log.save(update_fields=["status", "error"])
+        log.save(update_fields=["channel", "status", "error"])
         return False
 
 
@@ -119,19 +108,14 @@ def notify_application_status(application, old_status, new_status):
         f"Track: {getattr(settings, 'BASE_URL', '').rstrip('/')}/track-application/"
     )
     return send_customer_message(
-        application.phone, body,
+        application.phone,
+        body,
         idempotency_key=f"app-status:{application.pk}:{new_status}:{application.updated_at.isoformat()}",
-        prefer_whatsapp=getattr(settings, "NOTIFICATION_CHANNEL", "sms").lower() == "whatsapp",
     )
 
 
-
 def notify_appointment_update(appointment, previous_status=None, *, event="updated"):
-    """Notify an opted-in customer when an appointment is booked or changed.
-
-    The model's auto-updated timestamp makes the dispatch key unique per saved edit,
-    while still preventing the scheduled job from repeating the same notification.
-    """
+    """Send an SMS to an opted-in customer when an appointment is booked or changed."""
     if not getattr(appointment, "notification_consent", False):
         return False
     if event == "booked":
@@ -146,7 +130,7 @@ def notify_appointment_update(appointment, previous_status=None, *, event="updat
         f"Time: {appointment.appointment_time:%I:%M %p}. Status: {appointment.status}."
     )
     return send_customer_message(
-        appointment.phone, body,
+        appointment.phone,
+        body,
         idempotency_key=f"appointment-update:{appointment.pk}:{appointment.updated_at.isoformat()}",
-        prefer_whatsapp=getattr(settings, "NOTIFICATION_CHANNEL", "sms").lower() == "whatsapp",
     )

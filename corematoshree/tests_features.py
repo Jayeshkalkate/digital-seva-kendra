@@ -71,10 +71,7 @@ class AppointmentSlotApiTests(TestCase):
         self.assertIn("15-minute", str(form.errors))
 
 
-    @override_settings(
-        FAST2SMS_API_KEY="", TWILIO_ACCOUNT_SID="", TWILIO_AUTH_TOKEN="",
-        TWILIO_SMS_FROM="", TWILIO_WHATSAPP_FROM="", NOTIFICATION_CHANNEL="sms",
-    )
+    @override_settings(FAST2SMS_API_KEY="")
     def test_appointment_notification_is_recorded_without_faking_delivery(self):
         appointment = Appointment.objects.create(
             full_name="Test Customer", phone="9876543210", email="customer@example.com",
@@ -87,6 +84,33 @@ class AppointmentSlotApiTests(TestCase):
             key=f"appointment-update:{appointment.pk}:{appointment.updated_at.isoformat()}"
         )
         self.assertEqual(dispatch.status, "not_configured")
+
+    @override_settings(FAST2SMS_API_KEY="test-fast2sms-key")
+    def test_opted_in_appointment_notification_uses_fast2sms_only(self):
+        from unittest.mock import Mock, patch
+        appointment = Appointment.objects.create(
+            full_name="SMS Customer", phone="9876543210", email="customer@example.com",
+            service=self.service, appointment_date=self.day, appointment_time=time(10, 30),
+            status="Pending", notification_consent=True,
+        )
+        response = Mock()
+        response.json.return_value = {"return": True, "request_id": "fast2sms-test-123"}
+        response.raise_for_status.return_value = None
+        with patch("corematoshree.services.notifications.requests.post", return_value=response) as post:
+            sent = notify_appointment_update(appointment, event="booked")
+
+        self.assertTrue(sent)
+        post.assert_called_once()
+        args, kwargs = post.call_args
+        self.assertEqual(args[0], "https://www.fast2sms.com/dev/bulkV2")
+        self.assertEqual(kwargs["headers"]["authorization"], "test-fast2sms-key")
+        self.assertEqual(kwargs["json"]["route"], "q")
+        self.assertEqual(kwargs["json"]["numbers"], "9876543210")
+        dispatch = NotificationDispatchLog.objects.get(
+            key=f"appointment-update:{appointment.pk}:{appointment.updated_at.isoformat()}"
+        )
+        self.assertEqual(dispatch.channel, "sms")
+        self.assertEqual(dispatch.status, "sent")
 
     def test_appointment_notifications_are_skipped_without_opt_in(self):
         appointment = Appointment.objects.create(

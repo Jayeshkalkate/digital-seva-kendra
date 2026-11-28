@@ -131,8 +131,8 @@ class Appointment(models.Model):
     phone = models.CharField("Phone", max_length=15, validators=[phone_validator], db_index=True)
     email = models.EmailField("Email", blank=True, db_index=True)
     notification_consent = models.BooleanField(
-        "Allow SMS/WhatsApp updates", default=False,
-        help_text="Customer opted in to appointment updates and reminders.",
+        "Allow SMS updates", default=False,
+        help_text="Customer opted in to appointment updates and reminders by SMS.",
     )
     service = models.ForeignKey(
         Service,
@@ -576,8 +576,8 @@ class Application(models.Model):
     full_name = models.CharField("Full Name", max_length=150, db_index=True)
     phone = models.CharField("Phone", max_length=15, validators=[phone_validator], db_index=True)
     notification_consent = models.BooleanField(
-        "Allow SMS/WhatsApp updates", default=False,
-        help_text="Customer opted in to application status updates and reminders.",
+        "Allow SMS updates", default=False,
+        help_text="Customer opted in to application status updates and reminders by SMS.",
     )
     email = models.EmailField("Email", db_index=True)
     address = models.TextField("Address")
@@ -968,7 +968,7 @@ class FormCompletionMetric(models.Model):
 
 
 class NotificationDispatchLog(models.Model):
-    """Idempotency log for automated SMS/WhatsApp messages and reminders."""
+    """Idempotency log for automated SMS messages and reminders."""
     key = models.CharField(max_length=190, unique=True)
     channel = models.CharField(max_length=20, blank=True)
     status = models.CharField(max_length=20, default="pending")
