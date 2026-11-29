@@ -56,18 +56,18 @@
         border-radius: var(--radius, 12px);
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
         transition: all 0.3s ease;
-        color: var(--text-white, #f0f4ff);
+        color: var(--text-white, #fdf2f6);
         overflow: hidden;
         margin-bottom: 2rem;
     }
 
     .app-detail .card:hover {
         border-color: var(--neon-cyan, #A95012);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2), 0 0 30px rgba(40, 100, 66, 0.06);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2), 0 0 30px rgba(90, 62, 50, 0.06);
     }
 
     .app-detail .card-header {
-        background: rgba(40, 100, 66, 0.05);
+        background: rgba(90, 62, 50, 0.05);
         border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         padding: clamp(0.8rem, 2vw, 1.2rem) clamp(1rem, 2vw, 1.5rem);
         font-weight: 700;
@@ -84,7 +84,7 @@
         padding: 0.2rem 0.8rem;
         border-radius: var(--radius-pill, 50px);
         background: rgba(255, 255, 255, 0.08);
-        color: var(--text-white, #f0f4ff);
+        color: var(--text-white, #fdf2f6);
         border: 1px solid rgba(255, 255, 255, 0.1);
         text-transform: uppercase;
         font-weight: 600;
@@ -92,13 +92,13 @@
         white-space: nowrap;
     }
     .badge-status.pending { border-color: var(--neon-orange, #f97316); color: var(--neon-orange, #f97316); }
-    .badge-status.approved { border-color: var(--neon-green, #22d3ee); color: var(--neon-green, #22d3ee); }
-    .badge-status.rejected { border-color: var(--neon-magenta, #286442); color: var(--neon-magenta, #286442); }
+    .badge-status.approved { border-color: var(--neon-green, #ee7422); color: var(--neon-green, #ee7422); }
+    .badge-status.rejected { border-color: var(--neon-magenta, #5a3e32); color: var(--neon-magenta, #5a3e32); }
     .badge-status.completed { border-color: var(--neon-cyan, #A95012); color: var(--neon-cyan, #A95012); }
     /* Payment status variations */
-    .badge-status.paid { border-color: var(--neon-green, #22d3ee); color: var(--neon-green, #22d3ee); }
+    .badge-status.paid { border-color: var(--neon-green, #ee7422); color: var(--neon-green, #ee7422); }
     .badge-status.pending { border-color: var(--neon-orange, #f97316); color: var(--neon-orange, #f97316); }
-    .badge-status.failed { border-color: var(--neon-magenta, #286442); color: var(--neon-magenta, #286442); }
+    .badge-status.failed { border-color: var(--neon-magenta, #5a3e32); color: var(--neon-magenta, #5a3e32); }
 
     .app-detail .card-body {
         padding: clamp(1rem, 2.5vw, 1.8rem) clamp(1rem, 2.5vw, 2rem);
@@ -115,14 +115,14 @@
 
     .app-detail .detail-row .label {
         font-weight: 600;
-        color: var(--text-muted, #94a3b8);
+        color: var(--text-muted, #bd9d8f);
         width: 160px;
         flex-shrink: 0;
         font-size: clamp(0.85rem, 1vw, 0.95rem);
     }
 
     .app-detail .detail-row .value {
-        color: var(--text-white, #f0f4ff);
+        color: var(--text-white, #fdf2f6);
         word-break: break-word;
         flex: 1;
         font-size: clamp(0.85rem, 1vw, 0.95rem);
@@ -137,7 +137,7 @@
     .app-detail h5 {
         font-size: clamp(1.05rem, 1.3vw, 1.2rem);
         font-weight: 700;
-        color: var(--text-white, #f0f4ff);
+        color: var(--text-white, #fdf2f6);
         margin: 1rem 0 0.5rem 0;
         display: flex;
         align-items: center;
@@ -167,7 +167,7 @@
     .app-detail th {
         text-align: left;
         padding: 0.7rem 1rem;
-        background: rgba(40, 100, 66, 0.04);
+        background: rgba(90, 62, 50, 0.04);
         color: var(--neon-cyan, #A95012);
         font-weight: 600;
         border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -177,7 +177,7 @@
     .app-detail td {
         padding: 0.6rem 1rem;
         border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-        color: var(--text-muted, #94a3b8);
+        color: var(--text-muted, #bd9d8f);
         vertical-align: middle;
         word-break: break-word;
     }
@@ -188,7 +188,7 @@
         transition: all 0.3s ease;
     }
     .app-detail td .file-link:hover {
-        color: var(--neon-magenta, #286442);
+        color: var(--neon-magenta, #5a3e32);
         text-shadow: 0 0 20px rgba(169, 80, 18, 0.2);
     }
 
@@ -221,23 +221,23 @@
     }
     .app-detail .btn-outline-primary:hover {
         background: var(--neon-cyan, #A95012);
-        color: var(--bg-primary, #0a0e1a);
+        color: var(--bg-primary, #170d0e);
     }
 
     .app-detail .btn-outline-success {
         background: transparent;
-        color: var(--neon-green, #22d3ee);
-        border: 1px solid var(--neon-green, #22d3ee);
+        color: var(--neon-green, #ee7422);
+        border: 1px solid var(--neon-green, #ee7422);
     }
     .app-detail .btn-outline-success:hover {
-        background: var(--neon-green, #22d3ee);
-        color: var(--bg-primary, #0a0e1a);
+        background: var(--neon-green, #ee7422);
+        color: var(--bg-primary, #170d0e);
     }
 
     /* ---- Extra data ---- */
     .app-detail .extra-data-pre {
         margin: 0;
-        color: var(--text-muted, #94a3b8);
+        color: var(--text-muted, #bd9d8f);
         background: rgba(255, 255, 255, 0.04);
         padding: 0.4rem 0.8rem;
         border-radius: var(--radius-sm, 8px);
@@ -281,14 +281,14 @@
     }
 
     .app-detail .payment-section .payment-done {
-        background: rgba(34, 211, 238, 0.05);
+        background: rgba(238, 116, 34, 0.05);
         border-radius: var(--radius-sm, 8px);
         padding: 1rem 1.2rem;
-        border: 1px solid rgba(34, 211, 238, 0.15);
+        border: 1px solid rgba(238, 116, 34, 0.15);
     }
 
     .app-detail .payment-section .payment-done i {
-        color: var(--neon-green, #22d3ee);
+        color: var(--neon-green, #ee7422);
         margin-right: 0.4rem;
     }
 
@@ -297,8 +297,8 @@
         align-items: center;
         gap: 0.4rem;
         padding: 0.5rem 1.5rem;
-        background: var(--neon-green, #22d3ee);
-        color: var(--bg-primary, #0a0e1a);
+        background: var(--neon-green, #ee7422);
+        color: var(--bg-primary, #170d0e);
         border: none;
         border-radius: var(--radius-sm, 8px);
         font-weight: 700;
@@ -314,7 +314,7 @@
     }
     .app-detail .payment-section .btn-success:hover {
         transform: translateY(-2px);
-        box-shadow: 0 0 30px rgba(34, 211, 238, 0.3);
+        box-shadow: 0 0 30px rgba(238, 116, 34, 0.3);
     }
 
     .app-detail .payment-section .btn-primary {
@@ -322,8 +322,8 @@
         align-items: center;
         gap: 0.4rem;
         padding: 0.5rem 1.5rem;
-        background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #0ea5e9));
-        color: var(--bg-primary, #0a0e1a);
+        background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #e9660e));
+        color: var(--bg-primary, #170d0e);
         border: none;
         border-radius: var(--radius-sm, 8px);
         font-weight: 700;
@@ -336,22 +336,22 @@
         min-width: 44px;
         justify-content: center;
         text-decoration: none;
-        box-shadow: 0 0 24px rgba(40, 100, 66, 0.15);
+        box-shadow: 0 0 24px rgba(90, 62, 50, 0.15);
     }
     .app-detail .payment-section .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 0 40px rgba(40, 100, 66, 0.3);
+        box-shadow: 0 0 40px rgba(90, 62, 50, 0.3);
     }
 
     .app-detail .payment-section .text-muted {
         font-size: clamp(0.75rem, 0.8vw, 0.85rem);
-        color: var(--text-dim, #5c6a8c);
+        color: var(--text-dim, #936855);
         margin-top: 0.5rem;
     }
     .app-detail .payment-section .help-text {
         display: block;
         font-size: clamp(0.7rem, 0.8vw, 0.8rem);
-        color: var(--text-dim, #5c6a8c);
+        color: var(--text-dim, #936855);
         margin-top: 0.2rem;
     }
 
@@ -360,7 +360,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: var(--text-muted, #94a3b8);
+        color: var(--text-muted, #bd9d8f);
         transition: all 0.3s ease;
         margin-bottom: 1rem;
         text-decoration: none;
@@ -376,9 +376,9 @@
     .page-hero {
         padding: clamp(30px, 6vw, 60px) 0 clamp(20px, 4vw, 40px);
         text-align: center;
-        background: radial-gradient(ellipse at 30% 20%, rgba(40, 100, 66, 0.05), transparent 60%),
-                    var(--bg-primary, #0a0e1a);
-        border-bottom: 1px solid rgba(40, 100, 66, 0.06);
+        background: radial-gradient(ellipse at 30% 20%, rgba(90, 62, 50, 0.05), transparent 60%),
+                    var(--bg-primary, #170d0e);
+        border-bottom: 1px solid rgba(90, 62, 50, 0.06);
         width: 100%;
     }
     .page-hero .container {
@@ -389,14 +389,14 @@
     .page-hero h1 {
         font-size: clamp(1.8rem, 4vw, 2.8rem);
         font-weight: 900;
-        color: var(--text-white, #f0f4ff);
+        color: var(--text-white, #fdf2f6);
         letter-spacing: 1px;
-        text-shadow: 0 0 40px rgba(40, 100, 66, 0.1);
+        text-shadow: 0 0 40px rgba(90, 62, 50, 0.1);
         margin-bottom: 8px;
     }
     .page-hero p {
         font-size: clamp(0.95rem, 1.2vw, 1.1rem);
-        color: var(--text-muted, #94a3b8);
+        color: var(--text-muted, #bd9d8f);
         max-width: 600px;
         margin: 0 auto;
     }
@@ -417,13 +417,13 @@
         pointer-events: none;
     }
     .toast-notification {
-        background: var(--bg-card, rgba(10, 14, 26, 0.95));
+        background: var(--bg-card, rgba(23, 13, 14, 0.95));
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: var(--radius-sm, 8px);
         padding: 1rem 1.2rem;
-        color: var(--text-white, #f0f4ff);
+        color: var(--text-white, #fdf2f6);
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
         pointer-events: auto;
         display: flex;
@@ -437,8 +437,8 @@
         font-size: 1.3rem;
         margin-top: 2px;
     }
-    .toast-notification .toast-icon.success { color: var(--neon-green, #22d3ee); }
-    .toast-notification .toast-icon.error { color: var(--neon-magenta, #286442); }
+    .toast-notification .toast-icon.success { color: var(--neon-green, #ee7422); }
+    .toast-notification .toast-icon.error { color: var(--neon-magenta, #5a3e32); }
     .toast-notification .toast-icon.info { color: var(--neon-cyan, #A95012); }
     .toast-notification .toast-icon.warning { color: var(--neon-orange, #f97316); }
     .toast-notification .toast-content {
@@ -449,7 +449,7 @@
     .toast-notification .toast-close {
         background: none;
         border: none;
-        color: var(--text-muted, #94a3b8);
+        color: var(--text-muted, #bd9d8f);
         cursor: pointer;
         font-size: 1.2rem;
         padding: 0 0.2rem;
@@ -457,7 +457,7 @@
         flex-shrink: 0;
     }
     .toast-notification .toast-close:hover {
-        color: var(--text-white, #f0f4ff);
+        color: var(--text-white, #fdf2f6);
     }
     @keyframes slideIn {
         from { opacity: 0; transform: translateX(40px); }
@@ -563,10 +563,10 @@
     @supports not (backdrop-filter: blur(4px)) {
         .app-detail .card,
         .app-detail .table-wrap {
-            background: rgba(10, 14, 26, 0.95);
+            background: rgba(23, 13, 14, 0.95);
         }
         .toast-notification {
-            background: rgba(10, 14, 26, 0.98);
+            background: rgba(23, 13, 14, 0.98);
         }
     }
 
@@ -792,7 +792,7 @@
                                                 </a>
                                             </div>
                                         </td>
-                                        <td>{% if doc.is_mandatory %}<i class="fas fa-check-circle" style="color:var(--neon-green, #22d3ee);"></i>{% else %}<i class="fas fa-times-circle" style="color:var(--text-muted, #94a3b8);"></i>{% endif %}</td>
+                                        <td>{% if doc.is_mandatory %}<i class="fas fa-check-circle" style="color:var(--neon-green, #ee7422);"></i>{% else %}<i class="fas fa-times-circle" style="color:var(--text-muted, #bd9d8f);"></i>{% endif %}</td>
                                         <td>{{ doc.uploaded_at|date:"M d, Y, h:i a" }}</td>
                                     </tr>
                                     {% empty %}

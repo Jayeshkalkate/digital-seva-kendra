@@ -48,9 +48,9 @@
     text-align: center;
     position: relative;
     overflow: hidden;
-    background: radial-gradient(ellipse at 30% 20%, rgba(40, 100, 66, 0.05), transparent 60%),
-                var(--bg-primary, #0a0e1a);
-    border-bottom: 1px solid rgba(40, 100, 66, 0.06);
+    background: radial-gradient(ellipse at 30% 20%, rgba(90, 62, 50, 0.05), transparent 60%),
+                var(--bg-primary, #170d0e);
+    border-bottom: 1px solid rgba(90, 62, 50, 0.06);
     width: 100%;
   }
   .page-hero::before {
@@ -60,7 +60,7 @@
     right: -10%;
     width: min(600px, 80vw);
     height: min(600px, 80vw);
-    background: radial-gradient(circle, rgba(40, 100, 66, 0.04), transparent 70%);
+    background: radial-gradient(circle, rgba(90, 62, 50, 0.04), transparent 70%);
     border-radius: 50%;
     pointer-events: none;
     z-index: 0;
@@ -77,14 +77,14 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     font-size: clamp(0.75rem, 1vw, 0.85rem);
     font-weight: 500;
     margin-bottom: 16px;
     letter-spacing: 0.3px;
   }
   .page-hero .breadcrumb a {
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     transition: color 0.3s ease;
     text-decoration: none;
   }
@@ -98,14 +98,14 @@
     font-size: clamp(1.8rem, 5vw, 3rem);
     font-weight: 900;
     font-family: var(--font-display, 'Inter', sans-serif);
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     letter-spacing: 1px;
     margin-bottom: 8px;
-    text-shadow: 0 0 40px rgba(40, 100, 66, 0.12);
+    text-shadow: 0 0 40px rgba(90, 62, 50, 0.12);
   }
   .page-hero h1 span {
     color: var(--neon-cyan, #A95012);
-    text-shadow: 0 0 30px rgba(40, 100, 66, 0.25);
+    text-shadow: 0 0 30px rgba(90, 62, 50, 0.25);
   }
   .page-hero h1 i {
     color: var(--neon-cyan, #A95012);
@@ -113,7 +113,7 @@
   }
   .page-hero .subhead {
     font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     max-width: 620px;
     margin: 0 auto;
     line-height: 1.8;
@@ -138,10 +138,10 @@
   }
   .search-container:focus-within {
     border-color: var(--neon-cyan, #A95012);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15), 0 0 30px rgba(40, 100, 66, 0.06);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15), 0 0 30px rgba(90, 62, 50, 0.06);
   }
   .search-container i {
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     font-size: clamp(0.9rem, 1vw, 1rem);
     margin-right: 0.5rem;
     flex-shrink: 0;
@@ -154,17 +154,17 @@
     font-family: var(--font-body, 'Inter', sans-serif);
     width: 100%;
     outline: none;
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     min-height: 44px;
   }
   .search-container input::placeholder {
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     opacity: 0.6;
   }
   .search-container .clear-btn {
     background: transparent;
     border: none;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     cursor: pointer;
     padding: 0.4rem 0.6rem;
     font-size: clamp(1rem, 1.2vw, 1.2rem);
@@ -180,12 +180,12 @@
     display: inline-flex;
   }
   .search-container .clear-btn:hover {
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
   }
   .search-container button[type="submit"] {
-    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #0ea5e9));
+    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #e9660e));
     border: none;
-    color: var(--bg-primary, #0a0e1a);
+    color: var(--bg-primary, #170d0e);
     padding: 0.6rem 1.6rem;
     border-radius: var(--radius-pill, 50px);
     font-weight: 700;
@@ -193,7 +193,7 @@
     cursor: pointer;
     transition: all 0.3s ease;
     font-family: var(--font-body, 'Inter', sans-serif);
-    box-shadow: 0 0 20px rgba(40, 100, 66, 0.15);
+    box-shadow: 0 0 20px rgba(90, 62, 50, 0.15);
     touch-action: manipulation;
     min-height: 44px;
     min-width: 44px;
@@ -203,13 +203,13 @@
   }
   .search-container button[type="submit"]:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 30px rgba(40, 100, 66, 0.25);
+    box-shadow: 0 0 30px rgba(90, 62, 50, 0.25);
   }
 
   /* ---- FAQ Accordion ---- */
   .faq-section {
     padding: clamp(30px, 5vw, 40px) 0 clamp(40px, 8vw, 60px);
-    background: var(--bg-secondary, rgba(10, 14, 26, 0.6));
+    background: var(--bg-secondary, rgba(23, 13, 14, 0.6));
     width: 100%;
   }
   .faq-list {
@@ -229,7 +229,7 @@
   }
   .faq-item:hover {
     border-color: var(--neon-cyan, #A95012);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15), 0 0 30px rgba(40, 100, 66, 0.06);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15), 0 0 30px rgba(90, 62, 50, 0.06);
   }
   .faq-item summary {
     list-style: none;
@@ -240,7 +240,7 @@
     cursor: pointer;
     font-weight: 600;
     font-size: clamp(0.95rem, 1.2vw, 1.05rem);
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     transition: all 0.3s ease;
     gap: 1rem;
     user-select: none;
@@ -259,7 +259,7 @@
   }
   .faq-item summary .toggle-icon {
     font-size: clamp(1rem, 1.2vw, 1.2rem);
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     transition: transform 0.3s ease;
     flex-shrink: 0;
   }
@@ -268,16 +268,16 @@
     color: var(--neon-cyan, #A95012);
   }
   .faq-item summary:hover {
-    background: rgba(40, 100, 66, 0.04);
+    background: rgba(90, 62, 50, 0.04);
   }
   .faq-item .answer {
     padding: 0 clamp(1rem, 2vw, 1.8rem) clamp(1rem, 1.8vw, 1.5rem) clamp(1rem, 2vw, 1.8rem);
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     line-height: 1.7;
     font-size: clamp(0.9rem, 1vw, 0.98rem);
   }
   .faq-item .answer strong {
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
   }
   .faq-item .answer ul {
     padding-left: 1.5rem;
@@ -291,7 +291,7 @@
   .no-results {
     text-align: center;
     padding: 2.5rem 0;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     display: none;
   }
   .no-results i {
@@ -312,7 +312,7 @@
     align-items: center;
     gap: 0.5rem;
     font-size: clamp(0.85rem, 0.9vw, 0.9rem);
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
   }
   .faq-footer i {
     color: var(--neon-cyan, #A95012);
@@ -325,24 +325,24 @@
     transition: color 0.3s ease;
   }
   .faq-footer a:hover {
-    text-shadow: 0 0 20px rgba(40, 100, 66, 0.2);
+    text-shadow: 0 0 20px rgba(90, 62, 50, 0.2);
   }
   .faq-footer .badge {
-    background: rgba(40, 100, 66, 0.06);
+    background: rgba(90, 62, 50, 0.06);
     padding: 0.2rem 0.9rem;
     border-radius: var(--radius-pill, 50px);
     font-weight: 500;
     font-size: clamp(0.75rem, 0.8vw, 0.8rem);
-    color: var(--text-white, #f0f4ff);
-    border: 1px solid rgba(40, 100, 66, 0.08);
+    color: var(--text-white, #fdf2f6);
+    border: 1px solid rgba(90, 62, 50, 0.08);
     white-space: nowrap;
   }
 
   /* ---- Pricing Cards (DYNAMIC) ---- */
   .pricing-section {
     padding: clamp(40px, 8vw, 70px) 0 clamp(40px, 8vw, 80px);
-    background: var(--bg-primary, #0a0e1a);
-    border-top: 1px solid rgba(40, 100, 66, 0.04);
+    background: var(--bg-primary, #170d0e);
+    border-top: 1px solid rgba(90, 62, 50, 0.04);
     width: 100%;
   }
   .pricing-section .section-header {
@@ -353,15 +353,15 @@
     font-size: clamp(1.8rem, 4vw, 2.6rem);
     font-weight: 800;
     font-family: var(--font-display, 'Inter', sans-serif);
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     letter-spacing: -0.5px;
   }
   .pricing-section .section-header h2 span {
     color: var(--neon-cyan, #A95012);
-    text-shadow: 0 0 20px rgba(40, 100, 66, 0.2);
+    text-shadow: 0 0 20px rgba(90, 62, 50, 0.2);
   }
   .pricing-section .section-header p {
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     font-size: clamp(0.95rem, 1.2vw, 1.1rem);
     max-width: 560px;
     margin: 8px auto 0;
@@ -393,7 +393,7 @@
     left: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle at 30% 20%, rgba(40, 100, 66, 0.02), transparent 70%);
+    background: radial-gradient(circle at 30% 20%, rgba(90, 62, 50, 0.02), transparent 70%);
     pointer-events: none;
     opacity: 0;
     transition: all 0.3s ease;
@@ -404,13 +404,13 @@
   .pricing-card:hover {
     transform: scale(1.04) translateY(-8px);
     border-color: var(--neon-cyan, #A95012);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2), 0 0 30px rgba(40, 100, 66, 0.06), 0 0 60px rgba(40, 100, 66, 0.03);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2), 0 0 30px rgba(90, 62, 50, 0.06), 0 0 60px rgba(90, 62, 50, 0.03);
   }
   .pricing-card .plan-name {
     font-family: var(--font-display, 'Inter', sans-serif);
     font-size: clamp(1.2rem, 1.8vw, 1.4rem);
     font-weight: 700;
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     margin-bottom: 4px;
   }
   .pricing-card .price {
@@ -418,13 +418,13 @@
     font-size: clamp(2rem, 4vw, 2.8rem);
     font-weight: 900;
     color: var(--neon-cyan, #A95012);
-    text-shadow: 0 0 30px rgba(40, 100, 66, 0.15);
+    text-shadow: 0 0 30px rgba(90, 62, 50, 0.15);
     margin: 12px 0;
   }
   .pricing-card .price span {
     font-size: clamp(0.9rem, 1vw, 1rem);
     font-weight: 400;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
   }
   .pricing-card .features {
     list-style: none;
@@ -434,7 +434,7 @@
   }
   .pricing-card .features li {
     padding: 6px 0;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     font-size: clamp(0.85rem, 1vw, 0.95rem);
     display: flex;
     align-items: center;
@@ -463,20 +463,20 @@
     text-decoration: none;
     touch-action: manipulation;
     cursor: pointer;
-    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #0ea5e9));
-    color: var(--bg-primary, #0a0e1a);
-    box-shadow: 0 0 24px rgba(40, 100, 66, 0.15);
+    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #e9660e));
+    color: var(--bg-primary, #170d0e);
+    box-shadow: 0 0 24px rgba(90, 62, 50, 0.15);
   }
   .pricing-card .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 40px rgba(40, 100, 66, 0.3);
+    box-shadow: 0 0 40px rgba(90, 62, 50, 0.3);
   }
   .pricing-card .btn-primary.pulse {
     animation: pulseGlow 2.8s ease-in-out infinite;
   }
   @keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 24px rgba(40, 100, 66, 0.15); }
-    50% { box-shadow: 0 0 40px rgba(40, 100, 66, 0.4), 0 0 60px rgba(40, 100, 66, 0.1); }
+    0%, 100% { box-shadow: 0 0 24px rgba(90, 62, 50, 0.15); }
+    50% { box-shadow: 0 0 40px rgba(90, 62, 50, 0.4), 0 0 60px rgba(90, 62, 50, 0.1); }
   }
 
   /* ================================================================
@@ -661,7 +661,7 @@
   @supports not (backdrop-filter: blur(4px)) {
     .search-container,
     .faq-item {
-      background: rgba(10, 14, 26, 0.95) !important;
+      background: rgba(23, 13, 14, 0.95) !important;
     }
   }
 
@@ -848,7 +848,7 @@
         <div class="answer">{{ faq.answer|linebreaksbr }}</div>
       </details>
       {% empty %}
-      <div class="faq-item" style="text-align: center; padding: 2rem; color: var(--text-muted, #94a3b8); border: none; box-shadow: none;">
+      <div class="faq-item" style="text-align: center; padding: 2rem; color: var(--text-muted, #bd9d8f); border: none; box-shadow: none;">
         <i class="fas fa-comment-slash" style="font-size: 2rem; display: block; margin-bottom: 0.5rem;" aria-hidden="true"></i>
         <p>No FAQs have been added yet. Please check back later.</p>
       </div>
@@ -895,7 +895,7 @@
       {# ---- Dynamic pricing if service_charges is available ---- #}
       {% if service_charges %}
         {% for charge in service_charges|slice:":3" %}
-          <div class="pricing-card {% if forloop.counter == 2 %}style="border-color: rgba(40, 100, 66, 0.15);"{% endif %}">
+          <div class="pricing-card {% if forloop.counter == 2 %}style="border-color: rgba(90, 62, 50, 0.15);"{% endif %}">
             <div class="plan-name">{{ charge.service.name }}</div>
             <div class="price">₹{{ charge.charge }} <span>/ service</span></div>
             <ul class="features">
@@ -923,7 +923,7 @@
           </ul>
           <a href="{% url 'appointment' %}" class="btn-primary">Get Started</a>
         </div>
-        <div class="pricing-card" style="border-color: rgba(40, 100, 66, 0.15);">
+        <div class="pricing-card" style="border-color: rgba(90, 62, 50, 0.15);">
           <div class="plan-name">Pro</div>
           <div class="price">₹199 <span>/ session</span></div>
           <ul class="features">

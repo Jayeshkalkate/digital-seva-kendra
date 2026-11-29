@@ -39,11 +39,11 @@
     background:
       radial-gradient(
         ellipse at 30% 20%,
-        rgba(40, 100, 66, 0.05),
+        rgba(90, 62, 50, 0.05),
         transparent 60%
       ),
-      var(--bg-primary, #0a0e1a);
-    border-bottom: 1px solid rgba(40, 100, 66, 0.06);
+      var(--bg-primary, #170d0e);
+    border-bottom: 1px solid rgba(90, 62, 50, 0.06);
     width: 100%;
   }
   .page-hero::before {
@@ -55,7 +55,7 @@
     height: min(600px, 80vw);
     background: radial-gradient(
       circle,
-      rgba(40, 100, 66, 0.04),
+      rgba(90, 62, 50, 0.04),
       transparent 70%
     );
     border-radius: 50%;
@@ -70,16 +70,16 @@
     font-size: clamp(1.8rem, 5vw, 2.8rem);
     font-weight: 900;
     font-family: var(--font-display, "Inter", sans-serif);
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     letter-spacing: 1px;
     margin-bottom: 8px;
-    text-shadow: 0 0 40px rgba(40, 100, 66, 0.12);
+    text-shadow: 0 0 40px rgba(90, 62, 50, 0.12);
   }
 
   /* ---- Main card ---- */
   .app-detail {
     padding: clamp(30px, 5vw, 40px) 0 clamp(40px, 8vw, 70px);
-    background: var(--bg-secondary, rgba(10, 14, 26, 0.6));
+    background: var(--bg-secondary, rgba(23, 13, 14, 0.6));
     width: 100%;
   }
 
@@ -98,13 +98,13 @@
     border-color: var(--neon-cyan, #A95012);
     box-shadow:
       0 8px 30px rgba(0, 0, 0, 0.2),
-      0 0 30px rgba(40, 100, 66, 0.06);
+      0 0 30px rgba(90, 62, 50, 0.06);
   }
 
   .detail-card h5 {
     font-size: clamp(1.05rem, 1.3vw, 1.2rem);
     font-weight: 700;
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     margin-top: 1.5rem;
     margin-bottom: 0.75rem;
     display: flex;
@@ -131,13 +131,13 @@
   }
   .detail-card .info-row .label {
     font-weight: 600;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     width: 140px;
     flex-shrink: 0;
     font-size: clamp(0.85rem, 1vw, 0.95rem);
   }
   .detail-card .info-row .value {
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     flex: 1;
     font-size: clamp(0.85rem, 1vw, 0.95rem);
     word-break: break-word;
@@ -173,18 +173,18 @@
     border: 1px solid rgba(249, 115, 22, 0.2);
   }
   .status-badge.review {
-    background: rgba(40, 100, 66, 0.12);
+    background: rgba(90, 62, 50, 0.12);
     color: var(--neon-cyan, #A95012);
-    border: 1px solid rgba(40, 100, 66, 0.15);
+    border: 1px solid rgba(90, 62, 50, 0.15);
   }
   .status-badge.approved {
-    background: rgba(34, 211, 238, 0.12);
-    color: var(--neon-green, #22d3ee);
-    border: 1px solid rgba(34, 211, 238, 0.15);
+    background: rgba(238, 116, 34, 0.12);
+    color: var(--neon-green, #ee7422);
+    border: 1px solid rgba(238, 116, 34, 0.15);
   }
   .status-badge.rejected {
     background: rgba(169, 80, 18, 0.12);
-    color: var(--neon-magenta, #286442);
+    color: var(--neon-magenta, #5a3e32);
     border: 1px solid rgba(169, 80, 18, 0.15);
   }
 
@@ -202,7 +202,7 @@
   }
   .status-form .form-group label {
     font-weight: 600;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     display: block;
     margin-bottom: 0.3rem;
     font-size: clamp(0.8rem, 0.9vw, 0.9rem);
@@ -211,7 +211,7 @@
   .status-form select {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     border-radius: var(--radius-sm, 8px);
     padding: 0.6rem 1rem;
     width: 100%;
@@ -224,7 +224,7 @@
   .status-form .form-control:focus,
   .status-form select:focus {
     border-color: var(--neon-cyan, #A95012);
-    box-shadow: 0 0 0 3px rgba(40, 100, 66, 0.15);
+    box-shadow: 0 0 0 3px rgba(90, 62, 50, 0.15);
     outline: none;
     background: rgba(255, 255, 255, 0.08);
   }
@@ -248,15 +248,15 @@
     font-weight: 600;
     transition: all 0.3s ease;
     cursor: pointer;
-    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #0ea5e9));
-    color: var(--bg-primary, #0a0e1a);
-    box-shadow: 0 0 24px rgba(40, 100, 66, 0.15);
+    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #e9660e));
+    color: var(--bg-primary, #170d0e);
+    box-shadow: 0 0 24px rgba(90, 62, 50, 0.15);
     touch-action: manipulation;
     text-decoration: none;
   }
   .status-form .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 40px rgba(40, 100, 66, 0.3);
+    box-shadow: 0 0 40px rgba(90, 62, 50, 0.3);
   }
 
   /* ---- Extra data (human‑readable) ---- */
@@ -287,11 +287,11 @@
     gap: 0.5rem 1rem;
     padding: 0.6rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
   }
   .doc-list li .doc-name {
     font-weight: 600;
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     flex: 1;
     min-width: 120px;
     font-size: clamp(0.85rem, 1vw, 0.95rem);
@@ -320,24 +320,24 @@
     cursor: pointer;
   }
   .doc-list li .doc-actions .btn-view {
-    background: rgba(40, 100, 66, 0.08);
+    background: rgba(90, 62, 50, 0.08);
     color: var(--neon-cyan, #A95012);
-    border-color: rgba(40, 100, 66, 0.1);
+    border-color: rgba(90, 62, 50, 0.1);
   }
   .doc-list li .doc-actions .btn-view:hover {
     background: var(--neon-cyan, #A95012);
-    color: var(--bg-primary, #0a0e1a);
-    box-shadow: 0 0 20px rgba(40, 100, 66, 0.2);
+    color: var(--bg-primary, #170d0e);
+    box-shadow: 0 0 20px rgba(90, 62, 50, 0.2);
   }
   .doc-list li .doc-actions .btn-download {
-    background: rgba(34, 211, 238, 0.08);
-    color: var(--neon-green, #22d3ee);
-    border-color: rgba(34, 211, 238, 0.1);
+    background: rgba(238, 116, 34, 0.08);
+    color: var(--neon-green, #ee7422);
+    border-color: rgba(238, 116, 34, 0.1);
   }
   .doc-list li .doc-actions .btn-download:hover {
-    background: var(--neon-green, #22d3ee);
-    color: var(--bg-primary, #0a0e1a);
-    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+    background: var(--neon-green, #ee7422);
+    color: var(--bg-primary, #170d0e);
+    box-shadow: 0 0 20px rgba(238, 116, 34, 0.3);
   }
   .doc-list li .doc-actions .btn-verify {
     background: transparent;
@@ -346,21 +346,21 @@
   }
   .doc-list li .doc-actions .btn-verify:hover {
     background: var(--neon-cyan, #A95012);
-    color: var(--bg-primary, #0a0e1a);
-    box-shadow: 0 0 20px rgba(40, 100, 66, 0.15);
+    color: var(--bg-primary, #170d0e);
+    box-shadow: 0 0 20px rgba(90, 62, 50, 0.15);
   }
   .doc-list li .doc-actions .btn-verify.verified {
-    border-color: var(--neon-green, #22d3ee);
-    color: var(--neon-green, #22d3ee);
+    border-color: var(--neon-green, #ee7422);
+    color: var(--neon-green, #ee7422);
   }
   .doc-list li .doc-actions .btn-verify.verified:hover {
-    background: var(--neon-green, #22d3ee);
-    color: var(--bg-primary, #0a0e1a);
+    background: var(--neon-green, #ee7422);
+    color: var(--bg-primary, #170d0e);
   }
   .doc-list li .doc-actions .verified-badge {
-    background: rgba(34, 211, 238, 0.08);
-    color: var(--neon-green, #22d3ee);
-    border-color: rgba(34, 211, 238, 0.1);
+    background: rgba(238, 116, 34, 0.08);
+    color: var(--neon-green, #ee7422);
+    border-color: rgba(238, 116, 34, 0.1);
     font-weight: 600;
     padding: 0.1rem 0.7rem;
     cursor: default;
@@ -370,17 +370,17 @@
   }
   .doc-list li .doc-actions .btn-delete {
     background: rgba(169, 80, 18, 0.08);
-    color: var(--neon-magenta, #286442);
+    color: var(--neon-magenta, #5a3e32);
     border-color: rgba(169, 80, 18, 0.1);
   }
   .doc-list li .doc-actions .btn-delete:hover {
-    background: var(--neon-magenta, #286442);
-    color: var(--bg-primary, #0a0e1a);
+    background: var(--neon-magenta, #5a3e32);
+    color: var(--bg-primary, #170d0e);
     box-shadow: 0 0 20px rgba(169, 80, 18, 0.2);
   }
 
   .no-docs {
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     padding: 0.5rem 0;
     font-size: clamp(0.9rem, 1vw, 1rem);
   }
@@ -400,13 +400,13 @@
   .payment-section h4 {
     font-size: clamp(1.2rem, 1.8vw, 1.4rem);
     font-weight: 700;
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     margin-bottom: 1rem;
   }
   .payment-section h5 {
     font-size: clamp(1.05rem, 1.3vw, 1.1rem);
     font-weight: 600;
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     margin-top: 1rem;
     margin-bottom: 0.5rem;
   }
@@ -426,20 +426,20 @@
     border: 1px solid var(--neon-orange, #f97316);
   }
   .badge-status.paid {
-    border-color: var(--neon-green, #22d3ee);
-    color: var(--neon-green, #22d3ee);
-    border: 1px solid var(--neon-green, #22d3ee);
+    border-color: var(--neon-green, #ee7422);
+    color: var(--neon-green, #ee7422);
+    border: 1px solid var(--neon-green, #ee7422);
   }
   .badge-status.failed {
-    border-color: var(--neon-magenta, #286442);
-    color: var(--neon-magenta, #286442);
-    border: 1px solid var(--neon-magenta, #286442);
+    border-color: var(--neon-magenta, #5a3e32);
+    color: var(--neon-magenta, #5a3e32);
+    border: 1px solid var(--neon-magenta, #5a3e32);
   }
   .payment-section .upi-payment {
-    background: rgba(40, 100, 66, 0.03);
+    background: rgba(90, 62, 50, 0.03);
     border-radius: var(--radius-sm, 8px);
     padding: 1rem;
-    border: 1px solid rgba(40, 100, 66, 0.08);
+    border: 1px solid rgba(90, 62, 50, 0.08);
   }
   .payment-section .upi-payment img {
     max-width: 200px;
@@ -447,7 +447,7 @@
     margin: 0.5rem auto;
   }
   .payment-section .upi-payment p {
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     font-size: clamp(0.85rem, 1vw, 0.95rem);
     margin: 0.3rem 0;
   }
@@ -456,8 +456,8 @@
     align-items: center;
     gap: 0.4rem;
     padding: 0.5rem 1.5rem;
-    background: var(--neon-green, #22d3ee);
-    color: var(--bg-primary, #0a0e1a);
+    background: var(--neon-green, #ee7422);
+    color: var(--bg-primary, #170d0e);
     border: none;
     border-radius: var(--radius-sm, 8px);
     font-weight: 700;
@@ -472,11 +472,11 @@
   }
   .payment-section .upi-payment .btn-success:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(34, 211, 238, 0.3);
+    box-shadow: 0 0 30px rgba(238, 116, 34, 0.3);
   }
   .payment-section .text-muted {
     font-size: clamp(0.75rem, 0.8vw, 0.85rem);
-    color: var(--text-dim, #5c6a8c);
+    color: var(--text-dim, #936855);
     margin-top: 0.5rem;
   }
   .payment-section .payment-done {
@@ -484,7 +484,7 @@
     padding: 0.5rem 0;
   }
   .payment-section .payment-done p {
-    color: var(--text-white, #f0f4ff);
+    color: var(--text-white, #fdf2f6);
     font-size: clamp(0.95rem, 1.1vw, 1.05rem);
   }
   .payment-section .payment-done .btn-primary {
@@ -492,8 +492,8 @@
     align-items: center;
     gap: 0.4rem;
     padding: 0.5rem 1.5rem;
-    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #0ea5e9));
-    color: var(--bg-primary, #0a0e1a);
+    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #e9660e));
+    color: var(--bg-primary, #170d0e);
     border: none;
     border-radius: var(--radius-sm, 8px);
     font-weight: 700;
@@ -507,7 +507,7 @@
   }
   .payment-section .payment-done .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(40, 100, 66, 0.3);
+    box-shadow: 0 0 30px rgba(90, 62, 50, 0.3);
   }
 
   /* Admin override button */
@@ -515,7 +515,7 @@
     margin-top: 1rem;
     padding: 0.5rem 1.5rem;
     background: var(--neon-orange, #f97316);
-    color: var(--bg-primary, #0a0e1a);
+    color: var(--bg-primary, #170d0e);
     border: none;
     border-radius: var(--radius-sm, 8px);
     font-weight: 700;
@@ -534,7 +534,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: var(--text-muted, #94a3b8);
+    color: var(--text-muted, #bd9d8f);
     transition: all 0.3s ease;
     margin-bottom: 1.2rem;
     text-decoration: none;
@@ -666,7 +666,7 @@
   @supports not (backdrop-filter: blur(4px)) {
     .detail-card,
     .payment-section {
-      background: rgba(10, 14, 26, 0.95);
+      background: rgba(23, 13, 14, 0.95);
     }
   }
 

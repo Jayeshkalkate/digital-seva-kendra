@@ -101,7 +101,7 @@ class Service(models.Model):
     icon_color = models.CharField(
         "Icon Color",
         max_length=7,
-        default="#00d4ff",
+        default="#ff6600",
         help_text="Hex color for the icon circle (e.g., #ff6b35)",
     )
 

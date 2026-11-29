@@ -33,7 +33,7 @@
   .login-card .card-header i {
     font-size: 2.8rem;
     color: var(--neon-cyan);
-    background: rgba(40, 100, 66, 0.08);
+    background: rgba(90, 62, 50, 0.08);
     padding: 0.75rem;
     border-radius: 50%;
     display: inline-block;
@@ -74,8 +74,8 @@
   }
   .input-wrapper:focus-within {
     border-color: var(--neon-cyan);
-    box-shadow: 0 0 0 4px rgba(40, 100, 66, 0.08), var(--glow-cyan);
-    background: rgba(40, 100, 66, 0.04);
+    box-shadow: 0 0 0 4px rgba(90, 62, 50, 0.08), var(--glow-cyan);
+    background: rgba(90, 62, 50, 0.04);
   }
   .input-wrapper .input-icon {
     flex-shrink: 0;
@@ -177,8 +177,8 @@
     transition: var(--transition);
   }
   .forgot-link:hover {
-    color: #00e5ff;
-    text-shadow: 0 0 20px rgba(40, 100, 66, 0.3);
+    color: #ff6600;
+    text-shadow: 0 0 20px rgba(90, 62, 50, 0.3);
   }
   .btn-login {
     display: inline-flex;
@@ -199,9 +199,9 @@
     width: 100%;
   }
   .btn-login:hover {
-    background: #00e5ff;
+    background: #ff6600;
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 0 40px rgba(40, 100, 66, 0.5);
+    box-shadow: 0 0 40px rgba(90, 62, 50, 0.5);
   }
   .btn-login:active {
     transform: scale(0.98);
@@ -224,7 +224,7 @@
     transition: var(--transition);
   }
   .login-card .signup-link a:hover {
-    text-shadow: 0 0 20px rgba(40, 100, 66, 0.3);
+    text-shadow: 0 0 20px rgba(90, 62, 50, 0.3);
   }
   @media (max-width: 576px) {
     .login-card {
@@ -305,7 +305,7 @@
         </button>
       </form>
 
-      <a href="{% url 'google_oauth_start' %}{% if request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}" class="btn-login" style="display:flex;gap:.7rem;align-items:center;justify-content:center;text-decoration:none;background:#fff;color:#202124;box-shadow:none;margin-top:1rem;border:1px solid #dadce0;">
+      <a href="{% url 'google_oauth_start' %}{% if request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}" class="btn-login" style="display:flex;gap:.7rem;align-items:center;justify-content:center;text-decoration:none;background:#fff;color:#202124;box-shadow:none;margin-top:1rem;border:1px solid #e2dbd8;">
         <i class="fab fa-google" aria-hidden="true"></i> Continue with Google
       </a>
 

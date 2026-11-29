@@ -1,24 +1,26 @@
-/* Admin dashboard: same calm citizen-service identity, with a theme toggle. */
+/* Admin dashboard: same Indian-inspired identity (cream / kumkum / saffron / turmeric), light + dark.
+   No green or blue. Variable names are legacy; meaning is documented here:
+   --neon-pink = primary (kumkum/rani)  --neon-cyan = accent (saffron)  --neon-green = success (turmeric gold) */
 :root {
   color-scheme: light;
-  --bg-void: #F7F5EF;
+  --bg-void: #FFF8EE;
   --bg-panel: #FFFFFF;
   --bg-panel-solid: #FFFFFF;
-  --bg-sidebar: #EFEAE0;
+  --bg-sidebar: #F8E8CF;
   --bg-input: #FFFFFF;
-  --neon-cyan: #A95012;
-  --neon-cyan-soft: #E9F1E9;
-  --neon-purple: #80613D;
-  --neon-purple-soft: #F4EBDD;
-  --neon-pink: #286442;
-  --neon-green: #286442;
-  --neon-amber: #A95012;
-  --neon-red: #A53B32;
-  --text-bright: #1E2D23;
-  --text-soft: #526257;
-  --text-dim: #657368;
-  --border-glow: #D4DFD3;
-  --border-soft: #DED7CA;
+  --neon-cyan: #B8470B;
+  --neon-cyan-soft: #FBE3EA;
+  --neon-purple: #6E2A7A;
+  --neon-purple-soft: #F6E8F7;
+  --neon-pink: #A31D4F;
+  --neon-green: #7A5600;
+  --neon-amber: #B8470B;
+  --neon-red: #B3261E;
+  --text-bright: #2A1519;
+  --text-soft: #5F4540;
+  --text-dim: #7A625C;
+  --border-glow: #EFDDC4;
+  --border-soft: #E8D5BC;
   --glow-cyan: none;
   --glow-purple: none;
   --glow-pink: none;
@@ -30,24 +32,24 @@
 }
 html.dark-mode {
   color-scheme: dark;
-  --bg-void: #17231B;
-  --bg-panel: #223329;
-  --bg-panel-solid: #223329;
-  --bg-sidebar: #1B2A20;
-  --bg-input: #1D2C22;
-  --neon-cyan: #F1B65E;
-  --neon-cyan-soft: #304B38;
-  --neon-purple: #D1AE7B;
-  --neon-purple-soft: #3B3022;
-  --neon-pink: #8CC49A;
-  --neon-green: #8CC49A;
-  --neon-amber: #F1B65E;
-  --neon-red: #F08D80;
-  --text-bright: #F5F2E9;
-  --text-soft: #C0CCBF;
-  --text-dim: #A0B09F;
-  --border-glow: #3B5041;
-  --border-soft: #3B5041;
+  --bg-void: #1B0F12;
+  --bg-panel: #2D1B20;
+  --bg-panel-solid: #2D1B20;
+  --bg-sidebar: #1F1216;
+  --bg-input: #241519;
+  --neon-cyan: #FFB15E;
+  --neon-cyan-soft: #4A2230;
+  --neon-purple: #D9A6E0;
+  --neon-purple-soft: #3A2340;
+  --neon-pink: #FF8FB3;
+  --neon-green: #F2C94C;
+  --neon-amber: #FFB15E;
+  --neon-red: #FF9A93;
+  --text-bright: #FBF1E8;
+  --text-soft: #D4BDB2;
+  --text-dim: #B39C94;
+  --border-glow: #4A3036;
+  --border-soft: #4A3036;
 }
 body {
   font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif !important;
@@ -59,7 +61,7 @@ body {
   background: var(--bg-sidebar) !important;
   color: var(--text-soft) !important;
   border-right: 1px solid var(--border-soft) !important;
-  box-shadow: 2px 0 12px rgba(30,45,35,.05) !important;
+  box-shadow: 2px 0 12px rgba(90,40,20,.07) !important;
 }
 .sidebar .logo {
   font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif !important;
@@ -73,8 +75,8 @@ body {
 .sidebar nav ul li a.active { background: var(--bg-panel) !important; color: var(--neon-pink) !important; border-left-color: var(--neon-pink) !important; box-shadow: none !important; }
 .sidebar nav ul li a.active i { color: var(--neon-pink) !important; animation: none !important; }
 .sidebar .logout-btn { color: var(--text-soft) !important; }
-.sidebar .logout-btn:hover { background: #FBEAE7 !important; color: #8A3028 !important; text-shadow: none !important; }
-html.dark-mode .sidebar .logout-btn:hover { background: #462B28 !important; color: #F5D8D3 !important; }
+.sidebar .logout-btn:hover { background: #FDE3E3 !important; color: #7F1522 !important; text-shadow: none !important; }
+html.dark-mode .sidebar .logout-btn:hover { background: #4A2024 !important; color: #FFD9DB !important; }
 .top-bar h2 { font-family: inherit !important; color: var(--text-bright) !important; background: none !important; -webkit-text-fill-color: currentColor !important; letter-spacing: 0 !important; }
 .top-bar .user-info span { color: var(--text-soft) !important; }
 .top-bar .user-info .avatar { background: var(--neon-pink) !important; color: #fff !important; box-shadow: none !important; border: 0 !important; }
@@ -82,12 +84,12 @@ html.dark-mode .sidebar .logout-btn:hover { background: #462B28 !important; colo
   background: var(--bg-panel) !important;
   color: var(--text-bright) !important;
   border: 1px solid var(--border-soft) !important;
-  box-shadow: 0 4px 16px rgba(30,45,35,.05) !important;
+  box-shadow: 0 4px 16px rgba(90,40,20,.07) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border-radius: var(--radius-lg) !important;
 }
-.stat-card:hover, .list-item:hover { transform: translateY(-2px) !important; box-shadow: 0 5px 16px rgba(30,45,35,.08) !important; }
+.stat-card:hover, .list-item:hover { transform: translateY(-2px) !important; box-shadow: 0 5px 16px rgba(90,40,20,.11) !important; }
 .stat-card .icon { background: var(--neon-cyan-soft) !important; color: var(--neon-pink) !important; box-shadow: none !important; }
 .stat-card .info h4, .section-header h3, .admin-form h3 { color: var(--text-bright) !important; }
 .stat-card .info p, .text-dim { color: var(--text-dim) !important; }
@@ -120,21 +122,26 @@ input, select, textarea { font-size: 16px; }
 .section-header h3, .admin-form h3 { color: var(--text-bright) !important; text-shadow: none !important; }
 .section-header h3 i { color: var(--neon-cyan) !important; filter: none !important; }
 .btn-primary {
-  background: #286442 !important; color: #fff !important; border: 1px solid #286442 !important;
+  background: linear-gradient(135deg, #C2490B, #A31D4F) !important; color: #fff !important; border: 1px solid #8E1743 !important;
   border-radius: 8px !important; box-shadow: none !important; font-family: inherit !important;
 }
-.btn-primary:hover { background: #1F5638 !important; color: #fff !important; box-shadow: none !important; transform: translateY(-1px) !important; }
-.btn-success { background: #E8F3E9 !important; color: #245A39 !important; border-color: #BBD6C0 !important; box-shadow: none !important; }
-.btn-danger { background: #FBEAE7 !important; color: #8A3028 !important; border-color: #EDC3BC !important; box-shadow: none !important; }
+.btn-primary:hover { background: linear-gradient(135deg, #A53C08, #8E1743) !important; color: #fff !important; box-shadow: none !important; transform: translateY(-1px) !important; }
+.btn-success { background: #FFF3C9 !important; color: #5B4300 !important; border-color: #EBD27A !important; box-shadow: none !important; }
+.btn-danger { background: #FDE3E3 !important; color: #7F1522 !important; border-color: #F1B4B8 !important; box-shadow: none !important; }
 .btn-outline { color: var(--text-bright) !important; border-color: var(--border-soft) !important; font-family: inherit !important; }
 .btn-outline:hover { background: var(--bg-sidebar) !important; color: var(--neon-pink) !important; border-color: var(--neon-pink) !important; }
-html.dark-mode .btn-success { background: #263A2D !important; color: #D9EADF !important; border-color: #46654D !important; }
-html.dark-mode .btn-danger { background: #462B28 !important; color: #F5D8D3 !important; border-color: #74433D !important; }
-.badge-status.pending, .badge-status.review { background: #FFF2DD !important; color: #70420D !important; border-color: #F0D3A7 !important; }
-.badge-status.confirmed, .badge-status.completed, .badge-status.approved { background: #E8F3E9 !important; color: #245A39 !important; border-color: #C7DCCB !important; }
-.badge-status.cancelled, .badge-status.rejected { background: #FBEAE7 !important; color: #7C2D25 !important; border-color: #EDC3BC !important; }
-html.dark-mode .badge-status.pending, html.dark-mode .badge-status.review { background: #463722 !important; color: #F7E2BD !important; border-color: #735A34 !important; }
-html.dark-mode .badge-status.confirmed, html.dark-mode .badge-status.completed, html.dark-mode .badge-status.approved { background: #263A2D !important; color: #D9EADF !important; border-color: #46654D !important; }
-html.dark-mode .badge-status.cancelled, html.dark-mode .badge-status.rejected { background: #462B28 !important; color: #F5D8D3 !important; border-color: #74433D !important; }
+html.dark-mode .btn-success { background: #3E3314 !important; color: #FFEBAF !important; border-color: #7A6528 !important; }
+html.dark-mode .btn-danger { background: #4A2024 !important; color: #FFD9DB !important; border-color: #85404A !important; }
+.badge-status.pending, .badge-status.review { background: #FFE7D0 !important; color: #7A3200 !important; border-color: #F2BD8B !important; }
+.badge-status.confirmed, .badge-status.completed, .badge-status.approved { background: #FFF3C9 !important; color: #5B4300 !important; border-color: #EBD27A !important; }
+.badge-status.cancelled, .badge-status.rejected { background: #FDE3E3 !important; color: #7F1522 !important; border-color: #F1B4B8 !important; }
+html.dark-mode .badge-status.pending, html.dark-mode .badge-status.review { background: #4A2A15 !important; color: #FFDDBE !important; border-color: #86552F !important; }
+html.dark-mode .badge-status.confirmed, html.dark-mode .badge-status.completed, html.dark-mode .badge-status.approved { background: #3E3314 !important; color: #FFEBAF !important; border-color: #7A6528 !important; }
+html.dark-mode .badge-status.cancelled, html.dark-mode .badge-status.rejected { background: #4A2024 !important; color: #FFD9DB !important; border-color: #85404A !important; }
 .admin-form input, .admin-form select, .admin-form textarea,
 .inquiry-reply-form input, .form-control, .form-select { font-family: inherit !important; font-size: 16px !important; }
+
+/* Status badges carry a symbol as well as a colour, so meaning never relies on colour alone. */
+.badge-status.pending::before, .badge-status.review::before { content: "\23F3\00a0"; }
+.badge-status.confirmed::before, .badge-status.completed::before, .badge-status.approved::before { content: "\2713\00a0"; }
+.badge-status.cancelled::before, .badge-status.rejected::before { content: "\2715\00a0"; }

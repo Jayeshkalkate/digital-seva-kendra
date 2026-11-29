@@ -23,38 +23,38 @@
            ===================================================================== */
 
         :root {
-            --bg-void: #060814;
-            --bg-panel: rgba(18, 24, 44, 0.72);
-            --bg-panel-solid: #0e1424;
-            --bg-sidebar: #05060e;
-            --bg-input: #0b1120;
+            --bg-void: #11090a;
+            --bg-panel: rgba(40, 22, 25, 0.72);
+            --bg-panel-solid: #201214;
+            --bg-sidebar: #0c0708;
+            --bg-input: #1c0f11;
 
-            --neon-cyan: #00e6ff;
-            --neon-cyan-soft: rgba(40, 100, 66, 0.16);
+            --neon-cyan: #ff6600;
+            --neon-cyan-soft: rgba(90, 62, 50, 0.16);
             --neon-purple: #80613D;
             --neon-purple-soft: rgba(128, 97, 61, 0.16);
             --neon-pink: #ff2e9a;
-            --neon-green: #39ff9e;
+            --neon-green: #e3557b;
             --neon-amber: #ffc23c;
             --neon-red: #ff3d5f;
 
-            --text-bright: #eef4ff;
-            --text-soft: #9fb0d4;
-            --text-dim: #5c6a8c;
+            --text-bright: #fdf0f5;
+            --text-soft: #cdb2a6;
+            --text-dim: #936855;
 
-            --border-glow: rgba(40, 100, 66, 0.22);
-            --border-soft: rgba(148, 163, 199, 0.14);
+            --border-glow: rgba(90, 62, 50, 0.22);
+            --border-soft: rgba(196, 164, 151, 0.14);
             --radius-lg: 1rem;
             --radius-md: 0.7rem;
             --radius-sm: 0.5rem;
 
             --transition: all 0.3s ease;
 
-            --glow-cyan: 0 0 6px rgba(40, 100, 66, 0.55), 0 0 22px rgba(40, 100, 66, 0.25);
+            --glow-cyan: 0 0 6px rgba(90, 62, 50, 0.55), 0 0 22px rgba(90, 62, 50, 0.25);
             --glow-purple: 0 0 6px rgba(128, 97, 61, 0.55), 0 0 22px rgba(128, 97, 61, 0.25);
             --glow-pink: 0 0 6px rgba(255, 46, 154, 0.55), 0 0 22px rgba(255, 46, 154, 0.25);
             --glow-red: 0 0 6px rgba(255, 61, 95, 0.55), 0 0 18px rgba(255, 61, 95, 0.25);
-            --glow-green: 0 0 6px rgba(57, 255, 158, 0.55), 0 0 18px rgba(57, 255, 158, 0.25);
+            --glow-green: 0 0 6px rgba(227, 85, 123, 0.55), 0 0 18px rgba(227, 85, 123, 0.25);
 
             /* Fluid typography */
             --fs-base: clamp(0.875rem, 1vw + 0.5rem, 1rem);
@@ -96,10 +96,10 @@
             min-height: 100vh;
             min-height: 100dvh;
             background-image:
-                linear-gradient(rgba(40, 100, 66, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(40, 100, 66, 0.05) 1px, transparent 1px),
+                linear-gradient(rgba(90, 62, 50, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(90, 62, 50, 0.05) 1px, transparent 1px),
                 radial-gradient(circle at 15% 10%, rgba(128, 97, 61, 0.12), transparent 40%),
-                radial-gradient(circle at 85% 90%, rgba(40, 100, 66, 0.12), transparent 40%);
+                radial-gradient(circle at 85% 90%, rgba(90, 62, 50, 0.12), transparent 40%);
             background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%;
             background-attachment: fixed;
             animation: fadeSlideUp 0.6s ease both;
@@ -136,7 +136,7 @@
             flex-shrink: 0;
             z-index: 1000;
             border-right: 1px solid var(--border-glow);
-            box-shadow: 4px 0 30px rgba(40, 100, 66, 0.06);
+            box-shadow: 4px 0 30px rgba(90, 62, 50, 0.06);
             animation: fadeSlideUp 0.6s ease both;
             transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
             transform: translateX(-100%);
@@ -144,7 +144,7 @@
         }
         .sidebar.open {
             transform: translateX(0);
-            box-shadow: 0 0 60px rgba(0, 0, 0, 0.8), 4px 0 40px rgba(40, 100, 66, 0.12);
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.8), 4px 0 40px rgba(90, 62, 50, 0.12);
         }
 
         @media (min-width: 992px) {
@@ -191,7 +191,7 @@
         }
         .sidebar .logo i {
             color: var(--neon-cyan);
-            filter: drop-shadow(0 0 6px rgba(40, 100, 66, 0.8));
+            filter: drop-shadow(0 0 6px rgba(90, 62, 50, 0.8));
             font-size: clamp(1.2rem, 1.5vw + 0.4rem, 1.6rem);
         }
         .sidebar nav {
@@ -230,7 +230,7 @@
             flex-shrink: 0;
         }
         .sidebar nav ul li a:hover {
-            background: rgba(40, 100, 66, 0.06);
+            background: rgba(90, 62, 50, 0.06);
             border-color: var(--border-glow);
             color: #fff;
             transform: translateX(3px);
@@ -241,10 +241,10 @@
             border-radius: 10px;
         }
         .sidebar nav ul li a.active {
-            background: linear-gradient(90deg, rgba(40, 100, 66, 0.14), rgba(128, 97, 61, 0.08));
+            background: linear-gradient(90deg, rgba(90, 62, 50, 0.14), rgba(128, 97, 61, 0.08));
             border-left: 3px solid var(--neon-cyan);
             color: #fff;
-            box-shadow: inset 0 0 12px rgba(40, 100, 66, 0.12);
+            box-shadow: inset 0 0 12px rgba(90, 62, 50, 0.12);
         }
         .sidebar nav ul li a.active i {
             color: var(--neon-cyan);
@@ -339,7 +339,7 @@
         .top-bar .user-info .avatar {
             width: clamp(36px, 4vw, 44px);
             height: clamp(36px, 4vw, 44px);
-            background: radial-gradient(circle at 30% 30%, var(--neon-purple), #1a1030);
+            background: radial-gradient(circle at 30% 30%, var(--neon-purple), #2a161a);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -356,7 +356,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(40, 100, 66, 0.06);
+            background: rgba(90, 62, 50, 0.06);
             border: 1px solid var(--border-glow);
             border-radius: 10px;
             width: 44px;
@@ -481,13 +481,13 @@
         }
         .section-header h3 i {
             color: var(--neon-cyan) !important;
-            filter: drop-shadow(0 0 6px rgba(40, 100, 66, 0.6));
+            filter: drop-shadow(0 0 6px rgba(90, 62, 50, 0.6));
             font-size: clamp(1rem, 1.2vw + 0.3rem, 1.3rem);
         }
 
         /* ---------- Buttons ---------- */
         .btn-primary {
-            background: linear-gradient(135deg, #0d3a66, #08192e);
+            background: linear-gradient(135deg, #660d31, #231316);
             color: var(--neon-cyan);
             border: 1px solid var(--neon-cyan);
             padding: 0.5rem 1.2rem;
@@ -507,7 +507,7 @@
         }
         .btn-primary:hover {
             background: var(--neon-cyan);
-            color: #001018;
+            color: #10080a;
             box-shadow: var(--glow-cyan);
             transform: translateY(-2px);
         }
@@ -582,7 +582,7 @@
         }
         .btn-success:hover {
             background: var(--neon-green);
-            color: #001a0d;
+            color: #11090a;
             box-shadow: var(--glow-green);
             transform: translateY(-2px);
         }
@@ -647,7 +647,7 @@
         .table-wrap th {
             text-align: left;
             padding: 0.7rem 0.8rem;
-            background: rgba(40, 100, 66, 0.05);
+            background: rgba(90, 62, 50, 0.05);
             font-weight: 600;
             color: var(--neon-cyan);
             text-transform: uppercase;
@@ -667,7 +667,7 @@
             transition: var(--transition);
         }
         .table-wrap tr:hover td {
-            background: rgba(40, 100, 66, 0.045);
+            background: rgba(90, 62, 50, 0.045);
         }
         .table-wrap tr:last-child td {
             border-bottom: none;
@@ -686,11 +686,11 @@
             white-space: nowrap;
         }
         .badge-status.pending   { background: rgba(255, 194, 60, 0.12); color: var(--neon-amber); border-color: var(--neon-amber); }
-        .badge-status.confirmed { background: rgba(40, 100, 66, 0.12); color: var(--neon-cyan);  border-color: var(--neon-cyan); }
-        .badge-status.completed { background: rgba(57, 255, 158, 0.12); color: var(--neon-green); border-color: var(--neon-green); }
+        .badge-status.confirmed { background: rgba(90, 62, 50, 0.12); color: var(--neon-cyan);  border-color: var(--neon-cyan); }
+        .badge-status.completed { background: rgba(227, 85, 123, 0.12); color: var(--neon-green); border-color: var(--neon-green); }
         .badge-status.cancelled { background: rgba(255, 61, 95, 0.12); color: var(--neon-red);   border-color: var(--neon-red); }
         .badge-status.review   { background: rgba(255, 194, 60, 0.12); color: var(--neon-amber); border-color: var(--neon-amber); }
-        .badge-status.approved { background: rgba(57, 255, 158, 0.12); color: var(--neon-green); border-color: var(--neon-green); }
+        .badge-status.approved { background: rgba(227, 85, 123, 0.12); color: var(--neon-green); border-color: var(--neon-green); }
         .badge-status.rejected { background: rgba(255, 61, 95, 0.12); color: var(--neon-red);   border-color: var(--neon-red); }
 
         /* ---------- Forms ---------- */
@@ -741,7 +741,7 @@
         .admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus {
             outline: none;
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 0 4px rgba(40, 100, 66, 0.1), var(--glow-cyan);
+            box-shadow: 0 0 0 4px rgba(90, 62, 50, 0.1), var(--glow-cyan);
         }
         .admin-form textarea {
             resize: vertical;
@@ -811,7 +811,7 @@
         .admin-form form p input:focus, .admin-form form p select:focus, .admin-form form p textarea:focus {
             outline: none;
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 0 4px rgba(40, 100, 66, 0.1), var(--glow-cyan);
+            box-shadow: 0 0 0 4px rgba(90, 62, 50, 0.1), var(--glow-cyan);
         }
 
         /* ---------- List Items ---------- */
@@ -980,12 +980,12 @@
             box-shadow: var(--glow-purple);
         }
         .role-badge.admin {
-            background: rgba(40, 100, 66, 0.14);
+            background: rgba(90, 62, 50, 0.14);
             color: var(--neon-cyan);
             border-color: var(--neon-cyan);
         }
         .role-badge.user {
-            background: rgba(148, 163, 199, 0.12);
+            background: rgba(196, 164, 151, 0.12);
             color: var(--text-soft);
             border-color: var(--border-soft);
         }
@@ -1006,7 +1006,7 @@
         .form-select-sm:focus {
             outline: none;
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 0 3px rgba(40, 100, 66, 0.1);
+            box-shadow: 0 0 0 3px rgba(90, 62, 50, 0.1);
         }
 
         /* ---------- Utilities ---------- */
@@ -1058,14 +1058,14 @@
                 padding: 1rem !important;
             }
             .stat-card, .table-wrap, .admin-form, .list-item {
-                background: #0e1424 !important;
+                background: #201214 !important;
                 border-color: #333 !important;
                 backdrop-filter: none !important;
                 -webkit-backdrop-filter: none !important;
                 box-shadow: none !important;
             }
             body {
-                background: #060814 !important;
+                background: #11090a !important;
                 background-image: none !important;
             }
         }
@@ -1228,7 +1228,7 @@
         {% if messages %}
             <div class="messages-container" style="margin-bottom: 1.5rem;">
                 {% for message in messages %}
-                <div class="alert alert-{{ message.tags }}" style="padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: {% if message.tags == 'error' %}rgba(255,61,95,0.1); border:1px solid var(--neon-red); color: var(--neon-red);{% else %}rgba(34,211,238,0.1); border:1px solid var(--neon-green); color: var(--neon-green);{% endif %}">
+                <div class="alert alert-{{ message.tags }}" style="padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: {% if message.tags == 'error' %}rgba(255,61,95,0.1); border:1px solid var(--neon-red); color: var(--neon-red);{% else %}rgba(238, 116, 34,0.1); border:1px solid var(--neon-green); color: var(--neon-green);{% endif %}">
                     <i class="fas fa-{% if message.tags == 'error' %}exclamation-circle{% else %}check-circle{% endif %}"></i>
                     {{ message }}
                 </div>
@@ -1316,7 +1316,7 @@
                                 <td>{{ service.category }}</td>
                                 <td><span class="badge-status {% if service.active %}confirmed{% else %}cancelled{% endif %}">{{ service.active|yesno:"Active,Inactive" }}</span></td>
                                 <td>
-                                    <button class="btn-primary btn-sm" onclick="editService('{{ service.id }}', '{{ service.name|escapejs }}', '{{ service.category|escapejs }}', '{{ service.description|escapejs }}', '{{ service.active|yesno:"true,false" }}', '{{ service.icon|escapejs }}', '{{ service.icon_color|default:"#00d4ff" }}', '{{ service.payment_required|yesno:"true,false" }}')"><i class="fas fa-edit" aria-hidden="true"></i></button>
+                                    <button class="btn-primary btn-sm" onclick="editService('{{ service.id }}', '{{ service.name|escapejs }}', '{{ service.category|escapejs }}', '{{ service.description|escapejs }}', '{{ service.active|yesno:"true,false" }}', '{{ service.icon|escapejs }}', '{{ service.icon_color|default:"#ff6600" }}', '{{ service.payment_required|yesno:"true,false" }}')"><i class="fas fa-edit" aria-hidden="true"></i></button>
                                     <form method="post" style="display:inline;">
                                         {% csrf_token %}
                                         <input type="hidden" name="action" value="delete">
@@ -1377,7 +1377,7 @@
                     </div>
                     <div>
                         <label>Icon Color</label>
-                        <input type="color" name="icon_color" id="editSvcColor" value="#00d4ff">
+                        <input type="color" name="icon_color" id="editSvcColor" value="#ff6600">
                     </div>
                     <div class="form-actions">
                         <button type="button" class="btn-outline cancel-btn">Cancel</button>
@@ -1901,7 +1901,7 @@
                     <div class="list-item">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.3rem; width:100%;">
                             <div><strong>{{ contact.name }}</strong> ({{ contact.email }})</div>
-                            <span style="font-size:var(--fs-small); color:{% if contact.replied %}#1e8e3e{% else %}#d93c3c{% endif %};">
+                            <span style="font-size:var(--fs-small); color:{% if contact.replied %}#8e1e3c{% else %}#d93c3c{% endif %};">
                                 {{ contact.replied|yesno:"Resolved,Pending" }}
                             </span>
                         </div>
@@ -2437,7 +2437,7 @@
                 document.getElementById("editSvcStatus").value = active === 'true' ? 'true' : 'false';
                 document.getElementById("editSvcPaymentRequired").value = paymentRequired === 'true' ? 'true' : 'false';
                 document.getElementById("editSvcIcon").value = icon || '';
-                document.getElementById("editSvcColor").value = color || '#00d4ff';
+                document.getElementById("editSvcColor").value = color || '#ff6600';
                 document.getElementById("editServiceForm").style.display = "grid";
                 document.getElementById("editServiceForm").scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             };

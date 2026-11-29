@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matoshree Cyber — Palette preview</title>
+<link rel="stylesheet" href="../static/css/citizen-theme.css">
+<style>
+ body{margin:0} section{padding:28px 0} .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+ .swatch{width:96px;height:64px;border-radius:10px;border:1px solid var(--border-soft);display:flex;align-items:end;padding:6px;font-size:.72rem;font-weight:700}
+ .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+ .badge-status{display:inline-block;padding:4px 10px;border:1px solid;border-radius:99px;font-size:.85rem;font-weight:700}
+ .header{padding:12px 0;display:block;position:sticky;top:0}
+ .navbar{display:flex;justify-content:space-between;align-items:center}
+ .nav-links{display:flex;list-style:none;margin:0;padding:0}
+ .nav-links a{text-decoration:none}
+ .hero .container{display:grid}
+ .alert{padding:12px 14px;border:1px solid;border-radius:10px;margin:8px 0}
+ .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;text-decoration:none;cursor:pointer}
+ .footer{padding:24px 0;margin-top:20px}
+</style>
+<script>
+ // same mechanism the site uses
+ if(location.hash==='#dark')document.documentElement.classList.add('dark-mode');
+</script>
+</head>
+<body>
+<header class="header"><div class="container navbar">
+ <div class="nav-brand"><a href="#" style="text-decoration:none;font-weight:800">Matoshree <span class="brand-highlight">Cyber</span></a></div>
+ <ul class="nav-links"><li><a class="active" href="#">Home</a></li><li><a href="#">Services</a></li><li><a href="#">Schemes</a></li><li><a href="#">Contact</a></li></ul>
+ <button class="theme-toggle-btn" onclick="document.documentElement.classList.toggle('dark-mode')">Toggle theme</button>
+</div></header>
+
+<section class="hero"><div class="container">
+ <div class="hero-content">
+  <span class="hero-eyebrow">Trusted Digital Seva Kendra</span>
+  <h1>Government services, <span>made simple</span> for every family</h1>
+  <p>Aadhaar, PAN, certificates, scheme forms and more — one friendly counter, clear fees, no confusion.</p>
+  <div class="hero-buttons"><a class="btn btn-primary" href="#">Apply for a service</a><a class="btn btn-outline" href="#">Track application</a></div>
+ </div>
+ <div class="hero-grid"><div class="quick-help-heading">Quick help</div>
+  <div class="hero-grid-item"><i>★</i><span>Aadhaar<small>आधार सेवा</small></span></div>
+  <div class="hero-grid-item"><i>★</i><span>PAN Card<small>पॅन कार्ड</small></span></div>
+ </div>
+</div></section>
+
+<section><div class="container">
+ <div class="section-header"><h2>Our <span>Services</span></h2><p>Clear prices, honest guidance.</p></div>
+ <div class="grid3">
+  <div class="service-card"><div class="icon-wrap" style="display:grid;place-items:center;border-radius:14px">★</div><h3>Income Certificate</h3><p>Apply online with document help.</p></div>
+  <div class="pricing-card"><span class="badge">Most popular</span><div class="plan-name">PAN Application</div><div class="price">₹150 <small>/ service</small></div><p class="desc">Includes form filling and tracking.</p><a class="btn btn-primary" href="#">Book now</a></div>
+  <div class="review-card"><p class="review-text">Very helpful staff, my work was done the same day.</p><div class="reviewer">Sunita P.</div></div>
+ </div>
+</div></section>
+
+<section style="background:var(--bg-secondary)"><div class="container">
+ <h3>Status &amp; alerts</h3>
+ <div class="row">
+  <span class="badge-status pending">Pending</span><span class="badge-status confirmed">Confirmed</span><span class="badge-status cancelled">Cancelled</span>
+  <a href="#">Inline link</a><span style="color:var(--text-muted)">Muted text</span><span style="color:var(--text-dim)">Dim text</span>
+ </div>
+ <div class="alert alert-success">Success — payment received.</div>
+ <div class="alert alert-info">Info — documents are encrypted.</div>
+ <div class="alert alert-warning">Warning — please bring originals.</div>
+ <div class="alert alert-danger">Error — upload failed, try again.</div>
+ <form style="display:grid;gap:8px;max-width:420px;margin-top:14px"><label>Full name</label><input placeholder="Enter your name"><label>Service</label><select><option>Aadhaar update</option></select><button class="btn btn-primary" type="button">Submit</button></form>
+ <div class="row" style="margin-top:16px">
+  <div class="swatch" style="background:var(--neon-magenta);color:var(--bg-primary)">primary</div>
+  <div class="swatch" style="background:var(--neon-cyan);color:var(--bg-primary)">saffron</div>
+  <div class="swatch" style="background:var(--neon-purple);color:var(--bg-primary)">plum</div>
+  <div class="swatch" style="background:var(--brand-gold);color:#2A1519">turmeric</div>
+  <div class="swatch" style="background:var(--bg-card)">card</div>
+  <div class="swatch" style="background:var(--bg-secondary)">surface</div>
+ </div>
+</div></section>
+
+<footer class="footer"><div class="container"><div class="footer-col"><h4>Matoshree Cyber</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div><div class="footer-copy"><p>© Matoshree Cyber Center</p></div></div></footer>
+</body></html>

@@ -4,7 +4,7 @@ A Django application for a local CSC/cyber center: public service information, c
 
 ## Citizen-first interface refresh
 
-The public website and admin dashboard use a calmer, locally familiar visual system: warm ivory surfaces, saffron accents and trusted green actions. Light and dark appearance preferences are available. The interface uses larger form controls and touch targets, simpler navigation, a plain-language homepage story, a three-step service guide, and shared loading feedback for navigation and form submissions. The homepage includes short Marathi and Hindi service-category labels; the rest of the application is not yet fully translated, so do not present the site as fully multilingual until all form and workflow text has been reviewed and translated.
+The public website and admin dashboard use a calmer, locally familiar visual system: warm sandalwood surfaces, kumkum and saffron accents, and turmeric-gold success states (no green or blue). Light and dark appearance preferences are available. The interface uses larger form controls and touch targets, simpler navigation, a plain-language homepage story, a three-step service guide, and shared loading feedback for navigation and form submissions. The homepage includes short Marathi and Hindi service-category labels; the rest of the application is not yet fully translated, so do not present the site as fully multilingual until all form and workflow text has been reviewed and translated.
 
 The footer includes practical online-safety guidance and clarifies that Matoshree Cyber is an independent service centre, not a government department. Government authorities retain control over approvals, official fees and processing times. Hard-coded customer/experience counts were removed from the About page so the site does not publish unverified statistics.
 
@@ -204,3 +204,24 @@ The application form records elapsed time from the form GET to a successful subm
 - `docker-compose.yml` starts Django with PostgreSQL and persistent media volumes. Copy `.env.example` to `.env` before running `docker compose up --build`.
 - `.github/workflows/ci.yml` compiles Python, runs Django checks, checks for migration drift, and runs the test suite on push and pull request.
 - `corematoshree/views/` now splits the former monolithic `views.py` into authentication, public, dashboard, applications, payments, reports, system and shared helper modules. `corematoshree.views` re-exports them to keep the URL configuration stable.
+
+## Design system: Indian-inspired palette (light + dark)
+
+No green or blue is used anywhere. Colours live in `static/css/citizen-theme.css` (public site) and
+`static/css/dashboard-citizen.css` (admin dashboard). Open `design/palette-preview.html` to preview
+both modes (append `#dark` to the URL for dark mode).
+
+| Role | Light | Dark | Notes |
+|------|-------|------|-------|
+| Page background | `#FFF8EE` sandalwood | `#1B0F12` deep wine | cards `#FFFFFF` / `#2D1B20` |
+| Body text | `#2A1519` | `#FBF1E8` | 16:1 contrast |
+| Primary (links, headings accent) | `#A31D4F` kumkum-rani | `#FF8FB3` | `--neon-magenta` |
+| Accent (focus, highlights) | `#B8470B` saffron | `#FFB15E` | `--neon-cyan` |
+| Button gradient | `#C2490B` → `#A31D4F` | `#B8490E` → `#9E2350` | white text, 4.9:1+ |
+| Success / paid / confirmed | turmeric gold `#FFF3C9` / `#5B4300` | `#3E3314` / `#FFEBAF` | plus a ✓ symbol |
+| Warning / pending | `#FFE7D0` / `#7A3200` | `#4A2A15` / `#FFDDBE` | plus a ⏳ symbol |
+| Error / cancelled | `#FDE3E3` / `#7F1522` | `#4A2024` / `#FFD9DB` | plus a ✕ symbol |
+| Info | plum `#F6E8F7` / `#55205F` | `#3A2340` / `#F0D8F4` | |
+
+Legacy variable names (`--neon-cyan`, `--neon-magenta`, ...) are kept so existing templates keep working.
+Every text/background pair meets WCAG AA (4.5:1). Status is never conveyed by colour alone.
