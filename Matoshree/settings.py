@@ -16,6 +16,12 @@ if not os.path.exists(LOG_DIR):
 # SECURITY & DEBUG
 # ------------------------------------------------------------------
 DEBUG = config('DEBUG', default=False, cast=bool)
+# Production safety: never expose Django's technical debug page on Render.
+# Some older Render environments were manually set to DEBUG=True; this override
+# protects customer data and infrastructure details even until that env var is cleaned up.
+_IS_RENDER = bool(config('RENDER_EXTERNAL_HOSTNAME', default='') or config('RENDER_SERVICE_ID', default=''))
+if _IS_RENDER:
+    DEBUG = False
 SECRET_KEY = config('SECRET_KEY', default='')
 if not SECRET_KEY:
     if DEBUG:

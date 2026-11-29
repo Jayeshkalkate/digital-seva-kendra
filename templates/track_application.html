@@ -1,24 +1,56 @@
 {% extends "base.html" %}
-{% block title %}Track Application{% endblock %}
-{% block description %}Track your Matoshree service application status using your application number and phone number.{% endblock %}
+{% block title %}Track Your Application | Matoshree Cyber{% endblock %}
+{% block description %}Check the latest Matoshree Cyber application status using your application number and registered phone number.{% endblock %}
 {% block content %}
-<div class="container" style="max-width:850px">
-  <div class="card" style="padding:2rem">
-    <h1><i class="fas fa-search"></i> Track Application</h1>
-    <p>Enter the application number and phone number used when applying.</p>
-    <form method="post">{% csrf_token %}
-      <div class="field"><label>Application Number</label><input class="form-control" name="application_number" required placeholder="MAT-20261008-000123"></div>
-      <div class="field"><label>Phone Number</label><input class="form-control" name="phone" required placeholder="10 digit phone number"></div>
-      <button class="btn btn-primary" type="submit">Check Status</button>
-    </form>
+<section class="citizen-page">
+  <div class="citizen-container">
+    <header class="citizen-heading">
+      <span class="citizen-eyebrow"><i class="fas fa-file-circle-check"></i> Application help · अर्जाची माहिती</span>
+      <h1><i class="fas fa-magnifying-glass-chart"></i> Track Your Application</h1>
+      <p>Enter the application number and the same mobile number used when you applied. तुम्ही अर्ज करताना दिलेला अर्ज क्रमांक आणि मोबाईल नंबर भरा.</p>
+    </header>
+    <div class="citizen-two-column">
+      <div class="citizen-panel">
+        <h2>Check application status</h2>
+        <p class="citizen-muted">Your details are used only to find the matching application.</p>
+        <form method="post" class="citizen-form" autocomplete="on">
+          {% csrf_token %}
+          <div class="citizen-field">
+            <label for="application_number">Application Number <span>अर्ज क्रमांक</span></label>
+            <input id="application_number" class="form-control" name="application_number" required autocomplete="off" placeholder="e.g. MAT-20261129-000123" value="{{ request.POST.application_number|default:'' }}">
+          </div>
+          <div class="citizen-field">
+            <label for="phone">Registered Phone Number <span>नोंदणीकृत मोबाईल नंबर</span></label>
+            <input id="phone" class="form-control" name="phone" required inputmode="tel" pattern="[0-9+ -]{10,15}" placeholder="10 digit mobile number" value="{{ request.POST.phone|default:'' }}">
+          </div>
+          <button class="citizen-button" type="submit"><i class="fas fa-search"></i> Check Status · स्थिती तपासा</button>
+        </form>
+      </div>
+      <aside class="citizen-help-panel">
+        <h2><i class="fas fa-circle-info"></i> Where can I find my number?</h2>
+        <p>Your application number is shown on the receipt or confirmation message you received after submitting the application.</p>
+        <ul class="citizen-check-list">
+          <li><i class="fas fa-check-circle"></i> Use the same phone number given in the form.</li>
+          <li><i class="fas fa-check-circle"></i> Type the application number carefully.</li>
+          <li><i class="fas fa-check-circle"></i> Contact the centre if you have misplaced your receipt.</li>
+        </ul>
+        <a class="citizen-button citizen-button-outline" href="{% url 'home' %}#contact">Need help? Contact the centre</a>
+      </aside>
+    </div>
     {% if application %}
-    <hr><h2>{{ application.application_number }}</h2>
-    <p><strong>Service:</strong> {{ application.service.name }}</p>
-    <p><strong>Application status:</strong> {{ application.get_status_display }}</p>
-    <p><strong>Payment status:</strong> {{ application.get_payment_status_display }}</p>
-    <p><strong>Submitted:</strong> {{ application.created_at|date:"d M Y, h:i A" }}</p>
-    {% if application.rejection_reason %}<div class="notice">Reason: {{ application.rejection_reason }}</div>{% endif %}
+    <section class="citizen-panel citizen-result" aria-live="polite">
+      <div class="citizen-result-header"><div><span class="citizen-eyebrow">Application found</span><h2>{{ application.application_number }}</h2></div><span class="citizen-status">{{ application.get_status_display }}</span></div>
+      <div class="citizen-summary-grid">
+        <div><small>Service</small><strong>{{ application.service.name }}</strong></div>
+        <div><small>Applicant</small><strong>{{ application.full_name }}</strong></div>
+        <div><small>Application status</small><strong>{{ application.get_status_display }}</strong></div>
+        <div><small>Payment status</small><strong>{{ application.get_payment_status_display }}</strong></div>
+        <div><small>Submitted</small><strong>{{ application.created_at|date:"d M Y, h:i A" }}</strong></div>
+      </div>
+      {% if application.rejection_reason %}<div class="citizen-alert citizen-alert-warning"><strong>Additional information:</strong> {{ application.rejection_reason }}</div>{% endif %}
+      {% if user.is_authenticated and user == application.user %}<a class="citizen-button citizen-button-outline" href="{% url 'application_detail' application.id %}">Open full application details</a>{% endif %}
+    </section>
     {% endif %}
   </div>
-</div>
+</section>
 {% endblock %}

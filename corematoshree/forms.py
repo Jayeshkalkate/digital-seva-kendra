@@ -49,14 +49,25 @@ class CustomUserCreationForm(UserCreationForm):
 class ProfileUpdateForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ("first_name", "last_name", "email", "phone", "address")
+        fields = ("first_name", "last_name", "email", "phone", "address", "profile_image")
         widgets = {
             "first_name": forms.TextInput(attrs={"class": "form-control"}),
             "last_name": forms.TextInput(attrs={"class": "form-control"}),
             "email": forms.EmailInput(attrs={"class": "form-control"}),
             "phone": forms.TextInput(attrs={"class": "form-control"}),
             "address": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
+            "profile_image": forms.FileInput(attrs={"class": "form-control", "accept": "image/png,image/jpeg,image/webp"}),
         }
+
+    def clean_profile_image(self):
+        image = self.cleaned_data.get("profile_image")
+        if image and hasattr(image, "size"):
+            if image.size > 5 * 1024 * 1024:
+                raise forms.ValidationError("Profile photos must be 5 MB or smaller.")
+            content_type = getattr(image, "content_type", "")
+            if content_type and content_type not in {"image/jpeg", "image/png", "image/webp"}:
+                raise forms.ValidationError("Upload a JPG, PNG or WebP image.")
+        return image
 
 
 # ==========================

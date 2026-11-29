@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 
     {% block extra_head %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/citizen-pages.css' %}">
 
     <style>
         /* ============================================================
@@ -1135,7 +1136,7 @@
                     {% if user.is_authenticated %}
                         <li class="user-dropdown" role="none">
                             <button class="dropdown-trigger" aria-haspopup="true" aria-expanded="false" aria-label="User menu" role="menuitem" type="button">
-                                <i class="fas fa-user-circle" aria-hidden="true"></i>
+                                {% if user.profile_image %}<img class="nav-profile-image" src="{{ user.profile_image.url }}" alt="" loading="lazy">{% else %}<i class="fas fa-user-circle" aria-hidden="true"></i>{% endif %}
                                 <span class="username">{{ user.username }}</span>
                                 <i class="fas fa-chevron-down" aria-hidden="true"></i>
                             </button>

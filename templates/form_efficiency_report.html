@@ -1,22 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Form Completion Metrics | Matoshree Cyber{% endblock %}
+{% block title %}Application Form Efficiency | Matoshree Cyber{% endblock %}
 {% block content %}
-<section class="container" style="max-width:900px;padding:3rem 1rem;">
-  <h1>Application Form Efficiency</h1><p>Instrumented elapsed time from opening the service form to successful submission.</p>
-  <div class="row g-3">
-    <div class="col-md-6"><div class="card p-4 h-100"><h2>Manual entry</h2><p class="display-5">{% if summary.manual.average_seconds %}{{ summary.manual.average_seconds }}s{% else %}—{% endif %}</p><p class="text-muted">Average across {{ summary.manual.count }} measured submissions.</p></div></div>
-    <div class="col-md-6"><div class="card p-4 h-100"><h2>OCR-assisted</h2><p class="display-5">{% if summary.ocr.average_seconds %}{{ summary.ocr.average_seconds }}s{% else %}—{% endif %}</p><p class="text-muted">Average across {{ summary.ocr.count }} measured submissions.</p></div></div>
-  </div>
-  {% if comparison %}
-    <div class="alert alert-info mt-3">
-      {% if comparison.faster %}
-        <strong>Observed average time saved:</strong> {{ comparison.seconds }} seconds{% if comparison.percent is not None %} ({{ comparison.percent }}%){% endif %} with OCR assistance.
-      {% else %}
-        <strong>Observed difference:</strong> OCR-assisted submissions took {{ comparison.seconds }} seconds{% if comparison.percent is not None %} ({{ comparison.percent }}%){% endif %} longer on average.
-      {% endif %}
-      Based on the currently recorded submissions only.
-    </div>
-  {% endif %}
-  <p class="small text-muted mt-3">These are measured application-session times, not a controlled study. Collect enough submissions in both groups before publishing a before/after claim.</p>
-</section>
+<section class="citizen-page"><div class="citizen-container">
+  <header class="citizen-heading"><span class="citizen-eyebrow"><i class="fas fa-stopwatch"></i> Admin report · प्रशासक अहवाल</span><h1>Application Form Efficiency</h1><p>Compare measured completion times for regular form filling and OCR-assisted prefill. Use the results to understand whether document scanning is saving customers time.</p></header>
+  <div class="citizen-metric-grid"><article class="citizen-metric-card"><span>Manual entry</span><strong>{% if summary.manual.average_seconds %}{{ summary.manual.average_seconds }} sec{% else %}—{% endif %}</strong><small>Average across {{ summary.manual.count }} measured submission(s)</small></article><article class="citizen-metric-card"><span>OCR-assisted</span><strong>{% if summary.ocr.average_seconds %}{{ summary.ocr.average_seconds }} sec{% else %}—{% endif %}</strong><small>Average across {{ summary.ocr.count }} measured submission(s)</small></article><article class="citizen-metric-card"><span>Observed comparison</span><strong>{% if comparison %}{% if comparison.faster %}{{ comparison.percent }}% faster{% else %}{{ comparison.percent }}% slower{% endif %}{% else %}Collecting data{% endif %}</strong><small>Only calculated when both groups contain submissions</small></article></div>
+  {% if comparison %}<div class="citizen-alert citizen-alert-info">{% if comparison.faster %}<strong>Observed average time saved:</strong> {{ comparison.seconds }} seconds per submission.{% else %}<strong>Observed average difference:</strong> OCR-assisted submissions took {{ comparison.seconds }} seconds longer per submission.{% endif %} This is based on recorded submissions, not a controlled experiment.</div>{% else %}<div class="citizen-alert citizen-alert-warning">There are not yet enough recorded submissions in both groups to make a before-and-after comparison. Continue collecting data.</div>{% endif %}
+  <div class="citizen-two-column"><div class="citizen-panel"><h2>How to read this report</h2><ol class="citizen-steps"><li>Manual submissions record the time between opening the service form and submitting it.</li><li>OCR submissions record the same interval when the OCR prefill was used.</li><li>Compare the averages only after both groups have a reasonable number of submissions.</li></ol></div><div class="citizen-help-panel"><h2>Good measurement practice</h2><p>Do not publish a speed improvement claim until the sample size, service type and time period are stated. OCR suggestions must always be checked by the applicant before submission.</p></div></div>
+</div></section>
 {% endblock %}

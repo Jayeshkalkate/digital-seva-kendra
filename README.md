@@ -225,3 +225,21 @@ both modes (append `#dark` to the URL for dark mode).
 
 Legacy variable names (`--neon-cyan`, `--neon-magenta`, ...) are kept so existing templates keep working.
 Every text/background pair meets WCAG AA (4.5:1). Status is never conveyed by colour alone.
+
+
+## Citizen-facing service catalogue and account profiles
+
+The citizen portal now includes searchable services, grouped required-document lists, searchable official government portals, service-charge visibility (unpublished charges show “Confirm at centre”), improved application tracking, a private document locker, a profile-photo option, and a measured form-efficiency report. Migration `0037_user_profile_image` adds the optional profile image field. Migration `0038_seed_citizen_services` adds common assistance service entries and the Aadhaar checklist supplied by the centre. Review the seeded services in the admin dashboard and deactivate any service that the centre does not currently provide.
+
+Official portal links are external references. Applicants should confirm current eligibility, forms, fees and document rules on the department's own site before submitting.
+
+## Production security
+
+- Keep `DEBUG=False` in Render. The application also forces debug mode off whenever Render's `RENDER_EXTERNAL_HOSTNAME` or `RENDER_SERVICE_ID` is present, even if an old environment variable says otherwise.
+- The detailed Django debug page must never be exposed publicly. If a debug page has been exposed, inspect and rotate credentials if any sensitive values were visible or logged.
+- Apply database migrations during deployment before accepting traffic.
+- Do not put production secrets, database dumps, customer files or uploaded application documents in Git or project ZIPs.
+
+## Profile images
+
+Customers can add or replace their profile photo from My Profile. JPG, PNG and WebP images are accepted, maximum 5 MB. The profile image is stored through the configured media storage backend.

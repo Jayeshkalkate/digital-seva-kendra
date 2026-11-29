@@ -2,6 +2,11 @@ from ._imports import *
 from .helpers import *
 from ..services.notifications import notify_appointment_update
 
+# Shared cache keys used by both admin and super-admin dashboard views.
+DASHBOARD_CACHE_KEY = "matoshree_admin_dashboard_common_v2"
+DASHBOARD_CACHE_TTL = 90
+SECTION_CACHE_TTL = 60
+
 def _get_dashboard_common_data():
     cache_key = DASHBOARD_CACHE_KEY
     cached = cache.get(cache_key)

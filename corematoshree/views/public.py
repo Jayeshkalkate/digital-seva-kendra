@@ -1,4 +1,5 @@
 from ._imports import *
+from django.db.models import Prefetch
 from .helpers import *
 
 def home(request):
@@ -60,7 +61,12 @@ def team(request):
 
 
 def services(request):
-    services_qs = Service.objects.filter(active=True).order_by('name').only('id', 'name', 'description', 'icon', 'icon_color')
+    search_query = (request.GET.get("q") or "").strip()
+    services_qs = Service.objects.filter(active=True).order_by('name').only('id', 'name', 'category', 'description', 'icon', 'icon_color')
+    if search_query:
+        services_qs = services_qs.filter(
+            Q(name__icontains=search_query) | Q(category__icontains=search_query) | Q(description__icontains=search_query)
+        )
     paginator = Paginator(services_qs, 12)
     page = request.GET.get('page')
     try:
@@ -72,6 +78,7 @@ def services(request):
     return render(request, 'services.html', {
         'business': get_business(),
         'services': services_page,
+        'search_query': search_query,
     })
 
 
@@ -188,27 +195,36 @@ def faq(request):
 
 
 def documents(request):
-    documents_qs = RequiredDocument.objects.select_related('service').all().only(
-        'id', 'service__name', 'document_name'
-    ).order_by('service__name', 'document_name')
-    paginator = Paginator(documents_qs, 20)
-    page = request.GET.get('page')
-    try:
-        documents_page = paginator.page(page)
-    except PageNotAnInteger:
-        documents_page = paginator.page(1)
-    except EmptyPage:
-        documents_page = paginator.page(paginator.num_pages)
+    search_query = (request.GET.get("q") or "").strip()
+    selected_service_id = (request.GET.get("service") or "").strip()
+    services_qs = Service.objects.filter(active=True).order_by("name")
+    if selected_service_id.isdigit():
+        services_qs = services_qs.filter(pk=int(selected_service_id))
+    if search_query:
+        services_qs = services_qs.filter(
+            Q(name__icontains=search_query) | Q(category__icontains=search_query)
+            | Q(description__icontains=search_query)
+            | Q(requireddocument__document_name__icontains=search_query)
+        ).distinct()
+    services_list = services_qs.prefetch_related(Prefetch(
+        "requireddocument_set",
+        queryset=RequiredDocument.objects.order_by("document_name"),
+        to_attr="document_items",
+    ))
     return render(request, 'required_document.html', {
         'business': get_business(),
-        'documents_page': documents_page,
+        'services': services_list,
+        'search_query': search_query,
+        'selected_service_id': selected_service_id,
     })
 
 
-
 def downloads(request):
+    search_query = (request.GET.get("q") or "").strip()
     forms_qs = DownloadForm.objects.all().order_by('-uploaded_at').only('id', 'title', 'category', 'pdf')
-    paginator = Paginator(forms_qs, 20)
+    if search_query:
+        forms_qs = forms_qs.filter(Q(title__icontains=search_query) | Q(category__icontains=search_query))
+    paginator = Paginator(forms_qs, 30)
     page = request.GET.get('page')
     try:
         forms_page = paginator.page(page)
@@ -216,26 +232,39 @@ def downloads(request):
         forms_page = paginator.page(1)
     except EmptyPage:
         forms_page = paginator.page(paginator.num_pages)
+    official_forms = [
+        {"title": "Aadhaar enrolment & update forms", "category": "UIDAI · Government of India", "description": "Official forms and supporting-document guidance for Aadhaar enrolment and updates.", "url": "https://uidai.gov.in/en/enrolment-documents"},
+        {"title": "PAN application and correction", "category": "Income Tax Department / Protean", "description": "Current PAN application types, instructions and online application links.", "url": "https://tinpan.proteantech.in/services/pan/pan-index.html"},
+        {"title": "Voter registration forms (Forms 6, 6A, 7 and 8)", "category": "Election Commission of India", "description": "New voter registration, overseas voter registration, deletion and corrections.", "url": "https://voters.eci.gov.in/"},
+        {"title": "Passport Seva application", "category": "Ministry of External Affairs", "description": "Official Passport Seva portal for new and re-issue passport applications.", "url": "https://services2.passportindia.gov.in/forms/Home/homeScreen"},
+        {"title": "Udyam / MSME registration", "category": "Ministry of MSME", "description": "Government of India Udyam registration portal. Registration is free on the official portal.", "url": "https://udyamregistration.gov.in/"},
+        {"title": "DigiLocker", "category": "Digital India", "description": "Access and manage documents issued through participating government departments.", "url": "https://www.digilocker.gov.in/"},
+        {"title": "Income Tax e-Filing", "category": "Income Tax Department", "description": "Official income-tax e-filing portal, forms and online services.", "url": "https://www.incometax.gov.in/iec/foportal/"},
+    ]
+    if search_query:
+        term = search_query.casefold()
+        official_forms = [item for item in official_forms if term in " ".join(item.values()).casefold()]
     return render(request, 'download_forms.html', {
         'business': get_business(),
         'forms': forms_page,
+        'official_forms': official_forms,
+        'search_query': search_query,
     })
 
 
-
 def charges(request):
-    charges_qs = ServiceCharge.objects.select_related('service').only('id', 'service__name', 'charge')
-    paginator = Paginator(charges_qs, 20)
-    page = request.GET.get('page')
-    try:
-        charges_page = paginator.page(page)
-    except PageNotAnInteger:
-        charges_page = paginator.page(1)
-    except EmptyPage:
-        charges_page = paginator.page(paginator.num_pages)
+    search_query = (request.GET.get("q") or "").strip()
+    services_qs = Service.objects.filter(active=True).order_by("name")
+    if search_query:
+        services_qs = services_qs.filter(Q(name__icontains=search_query) | Q(category__icontains=search_query))
+    charge_map = {}
+    for item in ServiceCharge.objects.select_related("service").order_by("id"):
+        charge_map.setdefault(item.service_id, item)
+    service_rows = [{"service": service, "charge": charge_map.get(service.pk), "has_charge": service.pk in charge_map} for service in services_qs]
     return render(request, 'service_charges.html', {
         'business': get_business(),
-        'charges': charges_page,
+        'service_rows': service_rows,
+        'search_query': search_query,
     })
 
 

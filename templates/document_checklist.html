@@ -1,31 +1,26 @@
 {% extends "base.html" %}
-{% block title %}Document Checklist | Matoshree Cyber{% endblock %}
+{% block title %}Document Checklist Assistant | Matoshree Cyber{% endblock %}
+{% block description %}Check which documents you need before applying for a service at Matoshree Cyber.{% endblock %}
 {% block content %}
-<section class="container" style="max-width:980px;padding:3rem 1rem;">
-  <h1><i class="fas fa-clipboard-check"></i> Document Checklist Assistant</h1>
-  <p>Choose a service to see its required documents. When signed in, we also compare the requirements with documents in your private locker.</p>
-  <form method="get" class="card p-3 mb-4">
-    <label for="service">Select a service</label>
-    <select class="form-control" id="service" name="service" required>
-      <option value="">Choose service</option>
-      {% for item in services %}<option value="{{ item.id }}" {% if selected_service.id == item.id %}selected{% endif %}>{{ item.name }}</option>{% endfor %}
-    </select>
-    <button class="btn btn-primary mt-3" type="submit">Check documents</button>
-  </form>
+<section class="citizen-page"><div class="citizen-container">
+  <header class="citizen-heading"><span class="citizen-eyebrow"><i class="fas fa-clipboard-check"></i> Be prepared · आधी तयारी करा</span><h1>Document Checklist Assistant</h1><p>Choose the service you need and see the documents to keep ready. If you sign in, we can also compare the list with the files in your private locker.</p></header>
+  <div class="citizen-panel">
+    <form method="get" class="citizen-form citizen-search-form">
+      <div class="citizen-field"><label for="service-search">Find a service <span>सेवा शोधा</span></label><input class="form-control" id="service-search" name="q" value="{{ search_query }}" placeholder="Search Aadhaar, PAN, printing, voter ID…"></div>
+      <div class="citizen-field"><label for="service">Select a service</label><select class="form-control" id="service" name="service" required><option value="">Choose service</option>{% for item in services %}<option value="{{ item.id }}" {% if selected_service.id == item.id %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></div>
+      <button class="citizen-button" type="submit"><i class="fas fa-list-check"></i> Check documents</button>
+    </form>
+    <p class="citizen-help-text">Tip: type a few letters in the search box to narrow the service list. तुमची सेवा पटकन शोधण्यासाठी नाव टाइप करा.</p>
+  </div>
   {% if selected_service %}
-    <h2>{{ selected_service.name }}</h2>
-    {% if checklist.items %}
-      <div class="list-group">
-      {% for item in checklist.items %}
-        <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <span>{{ item.name }}</span>
-          {% if item.available %}<span class="badge badge-success">In your locker</span>{% else %}<span class="badge badge-warning">Missing{% if not user.is_authenticated %} – sign in to compare your locker{% endif %}</span>{% endif %}
-        </div>
-      {% endfor %}
-      </div>
-      {% if checklist.missing %}<p class="mt-3"><strong>Still needed:</strong> {{ checklist.missing|join:", " }}</p>{% else %}<div class="alert alert-success mt-3">All listed documents appear to be available in your locker. Confirm the latest version before applying.</div>{% endif %}
-    {% else %}<div class="alert alert-info">No required documents have been configured for this service yet. Contact the center before submitting.</div>{% endif %}
-    {% if user.is_authenticated %}<a class="btn btn-outline-primary mt-3" href="{% url 'document_locker' %}">Open my document locker</a>{% else %}<a class="btn btn-outline-primary mt-3" href="{% url 'login' %}">Sign in to compare your documents</a>{% endif %}
+  <section class="citizen-panel citizen-checklist-result">
+    <div class="citizen-result-header"><div><span class="citizen-eyebrow">Required documents · आवश्यक कागदपत्रे</span><h2>{{ selected_service.name }}</h2><p class="citizen-muted">Please check that each document is current, clear and readable.</p></div><a class="citizen-button" href="{% url 'apply_service' selected_service.id %}"><i class="fas fa-paper-plane"></i> Apply for this service</a></div>
+    {% if checklist.items %}<div class="citizen-document-list">{% for item in checklist.items %}<div class="citizen-document-row"><div class="citizen-document-icon"><i class="fas fa-file-lines"></i></div><div class="citizen-document-copy"><strong>{{ item.name }}</strong><small>{% if item.available %}A matching document is saved in your locker.{% else %}Keep this document ready before applying.{% endif %}</small></div>{% if item.available %}<span class="citizen-pill citizen-pill-success"><i class="fas fa-check"></i> In locker</span>{% else %}<span class="citizen-pill citizen-pill-warning">Needed</span>{% endif %}</div>{% endfor %}</div>
+      {% if checklist.missing %}<div class="citizen-alert citizen-alert-warning"><strong>Still to arrange:</strong> {{ checklist.missing|join:", " }}</div>{% else %}<div class="citizen-alert citizen-alert-success">All listed items appear to be in your locker. Please confirm that each copy is still valid before applying.</div>{% endif %}
+    {% else %}<div class="citizen-alert citizen-alert-info">The centre has not added a document checklist for this service yet. Please contact us before applying.</div>{% endif %}
+    <div class="citizen-actions">{% if user.is_authenticated %}<a class="citizen-button citizen-button-outline" href="{% url 'document_locker' %}"><i class="fas fa-lock"></i> Open my document locker</a>{% else %}<a class="citizen-button citizen-button-outline" href="{% url 'login' %}">Sign in to compare your documents</a>{% endif %}<a class="citizen-text-link" href="{% url 'documents' %}?service={{ selected_service.id }}">View service document list</a></div>
+  </section>
   {% endif %}
-</section>
+  <div class="citizen-note"><i class="fas fa-shield-heart"></i><div><strong>Your documents stay private.</strong><p>Locker files are available only to your account. A checklist is a preparation aid; the relevant department may ask for additional documents.</p></div></div>
+</div></section>
 {% endblock %}

@@ -56,6 +56,7 @@ class User(AbstractUser):
         "Address",
         blank=True,
     )
+    profile_image = models.ImageField("Profile Photo", upload_to="profiles/", blank=True, null=True)
 
     def save(self, *args, **kwargs):
         # A Django superuser must retain top-level privileges in the custom RBAC

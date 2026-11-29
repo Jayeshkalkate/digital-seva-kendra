@@ -124,3 +124,51 @@ class AppointmentSlotApiTests(TestCase):
     def test_invalid_receipt_token_is_not_verified(self):
         response = self.client.get(reverse("verify_receipt", kwargs={"token": "not-a-valid-signature"}))
         self.assertEqual(response.status_code, 404)
+
+
+class CitizenPortalRegressionTests(TestCase):
+    def test_dashboard_cache_constants_are_defined(self):
+        from .views.dashboard import DASHBOARD_CACHE_KEY, DASHBOARD_CACHE_TTL, SECTION_CACHE_TTL
+        self.assertTrue(DASHBOARD_CACHE_KEY)
+        self.assertGreater(DASHBOARD_CACHE_TTL, 0)
+        self.assertGreater(SECTION_CACHE_TTL, 0)
+
+    def test_required_documents_are_grouped_by_service(self):
+        from .models import RequiredDocument
+        service = Service.objects.create(name="Aadhaar Service Assistance", category="Identity", active=True)
+        RequiredDocument.objects.create(service=service, document_name="Valid Proof of Address")
+        response = self.client.get(reverse("documents"), {"service": service.pk})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Aadhaar Service Assistance")
+        self.assertContains(response, "Valid Proof of Address")
+        self.assertContains(response, "Apply for this service")
+
+    def test_services_search_filters_by_service_name(self):
+        Service.objects.create(name="PAN Card Assistance", category="Identity", active=True)
+        Service.objects.create(name="Document Scanning", category="Digital", active=True)
+        response = self.client.get(reverse("services"), {"q": "PAN"})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "PAN Card Assistance")
+        self.assertNotContains(response, "Document Scanning")
+
+    def test_downloads_page_contains_official_portal_catalogue(self):
+        response = self.client.get(reverse("downloads"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Aadhaar enrolment")
+        self.assertContains(response, "Election Commission")
+
+    def test_charges_page_lists_services_without_inventing_a_fee(self):
+        Service.objects.create(name="Printing and Scanning", category="Digital", active=True)
+        response = self.client.get(reverse("charges"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Printing and Scanning")
+        self.assertContains(response, "Confirm at centre")
+
+    def test_charges_page_displays_a_published_zero_fee(self):
+        from .models import ServiceCharge
+        service = Service.objects.create(name="Free Document Guidance", category="General", active=True)
+        ServiceCharge.objects.create(service=service, charge=0)
+        response = self.client.get(reverse("charges"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Free Document Guidance")
+        self.assertContains(response, "₹0.00")

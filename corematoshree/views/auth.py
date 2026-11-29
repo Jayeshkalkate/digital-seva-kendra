@@ -26,7 +26,7 @@ def register(request):
 @login_required
 def profile(request):
     if request.method == 'POST':
-        form = ProfileUpdateForm(request.POST, instance=request.user)
+        form = ProfileUpdateForm(request.POST, request.FILES, instance=request.user)
         if form.is_valid():
             form.save()
             audit(request, 'profile_updated', request.user, {'fields': sorted(form.changed_data)})

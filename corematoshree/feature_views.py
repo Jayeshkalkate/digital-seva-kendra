@@ -9,6 +9,7 @@ from django.contrib.auth.decorators import login_required
 from django.core import signing
 from django.http import FileResponse, JsonResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.db.models import Q
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
@@ -22,7 +23,10 @@ logger = logging.getLogger(__name__)
 
 
 def document_checklist(request):
+    search_query = (request.GET.get("q") or "").strip()
     services = Service.objects.filter(active=True).order_by("name")
+    if search_query:
+        services = services.filter(Q(name__icontains=search_query) | Q(category__icontains=search_query))
     selected_service = None
     checklist = None
     service_id = request.GET.get("service") or request.POST.get("service")
@@ -33,7 +37,7 @@ def document_checklist(request):
         checklist = build_checklist(required, list(locker))
     return render(request, "document_checklist.html", {
         "business": _business_context(), "services": services,
-        "selected_service": selected_service, "checklist": checklist,
+        "selected_service": selected_service, "checklist": checklist, "search_query": search_query,
     })
 
 
