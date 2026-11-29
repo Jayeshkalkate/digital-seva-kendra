@@ -37,7 +37,7 @@
           <li><a href="{% url 'services' %}">Services</a></li>
           <li><a href="{% url 'gallery' %}">Gallery</a></li>
           <li><a href="{% url 'reviews' %}">Reviews</a></li>
-          <li><a href="{% url 'track_application' %}">Track Application</a></li>
+          <li><a href="{% url 'track_application' %}">Track Status</a></li>
         </ul>
       </div>
 
@@ -65,6 +65,13 @@
         </ul>
       </div>
       
+    </div>
+
+    <div class="footer-safety-note">
+      <p><strong>Stay safe online:</strong> Never share your UPI PIN, banking password or account password. Read OTP prompts carefully and enter an OTP yourself only when you understand the action.</p>
+      <p class="footer-marathi" lang="mr"><strong>ऑनलाइन सुरक्षितता:</strong> तुमचा UPI PIN, बँकेचा पासवर्ड किंवा OTP कोणालाही सांगू नका. OTP कशासाठी वापरला जात आहे हे समजल्यावरच तो स्वतः भरा.</p>
+      <p><strong>Please note:</strong> Matoshree Cyber is an independent digital service centre, not a government department. Government offices make the final decisions on applications, approvals, official fees and processing times.</p>
+      <p class="footer-marathi" lang="mr"><strong>महत्त्वाची सूचना:</strong> मातोश्री सायबर हे स्वतंत्र डिजिटल सेवा केंद्र आहे; शासकीय कार्यालय नाही. अर्ज मंजूर करणे, अधिकृत शुल्क आणि प्रक्रियेचा कालावधी याबाबतचा अंतिम निर्णय संबंधित शासकीय विभाग घेतो.</p>
     </div>
 
     <!-- Social Icons Row -->
@@ -180,7 +187,7 @@
   }
 
   .footer-col ul li a:hover {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
 
   /* ----- Brand and contact ----- */
@@ -193,7 +200,7 @@
 
   .brand-small .icon {
     font-size: 1.6rem;
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     width: 40px;
     text-align: center;
   }
@@ -206,7 +213,7 @@
   }
 
   .brand-small .name span {
-    background: var(--gradient-cyber, linear-gradient(135deg, #00f0ff, #a855f7));
+    background: var(--gradient-cyber, linear-gradient(135deg, #A95012, #80613D));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -235,7 +242,7 @@
   }
 
   .footer-contact p i {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     width: 18px;
     font-size: 0.9rem;
     flex-shrink: 0;
@@ -272,9 +279,9 @@
   }
 
   .socials a:hover {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     transform: translateY(-2px);
-    background: rgba(0, 240, 255, 0.08);
+    background: rgba(40, 100, 66, 0.08);
   }
 
   /* ----- Copyright & Developer Credit ----- */
@@ -290,7 +297,7 @@
   }
 
   .developer-credit a {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     text-decoration: none;
     transition: color 0.3s ease;
   }
@@ -437,8 +444,8 @@
   /* ----- Safari < 15.4: background-clip text fallback ----- */
   @supports not (background-clip: text) {
     .brand-small .name span {
-      -webkit-text-fill-color: #00f0ff;
-      color: #00f0ff;
+      -webkit-text-fill-color: #A95012;
+      color: #A95012;
       background: none;
     }
   }

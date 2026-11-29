@@ -2,7 +2,7 @@
 
 {% load static %}
 
-{% block title %}Homepage{% endblock %}
+{% block title %}Matoshree Cyber | Local Digital Services & Citizen Help{% endblock %}
 
 {% block extra_head %}
 <!-- ============================================================
@@ -29,7 +29,7 @@
         right: -10%;
         width: min(700px, 80vw);
         height: min(700px, 80vw);
-        background: radial-gradient(circle, rgba(0, 240, 255, 0.05) 0%, transparent 70%);
+        background: radial-gradient(circle, rgba(40, 100, 66, 0.05) 0%, transparent 70%);
         border-radius: 50%;
         pointer-events: none;
         z-index: 0;
@@ -41,7 +41,7 @@
         left: -10%;
         width: min(600px, 70vw);
         height: min(600px, 70vw);
-        background: radial-gradient(circle, rgba(168, 85, 247, 0.04) 0%, transparent 70%);
+        background: radial-gradient(circle, rgba(128, 97, 61, 0.04) 0%, transparent 70%);
         border-radius: 50%;
         pointer-events: none;
         z-index: 0;
@@ -108,11 +108,11 @@
     .btn-primary {
         background: var(--gradient-cyan);
         color: #fff !important;
-        box-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
+        box-shadow: 0 0 24px rgba(40, 100, 66, 0.2);
     }
     .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 0 40px rgba(0, 240, 255, 0.35);
+        box-shadow: 0 0 40px rgba(40, 100, 66, 0.35);
     }
     .btn-outline {
         background: transparent;
@@ -121,7 +121,7 @@
     }
     .btn-outline:hover {
         border-color: var(--neon-cyan);
-        background: rgba(0, 240, 255, 0.08);
+        background: rgba(40, 100, 66, 0.08);
     }
     .btn-whatsapp {
         display: inline-flex;
@@ -169,7 +169,7 @@
         min-height: 90px;
     }
     .hero-grid-item:hover {
-        background: rgba(0, 240, 255, 0.06);
+        background: rgba(40, 100, 66, 0.06);
         transform: translateY(-4px);
         border-color: var(--neon-cyan);
         box-shadow: var(--glow-cyan);
@@ -234,7 +234,7 @@
         transition: all 0.3s ease;
         flex-shrink: 0;
         background: var(--gradient-cyan);
-        box-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
+        box-shadow: 0 0 24px rgba(40, 100, 66, 0.2);
     }
     .service-card:hover .icon-wrap {
         transform: scale(1.08) rotate(-4deg);
@@ -300,12 +300,12 @@
         font-weight: 900;
         color: var(--neon-cyan);
         margin: 6px 0 2px;
-        text-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+        text-shadow: 0 0 30px rgba(40, 100, 66, 0.15);
         transition: all 0.3s ease;
     }
     .pricing-card:hover .price {
         color: var(--neon-magenta);
-        text-shadow: 0 0 30px rgba(255, 45, 149, 0.25);
+        text-shadow: 0 0 30px rgba(169, 80, 18, 0.25);
     }
     .pricing-card .price small {
         font-size: 1rem;
@@ -355,7 +355,7 @@
         padding: 4px 14px;
         border-radius: var(--radius-pill);
         letter-spacing: 0.5px;
-        box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+        box-shadow: 0 0 20px rgba(40, 100, 66, 0.25);
     }
     .pricing-card .btn-primary {
         margin-top: auto;
@@ -857,8 +857,8 @@
     }
     @supports not (background-clip: text) {
         .hero-content h1 span, .section-header h2 span, .location-info h2 span {
-            -webkit-text-fill-color: #00f0ff;
-            color: #00f0ff;
+            -webkit-text-fill-color: #A95012;
+            color: #A95012;
             background: none;
         }
     }
@@ -924,43 +924,118 @@
 <section class="hero animate-on-load" id="home">
     <div class="container">
         <div class="hero-content">
+            <div class="hero-eyebrow"><i class="fas fa-handshake" aria-hidden="true"></i> Your local digital service centre</div>
             <h1>
-                Next‑Gen<br />
-                <span>Cyber</span> Services
+                Everyday digital work,<br />
+                <span>made easier.</span>
             </h1>
             <p>
-                Fast, reliable &amp; affordable digital solutions — from document
-                printing to Aadhaar, PAN, passport services and more. Built for the
-                future.
+                Need help with an online form, application, document, print or scan?
+                Matoshree Cyber helps you understand the steps and complete your digital work
+                with care, clear guidance and support.
             </p>
+            <p class="hero-local-summary" lang="mr">ऑनलाइन फॉर्म, अर्ज, कागदपत्रे आणि प्रिंट-स्कॅनसाठी सोपी व समजण्यासारखी मदत.</p>
+            <div class="hero-trust-line hero-local-language" aria-label="Service categories in Marathi and Hindi">
+                <span lang="mr">ऑनलाइन फॉर्म • कागदपत्रे • अर्ज • प्रिंट आणि स्कॅन</span>
+                <span lang="hi">ऑनलाइन फ़ॉर्म • दस्तावेज़ • आवेदन • प्रिंट और स्कैन</span>
+            </div>
             <div class="hero-buttons">
-                <a href="#services" class="btn-primary" aria-label="Explore services">
-                    <i class="fas fa-arrow-right" aria-hidden="true"></i> Explore
+                <a href="#services" class="btn-primary" aria-label="View available services">
+                    <i class="fas fa-list-check" aria-hidden="true"></i> View Services
+                    <small lang="mr">सेवा पाहा</small>
                 </a>
-                <a href="#contact" class="btn-outline" aria-label="Contact us">
-                    <i class="fas fa-phone" aria-hidden="true"></i> Contact
+                <a href="{% url 'track_application' %}" class="btn-outline" aria-label="Track your application">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i> Track Status
+                    <small lang="mr">अर्जाची स्थिती तपासा</small>
                 </a>
             </div>
         </div>
-        <div class="hero-grid">
-            <div class="hero-grid-item">
-                <i class="fas fa-file-alt" aria-hidden="true"></i><span>Online Forms</span>
+        <div class="hero-grid" aria-label="Common service categories">
+            <div class="quick-help-heading">What do you need help with?</div>
+            <a href="{% url 'services' %}" class="hero-grid-item">
+                <i class="fas fa-file-pen" aria-hidden="true"></i><span>Online Forms<small lang="mr">ऑनलाइन फॉर्म</small></span>
+            </a>
+            <a href="{% url 'services' %}" class="hero-grid-item">
+                <i class="fas fa-id-card" aria-hidden="true"></i><span>Identity Documents<small lang="mr">ओळखपत्रे</small></span>
+            </a>
+            <a href="{% url 'services' %}" class="hero-grid-item">
+                <i class="fas fa-landmark" aria-hidden="true"></i><span>Government Services<small lang="mr">शासकीय सेवा</small></span>
+            </a>
+            <a href="{% url 'services' %}" class="hero-grid-item">
+                <i class="fas fa-passport" aria-hidden="true"></i><span>Certificates &amp; Forms<small lang="mr">दाखले आणि फॉर्म</small></span>
+            </a>
+            <a href="{% url 'services' %}" class="hero-grid-item">
+                <i class="fas fa-print" aria-hidden="true"></i><span>Print &amp; Scan<small lang="mr">प्रिंट आणि स्कॅन</small></span>
+            </a>
+            <a href="{% url 'appointment' %}" class="hero-grid-item">
+                <i class="fas fa-calendar-check" aria-hidden="true"></i><span>Book a Visit<small lang="mr">भेटीची वेळ ठरवा</small></span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="community-story" aria-labelledby="communityStoryTitle">
+    <div class="container story-grid">
+        <div class="story-copy">
+            <span class="story-kicker">DIGITAL HELP, CLOSE TO HOME</span>
+            <h2 id="communityStoryTitle">Technology should make everyday work simpler.</h2>
+            <p>
+                A government form or online application can feel confusing when the instructions are long,
+                documents are not ready, or the website is difficult to use. You should not have to guess
+                what to do next.
+            </p>
+            <p>
+                At Matoshree Cyber, we help people with everyday digital tasks. We explain the steps,
+                help you prepare the documents required for a service, and guide you while using online
+                portals. You can ask questions before starting and check your application status later.
+            </p>
+            <p>
+                Whether you live nearby or travel from a village, our aim is to make digital services
+                easier to understand and more convenient to access.
+            </p>
+            <p class="story-marathi" lang="mr">
+                ऑनलाइन अर्ज किंवा फॉर्म भरताना अडचण येत असेल, तर आम्ही प्रक्रिया समजावून सांगू,
+                आवश्यक कागदपत्रांची यादी तपासण्यास मदत करू आणि पुढील टप्प्याबद्दल मार्गदर्शन करू.
+            </p>
+        </div>
+        <div class="story-points">
+            <div class="story-note">
+                <strong><i class="fas fa-circle-info" aria-hidden="true"></i> Our promise</strong>
+                <p>Clear steps, patient guidance and help understanding what is needed before you begin.</p>
             </div>
-            <div class="hero-grid-item">
-                <i class="fas fa-id-card" aria-hidden="true"></i><span>Aadhaar</span>
-            </div>
-            <div class="hero-grid-item">
-                <i class="fas fa-credit-card" aria-hidden="true"></i><span>PAN Card</span>
-            </div>
-            <div class="hero-grid-item">
-                <i class="fas fa-passport" aria-hidden="true"></i><span>Passport</span>
-            </div>
-            <div class="hero-grid-item">
-                <i class="fas fa-print" aria-hidden="true"></i><span>Print &amp; Scan</span>
-            </div>
-            <div class="hero-grid-item">
-                <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Lamination</span>
-            </div>
+            <div class="story-point"><i class="fas fa-clipboard-list" aria-hidden="true"></i><span><strong>Know what to bring.</strong><br>Check the document list before visiting.</span></div>
+            <div class="story-point"><i class="fas fa-receipt" aria-hidden="true"></i><span><strong>Understand the charges.</strong><br>Review the listed service charges before booking.</span></div>
+            <div class="story-point"><i class="fas fa-location-dot" aria-hidden="true"></i><span><strong>Get local assistance.</strong><br>Contact the centre if you need help with the next step.</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works" aria-labelledby="howItWorksTitle">
+    <div class="container">
+        <div class="section-header">
+            <h2 id="howItWorksTitle">Getting started is <span>simple</span></h2>
+            <p>Three clear steps. Ask us whenever you need help.</p>
+        </div>
+        <div class="steps-grid">
+            <article class="step-card">
+                <div class="step-number">1</div>
+                <h3>Choose your service <small lang="mr">सेवा निवडा</small></h3>
+                <p>Find the service you need or call us if you are not sure which option to select.</p>
+            </article>
+            <article class="step-card">
+                <div class="step-number">2</div>
+                <h3>Check your documents <small lang="mr">कागदपत्रे तयार ठेवा</small></h3>
+                <p>Read the checklist and keep the required documents ready before you apply.</p>
+            </article>
+            <article class="step-card">
+                <div class="step-number">3</div>
+                <h3>Submit and track <small lang="mr">अर्ज सादर करा आणि स्थिती तपासा</small></h3>
+                <p>After submission, keep your application number safe and use it to check progress.</p>
+            </article>
+        </div>
+        <div class="hero-buttons" style="justify-content:center; margin-top:24px;">
+            <a href="{% url 'services' %}" class="btn-primary"><i class="fas fa-list" aria-hidden="true"></i> Browse Services</a>
+            <a href="{% url 'appointment' %}" class="btn-outline"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Visit</a>
         </div>
     </div>
 </section>
@@ -974,7 +1049,7 @@
     <div class="container">
         <div class="section-header">
             <h2>Our <span>Services</span></h2>
-            <p>Cutting‑edge digital solutions at your fingertips</p>
+            <p>Find the service you need. Read the details and ask us before you apply.</p>
         </div>
         <div class="services-grid">
             {% for service in services %}
@@ -1002,22 +1077,22 @@
 <section class="pricing animate-on-load" id="pricing">
     <div class="container">
         <div class="section-header">
-            <h2>Choose Your <span>Plan</span></h2>
-            <p>Flexible pricing for every need — hover to feel the power</p>
+            <h2>Service <span>Charges</span></h2>
+            <p>See the listed service charges before you book. Official department fees, if any, may be separate.</p>
         </div>
         <div class="pricing-grid">
             {% for charge in charges %}
             <div class="pricing-card {% if forloop.counter == 2 %}popular{% endif %}">
                 {% if forloop.counter == 2 %}
-                <span class="badge">🔥 Popular</span>
+                <span class="badge">Frequently Requested</span>
                 {% endif %}
                 <div class="plan-name">{{ charge.service.name }}</div>
                 <div class="price">₹{{ charge.charge }} <small>/ session</small></div>
-                <div class="desc">Starting at affordable rates</div>
+                <div class="desc">Listed service charge</div>
                 <ul>
-                    <li><i class="fas fa-check" aria-hidden="true"></i> Professional service</li>
-                    <li><i class="fas fa-check" aria-hidden="true"></i> Quick turnaround</li>
-                    <li><i class="fas fa-check" aria-hidden="true"></i> Expert assistance</li>
+                    <li><i class="fas fa-check" aria-hidden="true"></i> Guidance with the process</li>
+                    <li><i class="fas fa-check" aria-hidden="true"></i> Updates when available</li>
+                    <li><i class="fas fa-check" aria-hidden="true"></i> Help with required documents</li>
                 </ul>
                 <a href="{% url 'appointment' %}" class="btn-primary" aria-label="Book now">Book Now</a>
             </div>
@@ -1037,7 +1112,7 @@
     <div class="container">
         <div class="section-header">
             <h2>Our <span>Gallery</span></h2>
-            <p>Take a peek into our digital workspace</p>
+            <p>A look at our centre and the work we do</p>
         </div>
         <div class="gallery-grid">
             {% for img in gallery %}
@@ -1064,7 +1139,7 @@
     <div class="container">
         <div class="section-header">
             <h2>What <span>Customers</span> Say</h2>
-            <p>Real feedback from real people</p>
+            <p>Feedback shared by our customers</p>
         </div>
         <div class="reviews-grid">
             {% for review in reviews %}
@@ -1119,7 +1194,7 @@
                     {{ business.phone }}
                 </a>
             </div>
-            <div class="sub">Call or WhatsApp for quick support.</div>
+            <div class="sub">Call us if you have a question or need help before visiting.</div>
             <div class="contact-buttons">
                 <a href="tel:{{ business.phone }}" class="btn-primary" aria-label="Call now">
                     <i class="fas fa-phone" aria-hidden="true"></i> Call Now
@@ -1138,7 +1213,7 @@
             </h3>
             
             <div class="sub">
-                Stay connected with us! Join our WhatsApp community to receive the latest updates, important announcements, exclusive opportunities, and instant support—all in one place.
+                You can message us on WhatsApp if you have a question about a service, documents or an appointment.
             </div>
             
             <div class="contact-buttons">
@@ -1148,7 +1223,7 @@
                    class="btn-whatsapp"
                    aria-label="Join WhatsApp community">
                     <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                    Join WhatsApp Community
+                    Message Us on WhatsApp
                 </a>
             </div>
         </div>

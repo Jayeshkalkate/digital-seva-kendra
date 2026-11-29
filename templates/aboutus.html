@@ -8,7 +8,6 @@
 <!-- META – viewport & compatibility -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="theme-color" content="#0a0e1a" />
 
 <style>
   /* ================================================================
@@ -34,12 +33,12 @@
     background:
       radial-gradient(
         ellipse at 30% 20%,
-        rgba(0, 240, 255, 0.08),
+        rgba(40, 100, 66, 0.08),
         transparent 60%
       ),
       radial-gradient(
         ellipse at 70% 80%,
-        rgba(255, 45, 149, 0.05),
+        rgba(169, 80, 18, 0.05),
         transparent 60%
       ),
       var(--bg-primary, #0a0e1a);
@@ -47,7 +46,7 @@
     position: relative;
     overflow: hidden;
     text-align: center;
-    border-bottom: 1px solid rgba(0, 240, 255, 0.08);
+    border-bottom: 1px solid rgba(40, 100, 66, 0.08);
   }
   .page-hero::before {
     content: "";
@@ -58,7 +57,7 @@
     height: min(600px, 80vw);
     background: radial-gradient(
       circle,
-      rgba(0, 240, 255, 0.04),
+      rgba(40, 100, 66, 0.04),
       transparent 70%
     );
     border-radius: 50%;
@@ -73,7 +72,7 @@
     height: min(500px, 70vw);
     background: radial-gradient(
       circle,
-      rgba(255, 45, 149, 0.03),
+      rgba(169, 80, 18, 0.03),
       transparent 70%
     );
     border-radius: 50%;
@@ -103,10 +102,10 @@
     transition: color 0.3s ease;
   }
   .page-hero .breadcrumb a:hover {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
   .page-hero .breadcrumb .current {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
   .page-hero h1 {
     font-size: clamp(2rem, 5vw, 3.4rem);
@@ -115,11 +114,11 @@
     color: var(--text-white, #f0f4ff);
     letter-spacing: 1px;
     margin-bottom: 12px;
-    text-shadow: 0 0 40px rgba(0, 240, 255, 0.15);
+    text-shadow: 0 0 40px rgba(40, 100, 66, 0.15);
   }
   .page-hero h1 span {
-    color: var(--neon-cyan, #00f0ff);
-    text-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+    color: var(--neon-cyan, #A95012);
+    text-shadow: 0 0 30px rgba(40, 100, 66, 0.3);
   }
   .page-hero p {
     font-size: clamp(1rem, 1.5vw, 1.2rem);
@@ -153,12 +152,12 @@
     margin-bottom: 6px;
   }
   .about-intro-text h2 span {
-    color: var(--neon-cyan, #00f0ff);
-    text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    color: var(--neon-cyan, #A95012);
+    text-shadow: 0 0 20px rgba(40, 100, 66, 0.2);
   }
   .about-intro-text .subtitle {
     font-size: clamp(1rem, 1.2vw, 1.1rem);
-    color: var(--neon-magenta, #ff2d95);
+    color: var(--neon-magenta, #286442);
     font-weight: 600;
     margin-bottom: 16px;
     letter-spacing: 0.3px;
@@ -189,16 +188,16 @@
   }
   .stat-box:hover {
     transform: translateY(-6px);
-    border-color: var(--neon-cyan, #00f0ff);
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+    border-color: var(--neon-cyan, #A95012);
+    box-shadow: 0 0 30px rgba(40, 100, 66, 0.1);
   }
   .stat-box .number {
     font-size: clamp(1.8rem, 3.5vw, 2.4rem);
     font-weight: 900;
     font-family: var(--font-display, "Inter", sans-serif);
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     display: block;
-    text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    text-shadow: 0 0 20px rgba(40, 100, 66, 0.2);
   }
   .stat-box .label {
     font-size: clamp(0.75rem, 1vw, 0.9rem);
@@ -230,21 +229,21 @@
     margin-bottom: 8px;
   }
   .experience-content h2 span {
-    color: var(--neon-cyan, #00f0ff);
-    text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    color: var(--neon-cyan, #A95012);
+    text-shadow: 0 0 20px rgba(40, 100, 66, 0.2);
   }
   .experience-content .exp-badge {
     display: inline-block;
-    background: rgba(0, 240, 255, 0.1);
-    color: var(--neon-cyan, #00f0ff);
+    background: rgba(40, 100, 66, 0.1);
+    color: var(--neon-cyan, #A95012);
     font-weight: 700;
     padding: 4px 20px;
     border-radius: var(--radius-pill, 50px);
     font-size: clamp(0.75rem, 1vw, 0.85rem);
     margin-bottom: 12px;
     letter-spacing: 0.5px;
-    border: 1px solid rgba(0, 240, 255, 0.15);
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.05);
+    border: 1px solid rgba(40, 100, 66, 0.15);
+    box-shadow: 0 0 20px rgba(40, 100, 66, 0.05);
   }
   .experience-content p {
     color: var(--text-muted, #94a3b8);
@@ -259,20 +258,20 @@
     padding: 18px 24px;
     background: var(--bg-card, rgba(255, 255, 255, 0.04));
     border-radius: var(--radius-sm, 8px);
-    border-left: 4px solid var(--neon-cyan, #00f0ff);
+    border-left: 4px solid var(--neon-cyan, #A95012);
     margin: 12px 0 0;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
     transition: all 0.3s ease;
   }
   .experience-content .highlight-text:hover {
-    border-left-color: var(--neon-magenta, #ff2d95);
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+    border-left-color: var(--neon-magenta, #286442);
+    box-shadow: 0 0 30px rgba(40, 100, 66, 0.1);
   }
   .experience-image {
     background:
       radial-gradient(
         ellipse at 30% 20%,
-        rgba(0, 240, 255, 0.06),
+        rgba(40, 100, 66, 0.06),
         transparent 70%
       ),
       var(--bg-card, rgba(255, 255, 255, 0.04));
@@ -292,19 +291,19 @@
     transition: all 0.3s ease;
   }
   .experience-image:hover {
-    border-color: var(--neon-cyan, #00f0ff);
+    border-color: var(--neon-cyan, #A95012);
     box-shadow:
       0 8px 30px rgba(0, 0, 0, 0.2),
-      0 0 30px rgba(0, 240, 255, 0.08);
+      0 0 30px rgba(40, 100, 66, 0.08);
     transform: scale(1.02);
   }
   .experience-image .big-icon {
     font-size: clamp(3rem, 6vw, 4.5rem);
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     margin-bottom: 16px;
     position: relative;
     z-index: 1;
-    text-shadow: 0 0 40px rgba(0, 240, 255, 0.3);
+    text-shadow: 0 0 40px rgba(40, 100, 66, 0.3);
   }
   .experience-image h3 {
     font-size: clamp(1.2rem, 2.5vw, 1.8rem);
@@ -344,8 +343,8 @@
   }
   .services-list .section-header h2 span,
   .services-list-bottom .section-header h2 span {
-    color: var(--neon-cyan, #00f0ff);
-    text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    color: var(--neon-cyan, #A95012);
+    text-shadow: 0 0 20px rgba(40, 100, 66, 0.2);
   }
   .services-list .section-header p,
   .services-list-bottom .section-header p {
@@ -374,21 +373,21 @@
     align-items: center;
   }
   .service-about-item:hover {
-    border-color: var(--neon-cyan, #00f0ff);
+    border-color: var(--neon-cyan, #A95012);
     transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 30px rgba(40, 100, 66, 0.1);
     background: var(--bg-card-hover, rgba(255, 255, 255, 0.07));
   }
   .service-about-item i {
     font-size: clamp(1.6rem, 3vw, 2.2rem);
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     margin-bottom: 10px;
     display: block;
     transition: all 0.3s ease;
   }
   .service-about-item:hover i {
-    color: var(--neon-magenta, #ff2d95);
-    text-shadow: 0 0 30px rgba(255, 45, 149, 0.3);
+    color: var(--neon-magenta, #286442);
+    text-shadow: 0 0 30px rgba(169, 80, 18, 0.3);
   }
   .service-about-item span {
     font-size: clamp(0.8rem, 1vw, 0.95rem);
@@ -414,8 +413,8 @@
     letter-spacing: -0.5px;
   }
   .trust .section-header h2 span {
-    color: var(--neon-cyan, #00f0ff);
-    text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    color: var(--neon-cyan, #A95012);
+    text-shadow: 0 0 20px rgba(40, 100, 66, 0.2);
   }
   .trust .section-header p {
     color: var(--text-muted, #94a3b8);
@@ -441,30 +440,30 @@
   }
   .trust-card:hover {
     transform: translateY(-8px) scale(1.02);
-    border-color: var(--neon-cyan, #00f0ff);
+    border-color: var(--neon-cyan, #A95012);
     box-shadow:
       0 8px 30px rgba(0, 0, 0, 0.2),
-      0 0 30px rgba(0, 240, 255, 0.08);
+      0 0 30px rgba(40, 100, 66, 0.08);
   }
   .trust-card .icon {
     width: clamp(56px, 8vw, 70px);
     height: clamp(56px, 8vw, 70px);
-    background: rgba(0, 240, 255, 0.06);
+    background: rgba(40, 100, 66, 0.06);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 16px;
     font-size: clamp(1.4rem, 2.5vw, 2rem);
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     transition: all 0.3s ease;
-    border: 1px solid rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(40, 100, 66, 0.08);
   }
   .trust-card:hover .icon {
-    background: var(--neon-cyan, #00f0ff);
+    background: var(--neon-cyan, #A95012);
     color: var(--bg-primary, #0a0e1a);
     transform: scale(1.05) rotate(-3deg);
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+    box-shadow: 0 0 30px rgba(40, 100, 66, 0.2);
   }
   .trust-card h4 {
     font-size: clamp(1rem, 1.3vw, 1.15rem);
@@ -501,18 +500,18 @@
     transition: all 0.3s ease;
   }
   .authorized-badge:hover {
-    border-color: var(--neon-cyan, #00f0ff);
+    border-color: var(--neon-cyan, #A95012);
     box-shadow:
       0 8px 30px rgba(0, 0, 0, 0.2),
-      0 0 30px rgba(0, 240, 255, 0.08);
+      0 0 30px rgba(40, 100, 66, 0.08);
   }
   .authorized-badge .badge-icon {
     font-size: clamp(2.5rem, 5vw, 3.5rem);
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     margin-bottom: 12px;
     position: relative;
     z-index: 1;
-    text-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
+    text-shadow: 0 0 40px rgba(40, 100, 66, 0.2);
   }
   .authorized-badge h3 {
     font-size: clamp(1.4rem, 3vw, 1.8rem);
@@ -524,7 +523,7 @@
     margin-bottom: 4px;
   }
   .authorized-badge h3 span {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
   .authorized-badge .sub {
     font-size: clamp(0.95rem, 1.2vw, 1.05rem);
@@ -552,7 +551,7 @@
     word-break: break-word;
   }
   .authorized-badge .auth-list .item i {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     font-size: clamp(1rem, 1.2vw, 1.2rem);
   }
   .authorized-badge .note {
@@ -575,12 +574,12 @@
     background:
       radial-gradient(
         ellipse at 30% 20%,
-        rgba(0, 240, 255, 0.06),
+        rgba(40, 100, 66, 0.06),
         transparent 60%
       ),
       var(--bg-secondary, rgba(10, 14, 26, 0.6));
-    border-top: 1px solid rgba(0, 240, 255, 0.06);
-    border-bottom: 1px solid rgba(0, 240, 255, 0.06);
+    border-top: 1px solid rgba(40, 100, 66, 0.06);
+    border-bottom: 1px solid rgba(40, 100, 66, 0.06);
     text-align: center;
   }
   .cta-banner .container {
@@ -597,8 +596,8 @@
     margin-bottom: 8px;
   }
   .cta-banner h2 span {
-    color: var(--neon-cyan, #00f0ff);
-    text-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+    color: var(--neon-cyan, #A95012);
+    text-shadow: 0 0 30px rgba(40, 100, 66, 0.2);
   }
   .cta-banner p {
     color: var(--text-muted, #94a3b8);
@@ -630,13 +629,13 @@
     touch-action: manipulation;
   }
   .cta-banner .cta-buttons .btn-primary {
-    background: var(--gradient-cyan, linear-gradient(135deg, #00f0ff, #0ea5e9));
+    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #0ea5e9));
     color: #fff;
-    box-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
+    box-shadow: 0 0 24px rgba(40, 100, 66, 0.2);
   }
   .cta-banner .cta-buttons .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 40px rgba(0, 240, 255, 0.35);
+    box-shadow: 0 0 40px rgba(40, 100, 66, 0.35);
   }
   .cta-banner .cta-buttons .btn-whatsapp {
     background: #25d366;
@@ -900,8 +899,8 @@
     .trust .section-header h2 span,
     .authorized-badge h3 span,
     .cta-banner h2 span {
-      -webkit-text-fill-color: #00f0ff;
-      color: #00f0ff;
+      -webkit-text-fill-color: #A95012;
+      color: #A95012;
       background: none;
     }
   }
@@ -1034,8 +1033,8 @@
   }
   .team-card:hover {
     transform: translateY(-6px);
-    border-color: var(--neon-cyan, #00f0ff);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15), 0 0 30px rgba(0, 240, 255, 0.06);
+    border-color: var(--neon-cyan, #A95012);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15), 0 0 30px rgba(40, 100, 66, 0.06);
   }
   .team-card img,
   .team-card .team-placeholder {
@@ -1063,7 +1062,7 @@
   }
   .team-card .designation {
     font-size: clamp(0.8rem, 0.9vw, 0.85rem);
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     font-weight: 600;
     margin-bottom: 6px;
   }
@@ -1102,7 +1101,7 @@
 
 {% block content %}
 <!-- ================================================================
-     PAGE HERO – Futuristic cyber header
+     PAGE HERO – Clear, welcoming introduction
      ================================================================ -->
 <section class="page-hero">
   <div class="container">
@@ -1113,7 +1112,7 @@
     </nav>
     <h1>About <span>{{ business.business_name|default:"Matoshree" }}</span></h1>
     <p>
-      Your trusted partner for digital services, government applications, and document solutions — built on experience, integrity, and customer care.
+      Local help for online forms, applications and document work. We explain the steps so you can make informed decisions before you begin.
     </p>
   </div>
 </section>
@@ -1126,28 +1125,28 @@
     <div class="about-intro-text">
       <h2>Who <span>We Are</span></h2>
       <div class="subtitle">
-        Trusted Cyber Café &amp; Digital Service Center
+        Local Digital Service Centre
       </div>
       <p>
         <strong>{{ business.business_name|default:"Matoshree Cyber Center" }}</strong>
-        is a trusted cyber café and digital service center dedicated to providing fast, reliable, and affordable online services. We help customers with government applications, printing, scanning, document services, and various digital solutions under one roof.
+        is a local digital service centre that helps people with online forms, application steps, printing, scanning and document-related work. We aim to explain each step in simple language and help you understand what is needed before you proceed.
       </p>
       <p>
-        Our mission is to bridge the digital divide by making essential online services accessible to everyone — from students and job seekers to business owners and senior citizens.
+        We want digital services to be easier to access for students, job seekers, families, senior citizens, farmers and small business owners. Whether you are comfortable using online portals or need someone to guide you step by step, you can ask us for help.
       </p>
     </div>
     <div class="about-intro-stats">
-      <div class="stat-box" role="article" aria-label="Years of Excellence">
-        <span class="number" aria-hidden="true">8+</span>
-        <span class="label">Years of Excellence</span>
+      <div class="stat-box" role="article" aria-label="Local support">
+        <span class="number" aria-hidden="true"><i class="fas fa-location-dot"></i></span>
+        <span class="label">Local Support</span>
       </div>
-      <div class="stat-box" role="article" aria-label="Happy Customers">
-        <span class="number" aria-hidden="true">500+</span>
-        <span class="label">Happy Customers</span>
+      <div class="stat-box" role="article" aria-label="Step by step guidance">
+        <span class="number" aria-hidden="true"><i class="fas fa-list-check"></i></span>
+        <span class="label">Step-by-step Guidance</span>
       </div>
-      <div class="stat-box" role="article" aria-label="Services Offered">
-        <span class="number" aria-hidden="true">50+</span>
-        <span class="label">Services Offered</span>
+      <div class="stat-box" role="article" aria-label="Application tracking">
+        <span class="number" aria-hidden="true"><i class="fas fa-magnifying-glass"></i></span>
+        <span class="label">Application Tracking</span>
       </div>
     </div>
   </div>
@@ -1161,26 +1160,26 @@
     <div class="experience-content">
       <div class="exp-badge">
         <i class="fas fa-award" style="margin-right: 6px" aria-hidden="true"></i>
-        8+ Years of Experience
+        Here to Help
       </div>
       <h2>
-        Decades of <span>Digital Service</span> Excellence
+        Help with <span>Everyday Digital Work</span>
       </h2>
       <p>
-        We have over 8 years of experience in providing digital and online services. Our experienced staff ensures every service is completed accurately and efficiently. From government form submissions to document processing, we've handled thousands of applications with precision.
+        Online processes can change and every service has different requirements. We take time to understand what you need, explain the available steps and help you prepare the information and documents required for the selected service.
       </p>
       <p>
-        Our team stays updated with the latest government portals, application procedures, and digital tools to ensure you get the best possible service every time.
+        Before starting, ask us about the documents, listed service charge and expected next steps. Final processing time and approval are decided by the relevant department or service provider.
       </p>
       <div class="highlight-text" role="note">
-        <i class="fas fa-check-circle" style="color: var(--neon-cyan, #00f0ff); margin-right: 10px" aria-hidden="true"></i>
-        We combine technical expertise with a customer-first approach to deliver results you can count on.
+        <i class="fas fa-check-circle" style="color: var(--neon-cyan, #A95012); margin-right: 10px" aria-hidden="true"></i>
+        We focus on clear communication, careful document handling and practical guidance. We do not promise government approvals or control official processing times.
       </div>
     </div>
     <div class="experience-image" role="img" aria-label="Your Trusted Digital Partner">
       <div class="big-icon" aria-hidden="true"><i class="fas fa-users-cog"></i></div>
-      <h3>Your Trusted Digital Partner</h3>
-      <p>Reliable · Fast · Transparent · Secure</p>
+      <h3>Help, explained clearly</h3>
+      <p>Listen · Explain · Prepare · Track</p>
     </div>
   </div>
 </section>
@@ -1201,42 +1200,42 @@
         <div class="icon" aria-hidden="true"><i class="fas fa-user-tie"></i></div>
         <h4>Experienced Staff</h4>
         <p>
-          Our team has deep knowledge of government portals and digital tools to handle every application with care.
+          We help you understand the process and the information requested by the selected portal or service.
         </p>
       </div>
       <div class="trust-card" role="article" aria-label="Fast &amp; Accurate Service">
         <div class="icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
         <h4>Fast &amp; Accurate Service</h4>
         <p>
-          We value your time. Our processes are optimized for speed without compromising on accuracy or quality.
+          We check the details you provide with you before submission. You can ask questions when something is unclear.
         </p>
       </div>
       <div class="trust-card" role="article" aria-label="Transparent Pricing">
         <div class="icon" aria-hidden="true"><i class="fas fa-tag"></i></div>
         <h4>Transparent Pricing</h4>
         <p>
-          No hidden charges, no surprise fees. We believe in clear, upfront pricing so you know exactly what to expect.
+          Review the listed service charge and ask about any separate official fee before you decide to proceed.
         </p>
       </div>
       <div class="trust-card" role="article" aria-label="Customer Satisfaction">
         <div class="icon" aria-hidden="true"><i class="fas fa-smile"></i></div>
         <h4>Customer Satisfaction</h4>
         <p>
-          Your happiness is our priority. We go the extra mile to ensure every customer walks away satisfied.
+          We listen to your questions and explain the next step in a respectful and patient way.
         </p>
       </div>
       <div class="trust-card" role="article" aria-label="Data Privacy &amp; Security">
         <div class="icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
         <h4>Data Privacy &amp; Security</h4>
         <p>
-          We treat your personal information with the utmost confidentiality. Your data is safe with us.
+          We take care when handling documents. Never share your UPI PIN or banking password, and ask how your documents will be used.
         </p>
       </div>
       <div class="trust-card" role="article" aria-label="Friendly Customer Support">
         <div class="icon" aria-hidden="true"><i class="fas fa-headset"></i></div>
         <h4>Friendly Customer Support</h4>
         <p>
-          From the moment you walk in to the completion of your service, we offer warm, helpful support at every step.
+          You can contact us before visiting if you are unsure which service to choose or what documents to bring.
         </p>
       </div>
     </div>
@@ -1247,15 +1246,16 @@
      AUTHORIZED BADGE – Official recognition (DYNAMIC)
      ================================================================ -->
 {% if business %}
+{% if business.registration_number or certifications %}
 <section class="authorized">
   <div class="container">
     <div class="authorized-badge" role="note" aria-label="Authorized Service Provider">
       <div class="badge-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div>
       <h3>
-        Authorized <span>Service Provider</span>
+        Registration &amp; <span>Credentials</span>
       </h3>
       <div class="sub">
-        Officially recognized for excellence in digital services
+        Business registration and certification information provided by the centre
       </div>
       <div class="auth-list">
         {% if business.registration_number %}
@@ -1275,11 +1275,12 @@
       </div>
       <div class="note">
         <i class="fas fa-info-circle" aria-hidden="true"></i>
-        This section is displayed only when official authorization is valid and verifiable.
+        Please verify any registration or certificate with the issuing authority. Service assistance does not mean the centre is a government office.
       </div>
     </div>
   </div>
 </section>
+{% endif %}
 {% endif %}
 
 <!-- ================================================================
@@ -1289,7 +1290,7 @@
   <div class="container">
     <div class="section-header">
       <h2>Meet Our <span>Team</span></h2>
-      <p>Our dedicated professionals are here to serve you.</p>
+      <p>Get to know the people who help with your service requests.</p>
     </div>
     <div class="team-grid">
       {% for member in team_members|slice:":6" %}
@@ -1325,10 +1326,10 @@
 <section class="cta-banner">
   <div class="container">
     <h2>
-      Ready to <span>Experience</span> the Difference?
+      Need help with an <span>online service?</span>
     </h2>
     <p>
-      Visit us today or reach out to get started with any of our services.
+      Contact the centre before you visit. We can help you understand the next step and documents to keep ready.
     </p>
     <div class="cta-buttons">
       <a href="{% url 'home' %}#contact" class="btn-primary" aria-label="Contact us">
@@ -1350,7 +1351,7 @@
     <div class="section-header">
       <h2>Our <span>Complete</span> Service List</h2>
       <p>
-        Everything you need, all under one roof — from government applications to document services.
+        Explore the services currently listed by the centre. Contact us if you cannot find what you need.
       </p>
     </div>
     <div class="services-grid-about">

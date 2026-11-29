@@ -2,6 +2,12 @@
 
 A Django application for a local CSC/cyber center: public service information, customer accounts, service applications, document uploads, appointments, manual UPI/cash payment verification, receipts, notifications, admin operations, reports, government schemes, jobs, gallery, downloads and reviews.
 
+## Citizen-first interface refresh
+
+The public website and admin dashboard use a calmer, locally familiar visual system: warm ivory surfaces, saffron accents and trusted green actions. Light and dark appearance preferences are available. The interface uses larger form controls and touch targets, simpler navigation, a plain-language homepage story, a three-step service guide, and shared loading feedback for navigation and form submissions. The homepage includes short Marathi and Hindi service-category labels; the rest of the application is not yet fully translated, so do not present the site as fully multilingual until all form and workflow text has been reviewed and translated.
+
+The footer includes practical online-safety guidance and clarifies that Matoshree Cyber is an independent service centre, not a government department. Government authorities retain control over approvals, official fees and processing times. Hard-coded customer/experience counts were removed from the About page so the site does not publish unverified statistics.
+
 ## Production-ready changes in this version
 
 - Public informational pages no longer require login.

@@ -39,11 +39,11 @@
     background:
       radial-gradient(
         ellipse at 30% 20%,
-        rgba(0, 240, 255, 0.05),
+        rgba(40, 100, 66, 0.05),
         transparent 60%
       ),
       var(--bg-primary, #0a0e1a);
-    border-bottom: 1px solid rgba(0, 240, 255, 0.06);
+    border-bottom: 1px solid rgba(40, 100, 66, 0.06);
     width: 100%;
   }
   .page-hero::before {
@@ -55,7 +55,7 @@
     height: min(600px, 80vw);
     background: radial-gradient(
       circle,
-      rgba(0, 240, 255, 0.04),
+      rgba(40, 100, 66, 0.04),
       transparent 70%
     );
     border-radius: 50%;
@@ -83,10 +83,10 @@
     text-decoration: none;
   }
   .page-hero .breadcrumb a:hover {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
   .page-hero .breadcrumb .current {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
   .page-hero h1 {
     font-size: clamp(1.8rem, 5vw, 3rem);
@@ -95,11 +95,11 @@
     color: var(--text-white, #f0f4ff);
     letter-spacing: 1px;
     margin-bottom: 8px;
-    text-shadow: 0 0 40px rgba(0, 240, 255, 0.12);
+    text-shadow: 0 0 40px rgba(40, 100, 66, 0.12);
   }
   .page-hero h1 span {
-    color: var(--neon-cyan, #00f0ff);
-    text-shadow: 0 0 30px rgba(0, 240, 255, 0.25);
+    color: var(--neon-cyan, #A95012);
+    text-shadow: 0 0 30px rgba(40, 100, 66, 0.25);
   }
   .page-hero p {
     font-size: clamp(0.95rem, 1.5vw, 1.15rem);
@@ -115,12 +115,12 @@
     height: 3px;
     background: linear-gradient(
       90deg,
-      var(--neon-cyan, #00f0ff),
-      var(--neon-purple, #a855f7)
+      var(--neon-cyan, #A95012),
+      var(--neon-purple, #80613D)
     );
     border-radius: 4px;
     margin-top: 16px;
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+    box-shadow: 0 0 30px rgba(40, 100, 66, 0.15);
   }
 
   /* ---- Contact Section ---- */
@@ -145,10 +145,10 @@
     transition: all 0.3s ease;
   }
   .contact-form-wrapper:hover {
-    border-color: var(--neon-cyan, #00f0ff);
+    border-color: var(--neon-cyan, #A95012);
     box-shadow:
       0 8px 30px rgba(0, 0, 0, 0.2),
-      0 0 30px rgba(0, 240, 255, 0.06);
+      0 0 30px rgba(40, 100, 66, 0.06);
   }
   .contact-form-wrapper h2 {
     font-size: clamp(1.4rem, 3vw, 1.8rem);
@@ -161,7 +161,7 @@
     flex-wrap: wrap;
   }
   .contact-form-wrapper h2 i {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
 
   /* ---- Form Elements ---- */
@@ -198,11 +198,11 @@
   }
   .contact-form .form-control:focus {
     outline: none;
-    border-color: var(--neon-cyan, #00f0ff);
+    border-color: var(--neon-cyan, #A95012);
     box-shadow:
-      0 0 0 4px rgba(0, 240, 255, 0.08),
-      0 0 30px rgba(0, 240, 255, 0.06);
-    background: rgba(0, 240, 255, 0.04);
+      0 0 0 4px rgba(40, 100, 66, 0.08),
+      0 0 30px rgba(40, 100, 66, 0.06);
+    background: rgba(40, 100, 66, 0.04);
   }
   .contact-form textarea.form-control {
     resize: vertical;
@@ -284,11 +284,11 @@
   }
   .info-block:hover {
     transform: translateX(6px) scale(1.01);
-    border-color: var(--neon-pink, #ff2d95);
+    border-color: var(--neon-pink, #286442);
     box-shadow:
       0 8px 30px rgba(0, 0, 0, 0.15),
-      0 0 30px rgba(255, 45, 149, 0.08);
-    background: rgba(255, 45, 149, 0.04);
+      0 0 30px rgba(169, 80, 18, 0.08);
+    background: rgba(169, 80, 18, 0.04);
   }
   .info-block::after {
     content: "";
@@ -299,14 +299,14 @@
     height: 2px;
     background: linear-gradient(
       90deg,
-      var(--neon-cyan, #00f0ff),
-      var(--neon-pink, #ff2d95),
-      var(--neon-purple, #a855f7)
+      var(--neon-cyan, #A95012),
+      var(--neon-pink, #286442),
+      var(--neon-purple, #80613D)
     );
     transform: scaleX(0);
     transition: all 0.3s ease;
     transform-origin: left;
-    box-shadow: 0 0 20px rgba(255, 45, 149, 0.2);
+    box-shadow: 0 0 20px rgba(169, 80, 18, 0.2);
   }
   .info-block:hover::after {
     transform: scaleX(1);
@@ -314,24 +314,24 @@
   .info-block .icon {
     width: clamp(2.5rem, 4vw, 3rem);
     height: clamp(2.5rem, 4vw, 3rem);
-    background: rgba(0, 240, 255, 0.08);
+    background: rgba(40, 100, 66, 0.08);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     font-size: clamp(1rem, 1.5vw, 1.2rem);
     flex-shrink: 0;
     margin-top: 2px;
     transition: all 0.3s ease;
-    border: 1px solid rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(40, 100, 66, 0.08);
   }
   .info-block:hover .icon {
-    background: var(--gradient-cyan, linear-gradient(135deg, #00f0ff, #0ea5e9));
+    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #0ea5e9));
     color: var(--bg-primary, #0a0e1a);
     transform: scale(1.08) rotate(-4deg);
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
-    border-color: var(--neon-cyan, #00f0ff);
+    box-shadow: 0 0 30px rgba(40, 100, 66, 0.15);
+    border-color: var(--neon-cyan, #A95012);
   }
   .info-block .content h4 {
     font-size: clamp(0.95rem, 1.2vw, 1rem);
@@ -347,7 +347,7 @@
     text-decoration: none;
   }
   .info-block .content a:hover {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
 
   /* ---- WhatsApp link inside info block ---- */
@@ -398,10 +398,10 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   }
   .hours-block:hover {
-    border-color: var(--neon-cyan, #00f0ff);
+    border-color: var(--neon-cyan, #A95012);
     box-shadow:
       0 8px 30px rgba(0, 0, 0, 0.15),
-      0 0 30px rgba(0, 240, 255, 0.06);
+      0 0 30px rgba(40, 100, 66, 0.06);
   }
   .hours-block h3 {
     font-size: clamp(1.1rem, 1.5vw, 1.2rem);
@@ -414,7 +414,7 @@
     flex-wrap: wrap;
   }
   .hours-block h3 i {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
   .hours-block p {
     color: var(--text-muted, #94a3b8);
@@ -440,10 +440,10 @@
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   }
   .map-block:hover {
-    border-color: var(--neon-cyan, #00f0ff);
+    border-color: var(--neon-cyan, #A95012);
     box-shadow:
       0 8px 30px rgba(0, 0, 0, 0.15),
-      0 0 30px rgba(0, 240, 255, 0.06);
+      0 0 30px rgba(40, 100, 66, 0.06);
   }
   .map-block iframe {
     width: 100%;
@@ -480,12 +480,12 @@
     background:
       radial-gradient(
         ellipse at 30% 20%,
-        rgba(0, 240, 255, 0.06),
+        rgba(40, 100, 66, 0.06),
         transparent 60%
       ),
       var(--bg-primary, #0a0e1a);
-    border-top: 1px solid rgba(0, 240, 255, 0.06);
-    border-bottom: 1px solid rgba(0, 240, 255, 0.06);
+    border-top: 1px solid rgba(40, 100, 66, 0.06);
+    border-bottom: 1px solid rgba(40, 100, 66, 0.06);
     text-align: center;
     width: 100%;
   }
@@ -503,8 +503,8 @@
     margin-bottom: 8px;
   }
   .cta-banner h2 span {
-    color: var(--neon-cyan, #00f0ff);
-    text-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+    color: var(--neon-cyan, #A95012);
+    text-shadow: 0 0 30px rgba(40, 100, 66, 0.2);
   }
   .cta-banner p {
     color: var(--text-muted, #94a3b8);
@@ -536,13 +536,13 @@
     cursor: pointer;
   }
   .cta-buttons .btn-primary {
-    background: var(--gradient-cyan, linear-gradient(135deg, #00f0ff, #0ea5e9));
+    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #0ea5e9));
     color: var(--bg-primary, #0a0e1a);
-    box-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
+    box-shadow: 0 0 24px rgba(40, 100, 66, 0.2);
   }
   .cta-buttons .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 40px rgba(0, 240, 255, 0.35);
+    box-shadow: 0 0 40px rgba(40, 100, 66, 0.35);
   }
   .cta-buttons .btn-whatsapp {
     background: #25d366;
@@ -731,8 +731,8 @@
       transform: scaleX(0);
     }
     .info-block:hover .icon {
-      background: rgba(0, 240, 255, 0.08);
-      color: var(--neon-cyan, #00f0ff);
+      background: rgba(40, 100, 66, 0.08);
+      color: var(--neon-cyan, #A95012);
       transform: none;
       box-shadow: none;
     }

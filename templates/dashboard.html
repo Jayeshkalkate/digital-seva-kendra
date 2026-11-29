@@ -5,23 +5,22 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>{% if user.role == 'superadmin' %}Super Admin Dashboard{% else %}Admin Dashboard{% endif %} – Cyber Café</title>
+    <title>{% if user.role == 'superadmin' %}Super Admin Dashboard{% else %}Admin Dashboard{% endif %} – Matoshree Cyber Admin</title>
 
     <link rel="icon" type="image/x-icon" href="{% static 'images/matoshreelogo.png' %}">
 
     <!-- Google Fonts & Font Awesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <!-- Bootstrap 5 (for collapsible forms) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
 
     <style>
         /* =====================================================================
-           CYBER CAFE ADMIN — FUTURISTIC NEON THEME (shared by both roles)
+           MATOSHREE CYBER ADMIN — CITIZEN SERVICE THEME (shared by both roles)
            ===================================================================== */
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap');
 
         :root {
             --bg-void: #060814;
@@ -31,9 +30,9 @@
             --bg-input: #0b1120;
 
             --neon-cyan: #00e6ff;
-            --neon-cyan-soft: rgba(0, 230, 255, 0.16);
-            --neon-purple: #a855f7;
-            --neon-purple-soft: rgba(168, 85, 247, 0.16);
+            --neon-cyan-soft: rgba(40, 100, 66, 0.16);
+            --neon-purple: #80613D;
+            --neon-purple-soft: rgba(128, 97, 61, 0.16);
             --neon-pink: #ff2e9a;
             --neon-green: #39ff9e;
             --neon-amber: #ffc23c;
@@ -43,7 +42,7 @@
             --text-soft: #9fb0d4;
             --text-dim: #5c6a8c;
 
-            --border-glow: rgba(0, 230, 255, 0.22);
+            --border-glow: rgba(40, 100, 66, 0.22);
             --border-soft: rgba(148, 163, 199, 0.14);
             --radius-lg: 1rem;
             --radius-md: 0.7rem;
@@ -51,8 +50,8 @@
 
             --transition: all 0.3s ease;
 
-            --glow-cyan: 0 0 6px rgba(0, 230, 255, 0.55), 0 0 22px rgba(0, 230, 255, 0.25);
-            --glow-purple: 0 0 6px rgba(168, 85, 247, 0.55), 0 0 22px rgba(168, 85, 247, 0.25);
+            --glow-cyan: 0 0 6px rgba(40, 100, 66, 0.55), 0 0 22px rgba(40, 100, 66, 0.25);
+            --glow-purple: 0 0 6px rgba(128, 97, 61, 0.55), 0 0 22px rgba(128, 97, 61, 0.25);
             --glow-pink: 0 0 6px rgba(255, 46, 154, 0.55), 0 0 22px rgba(255, 46, 154, 0.25);
             --glow-red: 0 0 6px rgba(255, 61, 95, 0.55), 0 0 18px rgba(255, 61, 95, 0.25);
             --glow-green: 0 0 6px rgba(57, 255, 158, 0.55), 0 0 18px rgba(57, 255, 158, 0.25);
@@ -97,10 +96,10 @@
             min-height: 100vh;
             min-height: 100dvh;
             background-image:
-                linear-gradient(rgba(0, 230, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 230, 255, 0.05) 1px, transparent 1px),
-                radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.12), transparent 40%),
-                radial-gradient(circle at 85% 90%, rgba(0, 230, 255, 0.12), transparent 40%);
+                linear-gradient(rgba(40, 100, 66, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(40, 100, 66, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 15% 10%, rgba(128, 97, 61, 0.12), transparent 40%),
+                radial-gradient(circle at 85% 90%, rgba(40, 100, 66, 0.12), transparent 40%);
             background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%;
             background-attachment: fixed;
             animation: fadeSlideUp 0.6s ease both;
@@ -137,7 +136,7 @@
             flex-shrink: 0;
             z-index: 1000;
             border-right: 1px solid var(--border-glow);
-            box-shadow: 4px 0 30px rgba(0, 230, 255, 0.06);
+            box-shadow: 4px 0 30px rgba(40, 100, 66, 0.06);
             animation: fadeSlideUp 0.6s ease both;
             transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
             transform: translateX(-100%);
@@ -145,7 +144,7 @@
         }
         .sidebar.open {
             transform: translateX(0);
-            box-shadow: 0 0 60px rgba(0, 0, 0, 0.8), 4px 0 40px rgba(0, 230, 255, 0.12);
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.8), 4px 0 40px rgba(40, 100, 66, 0.12);
         }
 
         @media (min-width: 992px) {
@@ -180,7 +179,7 @@
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            font-family: "Orbitron", "Inter", sans-serif;
+            font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
             font-size: clamp(1rem, 1.2vw + 0.4rem, 1.3rem);
             font-weight: 700;
             letter-spacing: 0.5px;
@@ -192,7 +191,7 @@
         }
         .sidebar .logo i {
             color: var(--neon-cyan);
-            filter: drop-shadow(0 0 6px rgba(0, 230, 255, 0.8));
+            filter: drop-shadow(0 0 6px rgba(40, 100, 66, 0.8));
             font-size: clamp(1.2rem, 1.5vw + 0.4rem, 1.6rem);
         }
         .sidebar nav {
@@ -231,7 +230,7 @@
             flex-shrink: 0;
         }
         .sidebar nav ul li a:hover {
-            background: rgba(0, 230, 255, 0.06);
+            background: rgba(40, 100, 66, 0.06);
             border-color: var(--border-glow);
             color: #fff;
             transform: translateX(3px);
@@ -242,10 +241,10 @@
             border-radius: 10px;
         }
         .sidebar nav ul li a.active {
-            background: linear-gradient(90deg, rgba(0, 230, 255, 0.14), rgba(168, 85, 247, 0.08));
+            background: linear-gradient(90deg, rgba(40, 100, 66, 0.14), rgba(128, 97, 61, 0.08));
             border-left: 3px solid var(--neon-cyan);
             color: #fff;
-            box-shadow: inset 0 0 12px rgba(0, 230, 255, 0.12);
+            box-shadow: inset 0 0 12px rgba(40, 100, 66, 0.12);
         }
         .sidebar nav ul li a.active i {
             color: var(--neon-cyan);
@@ -309,7 +308,7 @@
             min-height: 44px;
         }
         .top-bar h2 {
-            font-family: "Orbitron", "Inter", sans-serif;
+            font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
             font-size: var(--fs-h2);
             font-weight: 700;
             letter-spacing: 0.5px;
@@ -357,7 +356,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(0, 230, 255, 0.06);
+            background: rgba(40, 100, 66, 0.06);
             border: 1px solid var(--border-glow);
             border-radius: 10px;
             width: 44px;
@@ -482,7 +481,7 @@
         }
         .section-header h3 i {
             color: var(--neon-cyan) !important;
-            filter: drop-shadow(0 0 6px rgba(0, 230, 255, 0.6));
+            filter: drop-shadow(0 0 6px rgba(40, 100, 66, 0.6));
             font-size: clamp(1rem, 1.2vw + 0.3rem, 1.3rem);
         }
 
@@ -648,7 +647,7 @@
         .table-wrap th {
             text-align: left;
             padding: 0.7rem 0.8rem;
-            background: rgba(0, 230, 255, 0.05);
+            background: rgba(40, 100, 66, 0.05);
             font-weight: 600;
             color: var(--neon-cyan);
             text-transform: uppercase;
@@ -668,7 +667,7 @@
             transition: var(--transition);
         }
         .table-wrap tr:hover td {
-            background: rgba(0, 230, 255, 0.045);
+            background: rgba(40, 100, 66, 0.045);
         }
         .table-wrap tr:last-child td {
             border-bottom: none;
@@ -687,7 +686,7 @@
             white-space: nowrap;
         }
         .badge-status.pending   { background: rgba(255, 194, 60, 0.12); color: var(--neon-amber); border-color: var(--neon-amber); }
-        .badge-status.confirmed { background: rgba(0, 230, 255, 0.12); color: var(--neon-cyan);  border-color: var(--neon-cyan); }
+        .badge-status.confirmed { background: rgba(40, 100, 66, 0.12); color: var(--neon-cyan);  border-color: var(--neon-cyan); }
         .badge-status.completed { background: rgba(57, 255, 158, 0.12); color: var(--neon-green); border-color: var(--neon-green); }
         .badge-status.cancelled { background: rgba(255, 61, 95, 0.12); color: var(--neon-red);   border-color: var(--neon-red); }
         .badge-status.review   { background: rgba(255, 194, 60, 0.12); color: var(--neon-amber); border-color: var(--neon-amber); }
@@ -742,7 +741,7 @@
         .admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus {
             outline: none;
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 0 4px rgba(0, 230, 255, 0.1), var(--glow-cyan);
+            box-shadow: 0 0 0 4px rgba(40, 100, 66, 0.1), var(--glow-cyan);
         }
         .admin-form textarea {
             resize: vertical;
@@ -812,7 +811,7 @@
         .admin-form form p input:focus, .admin-form form p select:focus, .admin-form form p textarea:focus {
             outline: none;
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 0 4px rgba(0, 230, 255, 0.1), var(--glow-cyan);
+            box-shadow: 0 0 0 4px rgba(40, 100, 66, 0.1), var(--glow-cyan);
         }
 
         /* ---------- List Items ---------- */
@@ -975,13 +974,13 @@
             white-space: nowrap;
         }
         .role-badge.superadmin {
-            background: rgba(168, 85, 247, 0.14);
+            background: rgba(128, 97, 61, 0.14);
             color: var(--neon-purple);
             border-color: var(--neon-purple);
             box-shadow: var(--glow-purple);
         }
         .role-badge.admin {
-            background: rgba(0, 230, 255, 0.14);
+            background: rgba(40, 100, 66, 0.14);
             color: var(--neon-cyan);
             border-color: var(--neon-cyan);
         }
@@ -1007,7 +1006,7 @@
         .form-select-sm:focus {
             outline: none;
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 0 3px rgba(0, 230, 255, 0.1);
+            box-shadow: 0 0 0 3px rgba(40, 100, 66, 0.1);
         }
 
         /* ---------- Utilities ---------- */
@@ -1151,6 +1150,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{% static 'css/citizen-theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard-citizen.css' %}">
 </head>
 <body>
 
@@ -1159,7 +1160,7 @@
 
     <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
-        <div class="logo"><i class="fas fa-laptop" aria-hidden="true"></i> CyberAdmin</div>
+        <div class="logo"><i class="fas fa-laptop" aria-hidden="true"></i> Matoshree Admin</div>
         <nav>
             <ul>
                 <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-tachometer-alt" aria-hidden="true"></i> Dashboard</a></li>
@@ -1211,6 +1212,9 @@
                 <h2 id="pageTitle">Dashboard</h2>
             </div>
             <div class="user-info">
+                <button class="dashboard-theme-toggle" id="dashboardThemeToggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+                    <i class="fas fa-moon" aria-hidden="true"></i><span>Dark mode</span>
+                </button>
                 <span>
                     {% if user.role == 'superadmin' %}Super Admin{% else %}Admin{% endif %}
                 </span>
@@ -2539,6 +2543,29 @@
             // ---- Show dashboard by default ----
             showSection("dashboard");
 
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const button = document.getElementById('dashboardThemeToggle');
+            const label = button ? button.querySelector('span') : null;
+            const icon = button ? button.querySelector('i') : null;
+            let preference = 'light';
+            try { preference = localStorage.getItem('matoshree_theme') || 'light'; } catch (e) {}
+            function applyTheme(theme, save) {
+                const dark = theme === 'dark';
+                root.classList.toggle('dark-mode', dark);
+                if (button) button.setAttribute('aria-pressed', dark ? 'true' : 'false');
+                if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+                if (icon) icon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
+                if (save) { try { localStorage.setItem('matoshree_theme', theme); } catch (e) {} }
+            }
+            applyTheme(preference, false);
+            if (button) button.addEventListener('click', function () {
+                applyTheme(root.classList.contains('dark-mode') ? 'light' : 'dark', true);
+            });
         })();
     </script>
 

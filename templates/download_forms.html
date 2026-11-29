@@ -37,9 +37,9 @@
     text-align: center;
     position: relative;
     overflow: hidden;
-    background: radial-gradient(ellipse at 30% 20%, rgba(0, 240, 255, 0.05), transparent 60%),
+    background: radial-gradient(ellipse at 30% 20%, rgba(40, 100, 66, 0.05), transparent 60%),
                 var(--bg-primary, #0a0e1a);
-    border-bottom: 1px solid rgba(0, 240, 255, 0.06);
+    border-bottom: 1px solid rgba(40, 100, 66, 0.06);
     width: 100%;
   }
   .page-hero::before {
@@ -49,7 +49,7 @@
     right: -10%;
     width: min(600px, 80vw);
     height: min(600px, 80vw);
-    background: radial-gradient(circle, rgba(0, 240, 255, 0.04), transparent 70%);
+    background: radial-gradient(circle, rgba(40, 100, 66, 0.04), transparent 70%);
     border-radius: 50%;
     pointer-events: none;
     z-index: 0;
@@ -75,10 +75,10 @@
     text-decoration: none;
   }
   .page-hero .breadcrumb a:hover {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
   .page-hero .breadcrumb .current {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
   .page-hero h1 {
     font-size: clamp(1.8rem, 5vw, 3rem);
@@ -87,11 +87,11 @@
     color: var(--text-white, #f0f4ff);
     letter-spacing: 1px;
     margin-bottom: 8px;
-    text-shadow: 0 0 40px rgba(0, 240, 255, 0.12);
+    text-shadow: 0 0 40px rgba(40, 100, 66, 0.12);
   }
   .page-hero h1 span {
-    color: var(--neon-cyan, #00f0ff);
-    text-shadow: 0 0 30px rgba(0, 240, 255, 0.25);
+    color: var(--neon-cyan, #A95012);
+    text-shadow: 0 0 30px rgba(40, 100, 66, 0.25);
   }
   .page-hero p {
     font-size: clamp(0.95rem, 1.5vw, 1.15rem);
@@ -105,10 +105,10 @@
     display: inline-block;
     width: 80px;
     height: 3px;
-    background: linear-gradient(90deg, var(--neon-cyan, #00f0ff), var(--neon-purple, #a855f7));
+    background: linear-gradient(90deg, var(--neon-cyan, #A95012), var(--neon-purple, #80613D));
     border-radius: 4px;
     margin-top: 16px;
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+    box-shadow: 0 0 30px rgba(40, 100, 66, 0.15);
   }
 
   /* ---- Search Bar ---- */
@@ -128,8 +128,8 @@
     min-height: 56px;
   }
   .search-wrap:focus-within {
-    border-color: var(--neon-cyan, #00f0ff);
-    box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.12), 0 0 30px rgba(0, 240, 255, 0.06);
+    border-color: var(--neon-cyan, #A95012);
+    box-shadow: 0 0 0 4px rgba(40, 100, 66, 0.12), 0 0 30px rgba(40, 100, 66, 0.06);
     transform: scale(1.01);
   }
   .search-wrap i {
@@ -172,9 +172,9 @@
     gap: 0.3rem;
   }
   .search-wrap .clear-btn:hover {
-    background: var(--neon-cyan, #00f0ff);
+    background: var(--neon-cyan, #A95012);
     color: var(--bg-primary, #0a0e1a);
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+    box-shadow: 0 0 20px rgba(40, 100, 66, 0.15);
     transform: scale(1.04);
   }
 
@@ -210,9 +210,9 @@
   }
   .form-card:hover {
     transform: translateY(-4px) scale(1.01);
-    border-color: var(--neon-magenta, #ff2d95);
-    box-shadow: 0 0 30px rgba(255, 45, 149, 0.12), 0 8px 30px rgba(0, 0, 0, 0.15);
-    background: rgba(255, 45, 149, 0.04);
+    border-color: var(--neon-magenta, #286442);
+    box-shadow: 0 0 30px rgba(169, 80, 18, 0.12), 0 8px 30px rgba(0, 0, 0, 0.15);
+    background: rgba(169, 80, 18, 0.04);
   }
   .form-card::after {
     content: "";
@@ -221,11 +221,11 @@
     left: 0;
     width: 100%;
     height: 2px;
-    background: linear-gradient(90deg, var(--neon-cyan, #00f0ff), var(--neon-magenta, #ff2d95), var(--neon-purple, #a855f7));
+    background: linear-gradient(90deg, var(--neon-cyan, #A95012), var(--neon-magenta, #286442), var(--neon-purple, #80613D));
     transform: scaleX(0);
     transition: all 0.3s ease;
     transform-origin: left;
-    box-shadow: 0 0 20px rgba(255, 45, 149, 0.2);
+    box-shadow: 0 0 20px rgba(169, 80, 18, 0.2);
   }
   .form-card:hover::after {
     transform: scaleX(1);
@@ -239,15 +239,15 @@
     min-width: 0;
   }
   .form-card .form-info i {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     font-size: clamp(1rem, 1.5vw, 1.3rem);
     flex-shrink: 0;
     transition: all 0.3s ease;
   }
   .form-card:hover .form-info i {
-    color: var(--neon-magenta, #ff2d95);
+    color: var(--neon-magenta, #286442);
     transform: scale(1.1) rotate(-3deg);
-    filter: drop-shadow(0 0 8px rgba(255, 45, 149, 0.3));
+    filter: drop-shadow(0 0 8px rgba(169, 80, 18, 0.3));
   }
   .form-card .form-name {
     font-size: clamp(0.85rem, 1.1vw, 0.95rem);
@@ -257,7 +257,7 @@
     word-break: break-word;
   }
   .form-card:hover .form-name {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
   }
   .form-card .form-category {
     font-size: clamp(0.55rem, 0.8vw, 0.65rem);
@@ -273,9 +273,9 @@
     transition: all 0.3s ease;
   }
   .form-card:hover .form-category {
-    background: rgba(0, 240, 255, 0.08);
-    color: var(--neon-cyan, #00f0ff);
-    border-color: rgba(0, 240, 255, 0.15);
+    background: rgba(40, 100, 66, 0.08);
+    color: var(--neon-cyan, #A95012);
+    border-color: rgba(40, 100, 66, 0.15);
   }
 
   .btn-download {
@@ -286,8 +286,8 @@
     border-radius: 40px;
     font-weight: 700;
     font-size: clamp(0.7rem, 0.9vw, 0.8rem);
-    color: var(--neon-cyan, #00f0ff);
-    border: 2px solid var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
+    border: 2px solid var(--neon-cyan, #A95012);
     background: transparent;
     transition: all 0.3s ease;
     text-decoration: none;
@@ -298,10 +298,10 @@
     justify-content: center;
   }
   .btn-download:hover {
-    background: var(--neon-cyan, #00f0ff);
+    background: var(--neon-cyan, #A95012);
     color: var(--bg-primary, #0a0e1a);
     transform: translateY(-2px) scale(1.04);
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+    box-shadow: 0 0 30px rgba(40, 100, 66, 0.15);
   }
   .btn-download.disabled {
     opacity: 0.5;
@@ -353,7 +353,7 @@
     color: var(--text-muted, #94a3b8);
   }
   .footer-note i {
-    color: var(--neon-cyan, #00f0ff);
+    color: var(--neon-cyan, #A95012);
     margin-right: 6px;
   }
   .footer-note .badge {
@@ -368,9 +368,9 @@
     white-space: nowrap;
   }
   .footer-note .badge:hover {
-    border-color: var(--neon-cyan, #00f0ff);
-    color: var(--neon-cyan, #00f0ff);
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.06);
+    border-color: var(--neon-cyan, #A95012);
+    color: var(--neon-cyan, #A95012);
+    box-shadow: 0 0 20px rgba(40, 100, 66, 0.06);
   }
 
   /* ---- Pagination (added) ---- */
@@ -399,17 +399,17 @@
     touch-action: manipulation;
   }
   .pagination-wrap .page-link:hover {
-    background: rgba(0, 240, 255, 0.08);
-    border-color: var(--neon-cyan, #00f0ff);
+    background: rgba(40, 100, 66, 0.08);
+    border-color: var(--neon-cyan, #A95012);
     color: var(--text-white, #f0f4ff);
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.06);
+    box-shadow: 0 0 20px rgba(40, 100, 66, 0.06);
     transform: translateY(-2px);
   }
   .pagination-wrap .page-link.active {
-    background: var(--neon-cyan, #00f0ff);
+    background: var(--neon-cyan, #A95012);
     color: var(--bg-primary, #0a0e1a);
-    border-color: var(--neon-cyan, #00f0ff);
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+    border-color: var(--neon-cyan, #A95012);
+    box-shadow: 0 0 30px rgba(40, 100, 66, 0.15);
   }
   .pagination-wrap .page-link.disabled {
     opacity: 0.3;
@@ -419,10 +419,10 @@
   /* ---- CTA Banner (reuses base styles) ---- */
   .cta-banner {
     padding: clamp(40px, 8vw, 70px) 0;
-    background: radial-gradient(ellipse at 30% 20%, rgba(0, 240, 255, 0.06), transparent 60%),
+    background: radial-gradient(ellipse at 30% 20%, rgba(40, 100, 66, 0.06), transparent 60%),
                 var(--bg-primary, #0a0e1a);
-    border-top: 1px solid rgba(0, 240, 255, 0.06);
-    border-bottom: 1px solid rgba(0, 240, 255, 0.06);
+    border-top: 1px solid rgba(40, 100, 66, 0.06);
+    border-bottom: 1px solid rgba(40, 100, 66, 0.06);
     text-align: center;
     width: 100%;
   }
@@ -440,8 +440,8 @@
     margin-bottom: 8px;
   }
   .cta-banner h2 span {
-    color: var(--neon-cyan, #00f0ff);
-    text-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+    color: var(--neon-cyan, #A95012);
+    text-shadow: 0 0 30px rgba(40, 100, 66, 0.2);
   }
   .cta-banner p {
     color: var(--text-muted, #94a3b8);
@@ -473,13 +473,13 @@
     cursor: pointer;
   }
   .cta-buttons .btn-primary {
-    background: var(--gradient-cyan, linear-gradient(135deg, #00f0ff, #0ea5e9));
+    background: var(--gradient-cyan, linear-gradient(135deg, #A95012, #0ea5e9));
     color: var(--bg-primary, #0a0e1a);
-    box-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
+    box-shadow: 0 0 24px rgba(40, 100, 66, 0.2);
   }
   .cta-buttons .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 40px rgba(0, 240, 255, 0.35);
+    box-shadow: 0 0 40px rgba(40, 100, 66, 0.35);
   }
   .cta-buttons .btn-whatsapp {
     background: #25d366;
@@ -747,7 +747,7 @@
       color: var(--text-white, #f0f4ff);
     }
     .form-card:hover .form-info i {
-      color: var(--neon-cyan, #00f0ff);
+      color: var(--neon-cyan, #A95012);
       transform: none;
       filter: none;
     }
@@ -758,7 +758,7 @@
     }
     .btn-download:hover {
       background: transparent;
-      color: var(--neon-cyan, #00f0ff);
+      color: var(--neon-cyan, #A95012);
       transform: none;
       box-shadow: none;
     }

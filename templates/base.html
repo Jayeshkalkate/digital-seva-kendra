@@ -1,15 +1,15 @@
 
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
     <meta charset="UTF-8" />
     <!-- Mobile viewport – dynamically adjusted by desktop toggle -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <!-- Theme color is updated dynamically via JavaScript -->
-    <meta name="theme-color" content="#f8fafc" id="themeColorMeta" />
-    <title>{% block title %}Cyber Services{% endblock %}</title>
+    <meta name="theme-color" content="#F7F5EF" id="themeColorMeta" />
+    <title>{% block title %}Matoshree Cyber | Citizen Digital Service Centre{% endblock %}</title>
 
     <meta name="description" content="{% block description %}{{ seo.site_name }} offers online form filling, government scheme applications, printing, scanning and citizen assistance services.{% endblock %}">
     <meta name="robots" content="{% if seo.noindex %}noindex, nofollow{% else %}index, follow, max-image-preview:large{% endif %}">
@@ -27,10 +27,10 @@
 
     <link rel="stylesheet" href="{% static 'css/theme.css' %}">
 
-    <!-- Google Fonts (Inter) -->
+    <!-- Readable fonts with Devanagari support for Hindi and Marathi text -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Add Icon and Logo -->
     <link rel="icon" type="image/x-icon" href="{% static 'images/matoshreelogo.png' %}">
@@ -1067,8 +1067,21 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{% static 'css/citizen-theme.css' %}">
 </head>
 <body>
+    <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
+    <div class="page-loader" id="pageLoader" aria-hidden="true" role="status" aria-live="polite">
+        <div class="page-loader-card">
+            <div class="loader-brand">
+                <img src="{% static 'images/matoshreelogo.png' %}" alt="" width="48" height="48">
+                <span>{{ business.business_name|default:"Matoshree Cyber" }}</span>
+            </div>
+            <div class="loader-spinner" aria-hidden="true"></div>
+            <strong>Please wait…</strong>
+            <p>Your request is being prepared. कृपया थोडा वेळ थांबा.</p>
+        </div>
+    </div>
 
     <!-- ============================== HEADER ============================== -->
     <header class="header" role="banner">
@@ -1093,30 +1106,21 @@
                 <ul class="nav-links" id="navLinks" role="menubar">
                     <!-- Public links -->
                     <li role="none"><a href="{% url 'home' %}" role="menuitem"><i class="fas fa-home" aria-hidden="true"></i> Home</a></li>
-                    <li role="none"><a href="{% url 'about' %}" role="menuitem"><i class="fas fa-info-circle" aria-hidden="true"></i> About</a></li>
+                    <li role="none"><a href="{% url 'about' %}" role="menuitem"><i class="fas fa-info-circle" aria-hidden="true"></i> About Us</a></li>
                     <li role="none"><a href="{% url 'services' %}" role="menuitem"><i class="fas fa-cogs" aria-hidden="true"></i> Services</a></li>
-                    <li role="none"><a href="{% url 'track_application' %}" role="menuitem"><i class="fas fa-search" aria-hidden="true"></i> Track Application</a></li>
-                    <li role="none"><a href="{% url 'gallery' %}" role="menuitem"><i class="fas fa-images" aria-hidden="true"></i> Gallery</a></li>
-                    <li role="none"><a href="{% url 'reviews' %}" role="menuitem"><i class="fas fa-star" aria-hidden="true"></i> Reviews</a></li>
+                    <li role="none"><a href="{% url 'track_application' %}" role="menuitem"><i class="fas fa-search" aria-hidden="true"></i> Track Status</a></li>
+                    <li role="none"><a href="{% url 'appointment' %}" role="menuitem"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book Visit</a></li>
                     <li role="none"><a href="{% url 'contact' %}" role="menuitem"><i class="fas fa-envelope" aria-hidden="true"></i> Contact</a></li>
 
                     <!-- Dark / Light Mode Toggle (Enhanced) -->
                     <li role="none">
-                        <button id="themeToggleBtn" class="theme-toggle-btn" role="menuitem" aria-label="Toggle theme" title="Switch between dark and light mode">
+                        <button id="themeToggleBtn" class="theme-toggle-btn" role="menuitem" aria-label="Switch colour theme" title="Switch between light and dark appearance">
                             <span class="toggle-icon" aria-hidden="true">
                                 <i class="fas fa-moon"></i>
                                 <i class="fas fa-sun"></i>
                             </span>
                             <span class="toggle-label" data-label="dark">Dark</span>
                             <span class="toggle-label" data-label="light">Light</span>
-                        </button>
-                    </li>
-
-                    <!-- Desktop Toggle -->
-                    <li role="none">
-                        <button id="desktopToggleBtn" class="desktop-toggle-btn" role="menuitem" aria-label="Toggle desktop view">
-                            <i class="fas fa-desktop" aria-hidden="true"></i>
-                            <span id="desktopToggleLabel">Desktop View</span>
                         </button>
                     </li>
 
@@ -1179,6 +1183,84 @@
     <!-- ============================== EXTRA SCRIPTS ============================== -->
     {% block extra_js %}{% endblock %}
     {% block extra_scripts %}{% endblock %}
+
+    <!-- ============================== CITIZEN-FRIENDLY LOADING & REVEAL ============================== -->
+    <script>
+        (function () {
+            "use strict";
+            const loader = document.getElementById('pageLoader');
+            const progress = document.getElementById('pageProgress');
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let pendingTimer = null;
+            let active = false;
+
+            function showLoader() {
+                if (active) return;
+                active = true;
+                if (loader) {
+                    loader.classList.add('is-active');
+                    loader.setAttribute('aria-hidden', 'false');
+                }
+                if (progress) progress.classList.add('is-active');
+            }
+            function startLoader(event) {
+                if (pendingTimer) window.clearTimeout(pendingTimer);
+                pendingTimer = window.setTimeout(function () {
+                    // A page may handle a link or form with AJAX. Do not cover it if its
+                    // handler cancelled the browser navigation/submission.
+                    if (event && event.defaultPrevented) return;
+                    showLoader();
+                }, reduceMotion ? 0 : 160);
+            }
+
+            document.addEventListener('click', function (event) {
+                if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download') || link.target === '_blank' || link.dataset.noLoader === 'true') return;
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
+                let destination;
+                try { destination = new URL(link.href, window.location.href); } catch (error) { return; }
+                if (destination.origin !== window.location.origin) return;
+                if (destination.pathname === window.location.pathname && destination.search === window.location.search && destination.hash) return;
+                startLoader(event);
+            });
+
+            document.addEventListener('submit', function (event) {
+                const form = event.target;
+                if (!(form instanceof HTMLFormElement) || form.dataset.noLoader === 'true' || form.target === '_blank') return;
+                if (form.checkValidity && !form.checkValidity()) return;
+                startLoader(event);
+            }, true);
+
+            window.addEventListener('pageshow', function () {
+                if (pendingTimer) window.clearTimeout(pendingTimer);
+                active = false;
+                if (loader) {
+                    loader.classList.remove('is-active');
+                    loader.setAttribute('aria-hidden', 'true');
+                }
+                if (progress) progress.classList.remove('is-active', 'is-finishing');
+            });
+
+            // Reveal cards gently as they enter the screen. Without JavaScript they remain visible.
+            const revealTargets = document.querySelectorAll('.animate-on-load, .service-card, .pricing-card, .review-card, .step-card, .story-note, .contact-card, .timings-card');
+            if ('IntersectionObserver' in window && !reduceMotion) {
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+                revealTargets.forEach(function (element) {
+                    element.classList.add('reveal-pending');
+                    observer.observe(element);
+                });
+            }
+        })();
+    </script>
 
     <!-- ============================== DROPDOWN & HAMBURGER TOGGLE ============================== -->
     <script>
@@ -1379,7 +1461,7 @@
                 // Update theme-color meta tag
                 const meta = document.getElementById('themeColorMeta');
                 if (meta) {
-                    meta.content = dark ? '#0a0e1a' : '#f8fafc';
+                    meta.content = dark ? '#14221A' : '#F7F5EF';
                 }
 
                 // Save preference
