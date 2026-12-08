@@ -263,3 +263,17 @@ python manage.py compilemessages -l hi -l mr
 
 The Docker image installs gettext and compiles these catalogs during the image build. The primary customer-facing journeys listed above are translated. Service names, descriptions and other admin-managed database content remain exactly as entered by the administrator; fully translating those requires storing locale-specific values in the database rather than automatically translating official or customer-entered content.
 
+
+## Repairing a database created under the old app label
+
+If `python manage.py migrate` fails with
+`InconsistentMigrationHistory: Migration admin.0001_initial is applied before its dependency core.0001_initial`,
+the database still carries the pre-rebrand app label. Nothing needs to be deleted:
+
+1. Take a Neon backup branch (or `pg_dump`) first.
+2. `python manage.py repair_migration_history` – dry run, shows exactly what would change.
+3. `python manage.py repair_migration_history --apply` – renames old tables/content types/migration rows to `core` in one transaction.
+4. `python manage.py migrate --plan`, then `python manage.py migrate`.
+
+On Render you can set `AUTO_REPAIR_MIGRATIONS=True` for a single deploy instead (set it back to `False` afterwards).
+Do not change the key-derivation string in `core/storage.py` – it protects already-encrypted documents.

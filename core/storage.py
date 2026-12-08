@@ -26,6 +26,8 @@ def _fernet() -> Fernet:
     if configured_key:
         key = configured_key.encode("ascii")
     else:
+        # WARNING: do not change the context string below when rebranding; it derives the key that
+        # decrypts already-stored documents when FILE_ENCRYPTION_KEY is not set.
         # Domain-separated fallback keeps local installs working and ties the
         # key to the SECRET_KEY, which must be kept stable to preserve files.
         digest = hashlib.sha256(

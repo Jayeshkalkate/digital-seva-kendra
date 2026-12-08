@@ -18,4 +18,4 @@ RUN DEBUG=True SECRET_KEY=build-only-secret python manage.py compilemessages -l 
 RUN mkdir -p /app/logs /app/media
 
 EXPOSE 10000
-CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py collectstatic --noinput && exec gunicorn config.wsgi:application --workers 2 --timeout 90 --bind 0.0.0.0:${PORT:-10000}"]
+CMD ["sh", "-c", "if [ \"$AUTO_REPAIR_MIGRATIONS\" = \"True\" ]; then python manage.py repair_migration_history --apply --if-needed; fi && python manage.py migrate --noinput && python manage.py collectstatic --noinput && exec gunicorn config.wsgi:application --workers 2 --timeout 90 --bind 0.0.0.0:${PORT:-10000}"]

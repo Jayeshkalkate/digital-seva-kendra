@@ -39,6 +39,9 @@ services:
         sync: false
       - key: DB_SSL
         value: "True"
+      # Set to "True" for ONE deploy only if the DB still has legacy migration history, then set back to "False".
+      - key: AUTO_REPAIR_MIGRATIONS
+        value: "False"
       - key: GOOGLE_OAUTH_CLIENT_ID
         sync: false
       - key: GOOGLE_OAUTH_CLIENT_SECRET
