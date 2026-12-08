@@ -70,6 +70,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -115,15 +116,21 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
-
-AUTH_USER_MODEL = 'coredigital-seva-kendra.User'
+AUTH_USER_MODEL = 'core.User'
 LOGIN_REDIRECT_URL = '/'
 LOGIN_URL = 'login'
 
-# ---------- LANGUAGE & TIME (i18n disabled) ----------
-LANGUAGE_CODE = 'en-us'
+# ---------- LANGUAGE & TIME ----------
+# English is the default. Citizens can switch to Hindi or Marathi in the site header.
+LANGUAGE_CODE = 'en'
+LANGUAGES = [
+    ('en', 'English'),
+    ('hi', 'हिन्दी'),
+    ('mr', 'मराठी'),
+]
+LOCALE_PATHS = [BASE_DIR / 'locale']
+USE_I18N = True
 TIME_ZONE = 'Asia/Kolkata'
-USE_I18N = False
 USE_TZ = True
 
 # ------------------------------------------------------------------

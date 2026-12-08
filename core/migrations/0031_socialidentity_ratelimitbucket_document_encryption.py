@@ -7,7 +7,7 @@ from django.db import migrations, models
 
 def promote_existing_superusers(apps, schema_editor):
     """Keep Django superusers aligned with the application's RBAC role labels."""
-    User = apps.get_model("coredigital-seva-kendra", "User")
+    User = apps.get_model("core", "User")
     User.objects.filter(is_superuser=True).exclude(role="superadmin").update(role="superadmin")
 
 
@@ -18,7 +18,7 @@ def noop_reverse(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("coredigital-seva-kendra", "0030_remove_application_admin_note_and_more"),
+        ("core", "0030_remove_application_admin_note_and_more"),
     ]
 
     operations = [

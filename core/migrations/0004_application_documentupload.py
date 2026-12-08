@@ -9,7 +9,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('coredigital-seva-kendra', '0003_contact_reply'),
+        ('core', '0003_contact_reply'),
     ]
 
     operations = [
@@ -25,7 +25,7 @@ class Migration(migrations.Migration):
                 ('status', models.CharField(choices=[('pending', 'Pending'), ('review', 'Under Review'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='pending', max_length=20, verbose_name='Status')),
                 ('created_at', models.DateTimeField(auto_now_add=True, verbose_name='Created At')),
                 ('updated_at', models.DateTimeField(auto_now=True, verbose_name='Updated At')),
-                ('service', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='coredigital-seva-kendra.service', verbose_name='Service')),
+                ('service', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.service', verbose_name='Service')),
                 ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL, verbose_name='User')),
             ],
             options={
@@ -43,7 +43,7 @@ class Migration(migrations.Migration):
                 ('is_mandatory', models.BooleanField(default=True, verbose_name='Mandatory')),
                 ('uploaded_at', models.DateTimeField(auto_now_add=True, verbose_name='Uploaded At')),
                 ('verified', models.BooleanField(default=False, verbose_name='Verified by Admin')),
-                ('application', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='documents', to='coredigital-seva-kendra.application')),
+                ('application', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='documents', to='core.application')),
             ],
             options={
                 'verbose_name': 'Document Upload',

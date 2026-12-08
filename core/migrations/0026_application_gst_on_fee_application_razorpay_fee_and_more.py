@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('coredigital-seva-kendra', '0025_application_razorpay_order_id_and_more'),
+        ('core', '0025_application_razorpay_order_id_and_more'),
     ]
 
     operations = [

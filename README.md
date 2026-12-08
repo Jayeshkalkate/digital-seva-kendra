@@ -4,7 +4,7 @@ A Django application for a local CSC/cyber center: public service information, c
 
 ## Citizen-first interface refresh
 
-The public website and admin dashboard use a calmer, locally familiar visual system: warm sandalwood surfaces, kumkum and saffron accents, and turmeric-gold success states (no green or blue). Light and dark appearance preferences are available. The interface uses larger form controls and touch targets, simpler navigation, a plain-language homepage story, a three-step service guide, and shared loading feedback for navigation and form submissions. The homepage includes short Marathi and Hindi service-category labels; the rest of the application is not yet fully translated, so do not present the site as fully multilingual until all form and workflow text has been reviewed and translated.
+The public website and admin dashboard use a calmer, locally familiar visual system: warm sandalwood surfaces, kumkum and saffron accents, and turmeric-gold success states (no green or blue). Light and dark appearance preferences are available. The interface uses larger form controls and touch targets, simpler navigation, a plain-language homepage story, a three-step service guide, and shared loading feedback for navigation and form submissions. The site now includes a persistent English/Hindi/Marathi language selector, with translated shared navigation, footer notices, homepage introduction, sign-in and registration screens, service discovery, service details, application tracking and the customer application list. Database-managed service names/descriptions, uploaded content, most admin screens and some deeper workflow forms still display in the language entered by staff or in their existing default language.
 
 The footer includes practical online-safety guidance and clarifies that Digital Seva Kendra is an independent service centre, not a government department. Government authorities retain control over approvals, official fees and processing times. Hard-coded customer/experience counts were removed from the About page so the site does not publish unverified statistics.
 
@@ -250,3 +250,16 @@ Customers can add or replace their profile photo from My Profile. JPG, PNG and W
 The public identity is now **Digital Seva Kendra** and the selected text-free symbol is stored at `static/images/digital-seva-mark.png`. The Django Python packages are `config` and `core`. The historical Django app label and PostgreSQL Compose identifiers are intentionally retained so existing tables, migrations, local database volumes, encrypted document files and previously issued receipt QR codes continue to work. They are internal compatibility identifiers, not visible brand names.
 
 The Render blueprint now uses `digital-seva-kendra` service names. Before deploying, make sure the corresponding Render service hostname exists and update the Google OAuth redirect URI in the Google Cloud console to match the deployed domain.
+
+## Language support (English, Hindi and Marathi)
+
+The site uses Django internationalization. The language selector in the header saves the visitor's choice in the `django_language` cookie and applies it across requests. English is the default; Hindi and Marathi catalogs live in `locale/hi/LC_MESSAGES/django.po` and `locale/mr/LC_MESSAGES/django.po`.
+
+When running locally, install GNU gettext and compile the catalogs before starting Django:
+
+```bash
+python manage.py compilemessages -l hi -l mr
+```
+
+The Docker image installs gettext and compiles these catalogs during the image build. The primary customer-facing journeys listed above are translated. Service names, descriptions and other admin-managed database content remain exactly as entered by the administrator; fully translating those requires storing locale-specific values in the database rather than automatically translating official or customer-entered content.
+

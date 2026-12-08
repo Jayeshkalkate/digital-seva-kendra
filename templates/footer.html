@@ -1,5 +1,5 @@
 
-{% load static %}
+{% load static i18n %}
 
 <footer class="footer">
   <div class="container">
@@ -18,7 +18,7 @@
           </div>
         </div>
         <p class="footer-address">
-          {{ business.address|default:"Digital services at your doorstep." }}
+          {% if business.address %}{{ business.address }}{% else %}{% trans "Digital services at your doorstep." %}{% endif %}
         </p>
         <div class="footer-contact">
           <p><i class="fas fa-phone"></i> {{ business.phone|default:"" }}</p>
@@ -28,50 +28,48 @@
 
       <!-- Column 2: Quick Links -->
       <div class="footer-col">
-        <h4>Quick Links</h4>
+        <h4>{% trans "Quick Links" %}</h4>
         <ul>
-          <li><a href="{% url 'home' %}">Home</a></li>
-          <li><a href="{% url 'about' %}">About</a></li>
-          <li><a href="{% url 'team' %}">Team</a></li>
-          <li><a href="{% url 'contact' %}">Contact</a></li>
-          <li><a href="{% url 'services' %}">Services</a></li>
-          <li><a href="{% url 'gallery' %}">Gallery</a></li>
-          <li><a href="{% url 'reviews' %}">Reviews</a></li>
-          <li><a href="{% url 'track_application' %}">Track Status</a></li>
+          <li><a href="{% url 'home' %}">{% trans "Home" %}</a></li>
+          <li><a href="{% url 'about' %}">{% trans "About" %}</a></li>
+          <li><a href="{% url 'team' %}">{% trans "Team" %}</a></li>
+          <li><a href="{% url 'contact' %}">{% trans "Contact" %}</a></li>
+          <li><a href="{% url 'services' %}">{% trans "Services" %}</a></li>
+          <li><a href="{% url 'gallery' %}">{% trans "Gallery" %}</a></li>
+          <li><a href="{% url 'reviews' %}">{% trans "Reviews" %}</a></li>
+          <li><a href="{% url 'track_application' %}">{% trans "Track Status" %}</a></li>
         </ul>
       </div>
 
       <!-- Column 4: Our Services -->
       <div class="footer-col">
-        <h4>Our Services</h4>
+        <h4>{% trans "Our Services" %}</h4>
         <ul>
-          <li><a href="{% url 'services' %}">All Services</a></li>
-          <li><a href="{% url 'announcements' %}">Announcements</a></li>
-          <li><a href="{% url 'documents' %}">Required Documents</a></li>
-          <li><a href="{% url 'downloads' %}">Download Forms</a></li>
-          <li><a href="{% url 'charges' %}">Service Charges</a></li>
+          <li><a href="{% url 'services' %}">{% trans "All Services" %}</a></li>
+          <li><a href="{% url 'announcements' %}">{% trans "Announcements" %}</a></li>
+          <li><a href="{% url 'documents' %}">{% trans "Required Documents" %}</a></li>
+          <li><a href="{% url 'downloads' %}">{% trans "Download Forms" %}</a></li>
+          <li><a href="{% url 'charges' %}">{% trans "Service Charges" %}</a></li>
         </ul>
       </div>
 
       <!-- Column 5: Resources -->
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h4>{% trans "Resources" %}</h4>
         <ul>
-          <li><a href="{% url 'government_schemes' %}">Government Schemes</a></li>
-          <li><a href="{% url 'jobs' %}">Job & Updates Notifications</a></li>
-          <li><a href="{% url 'appointment' %}">Book Appointment</a></li>
-          <li><a href="{% url 'terms' %}">Terms & Conditions</a></li>
-          <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
+          <li><a href="{% url 'government_schemes' %}">{% trans "Government Schemes" %}</a></li>
+          <li><a href="{% url 'jobs' %}">{% trans "Job & Updates Notifications" %}</a></li>
+          <li><a href="{% url 'appointment' %}">{% trans "Book Appointment" %}</a></li>
+          <li><a href="{% url 'terms' %}">{% trans "Terms & Conditions" %}</a></li>
+          <li><a href="{% url 'privacy' %}">{% trans "Privacy Policy" %}</a></li>
         </ul>
       </div>
       
     </div>
 
     <div class="footer-safety-note">
-      <p><strong>Stay safe online:</strong> Never share your UPI PIN, banking password or account password. Read OTP prompts carefully and enter an OTP yourself only when you understand the action.</p>
-      <p class="footer-marathi" lang="mr"><strong>ऑनलाइन सुरक्षितता:</strong> तुमचा UPI PIN, बँकेचा पासवर्ड किंवा OTP कोणालाही सांगू नका. OTP कशासाठी वापरला जात आहे हे समजल्यावरच तो स्वतः भरा.</p>
-      <p><strong>Please note:</strong> Digital Seva Kendra is an independent digital service centre, not a government department. Government offices make the final decisions on applications, approvals, official fees and processing times.</p>
-      <p class="footer-marathi" lang="mr"><strong>महत्त्वाची सूचना:</strong> हे एक स्वतंत्र डिजिटल सेवा केंद्र आहे; शासकीय कार्यालय नाही. अर्ज मंजूर करणे, अधिकृत शुल्क आणि प्रक्रियेचा कालावधी याबाबतचा अंतिम निर्णय संबंधित शासकीय विभाग घेतो.</p>
+      <p><strong>{% trans "Stay safe online:" %}</strong> {% trans "Never share your UPI PIN, banking password or account password. Read OTP prompts carefully and enter an OTP yourself only when you understand the action." %}</p>
+      <p><strong>{% trans "Please note:" %}</strong> {% trans "Digital Seva Kendra is an independent digital service centre, not a government department. Government offices make the final decisions on applications, approvals, official fees and processing times." %}</p>
     </div>
 
     <!-- Social Icons Row -->
@@ -100,11 +98,11 @@
       <p>
         {% now "Y" as current_year %}
         
-          &copy; {% now "Y" %} {{ business.business_name|default:"Digital Seva Kendra" }}. All rights reserved.
+          &copy; {% now "Y" %} {{ business.business_name|default:"Digital Seva Kendra" }}. {% trans "All rights reserved." %}
         
       </p>
       <p class="developer-credit">
-        Developed with ❤️ by
+        {% trans "Developed with ❤️ by" %}
         <a href="https://devjayesh-portfolio.netlify.app/"
            target="_blank"
            rel="noopener noreferrer">

@@ -1,0 +1,591 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Digital Seva Kendra\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Digital Seva Kendra | Citizen Digital Service Centre"
+msgstr "डिजिटल सेवा केंद्र | नागरिक डिजिटल सेवा केंद्र"
+
+msgid "Please wait…"
+msgstr "कृपया प्रतीक्षा करें…"
+
+msgid "Your request is being prepared. Please wait a moment."
+msgstr "आपका अनुरोध तैयार किया जा रहा है। कृपया एक क्षण प्रतीक्षा करें।"
+
+msgid "Main navigation"
+msgstr "मुख्य नेविगेशन"
+
+msgid "Home"
+msgstr "मुखपृष्ठ"
+
+msgid "About Us"
+msgstr "हमारे बारे में"
+
+msgid "About"
+msgstr "परिचय"
+
+msgid "Services"
+msgstr "सेवाएँ"
+
+msgid "Track Status"
+msgstr "स्थिति देखें"
+
+msgid "Book Visit"
+msgstr "मुलाक़ात बुक करें"
+
+msgid "Contact"
+msgstr "संपर्क"
+
+msgid "Choose language"
+msgstr "भाषा चुनें"
+
+msgid "Switch colour theme"
+msgstr "रंग थीम बदलें"
+
+msgid "Switch between light and dark appearance"
+msgstr "हल्के और गहरे रंग रूप के बीच बदलें"
+
+msgid "Dark"
+msgstr "गहरा"
+
+msgid "Light"
+msgstr "हल्का"
+
+msgid "User menu"
+msgstr "उपयोगकर्ता मेनू"
+
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+msgid "My Applications"
+msgstr "मेरे आवेदन"
+
+msgid "Document Checklist"
+msgstr "दस्तावेज़ सूची"
+
+msgid "Document Locker"
+msgstr "दस्तावेज़ लॉकर"
+
+msgid "Notifications"
+msgstr "सूचनाएँ"
+
+msgid "Admin Dashboard"
+msgstr "प्रशासक डैशबोर्ड"
+
+msgid "Form Efficiency"
+msgstr "फ़ॉर्म दक्षता"
+
+msgid "Super Admin"
+msgstr "सुपर एडमिन"
+
+msgid "Logout"
+msgstr "लॉग आउट"
+
+msgid "Login"
+msgstr "लॉग इन"
+
+msgid "Register"
+msgstr "पंजीकरण"
+
+msgid "Add to Home Screen"
+msgstr "होम स्क्रीन पर जोड़ें"
+
+msgid "Tap the Share button and select 'Add to Home Screen' to install this app."
+msgstr "इस ऐप को इंस्टॉल करने के लिए शेयर बटन दबाएँ और 'होम स्क्रीन पर जोड़ें' चुनें।"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "Digital services at your doorstep."
+msgstr "डिजिटल सेवाएँ आपके द्वार पर।"
+
+msgid "Quick Links"
+msgstr "त्वरित लिंक"
+
+msgid "Team"
+msgstr "टीम"
+
+msgid "Gallery"
+msgstr "गैलरी"
+
+msgid "Reviews"
+msgstr "समीक्षाएँ"
+
+msgid "Our Services"
+msgstr "हमारी सेवाएँ"
+
+msgid "All Services"
+msgstr "सभी सेवाएँ"
+
+msgid "Announcements"
+msgstr "घोषणाएँ"
+
+msgid "Required Documents"
+msgstr "आवश्यक दस्तावेज़"
+
+msgid "Download Forms"
+msgstr "फ़ॉर्म डाउनलोड करें"
+
+msgid "Service Charges"
+msgstr "सेवा शुल्क"
+
+msgid "Resources"
+msgstr "संसाधन"
+
+msgid "Government Schemes"
+msgstr "सरकारी योजनाएँ"
+
+msgid "Job & Updates Notifications"
+msgstr "नौकरी और अपडेट सूचनाएँ"
+
+msgid "Book Appointment"
+msgstr "अपॉइंटमेंट बुक करें"
+
+msgid "Terms & Conditions"
+msgstr "नियम और शर्तें"
+
+msgid "Privacy Policy"
+msgstr "गोपनीयता नीति"
+
+msgid "Stay safe online:"
+msgstr "ऑनलाइन सुरक्षित रहें:"
+
+msgid "Never share your UPI PIN, banking password or account password. Read OTP prompts carefully and enter an OTP yourself only when you understand the action."
+msgstr "अपना UPI PIN, बैंकिंग पासवर्ड या खाते का पासवर्ड कभी साझा न करें। OTP के संदेश को ध्यान से पढ़ें और कार्रवाई समझने के बाद ही OTP स्वयं दर्ज करें।"
+
+msgid "Please note:"
+msgstr "कृपया ध्यान दें:"
+
+msgid "Digital Seva Kendra is an independent digital service centre, not a government department. Government offices make the final decisions on applications, approvals, official fees and processing times."
+msgstr "डिजिटल सेवा केंद्र एक स्वतंत्र डिजिटल सेवा केंद्र है, सरकारी विभाग नहीं। आवेदनों, स्वीकृतियों, आधिकारिक शुल्क और प्रक्रिया के समय पर अंतिम निर्णय संबंधित सरकारी कार्यालय लेते हैं।"
+
+msgid "All rights reserved."
+msgstr "सर्वाधिकार सुरक्षित।"
+
+msgid "Developed with ❤️ by"
+msgstr "❤️ के साथ विकसित किया गया:"
+
+msgid "made easier."
+msgstr "आसान बनाया।"
+
+msgid "View available services"
+msgstr "उपलब्ध सेवाएँ देखें"
+
+msgid "Track your application"
+msgstr "अपने आवेदन की स्थिति देखें"
+
+msgid "What do you need help with?"
+msgstr "आपको किस काम में मदद चाहिए?"
+
+msgid "Online Forms"
+msgstr "ऑनलाइन फ़ॉर्म"
+
+msgid "Identity Documents"
+msgstr "पहचान दस्तावेज़"
+
+msgid "Government Services"
+msgstr "सरकारी सेवाएँ"
+
+msgid "Book a Visit"
+msgstr "मुलाक़ात बुक करें"
+
+msgid "DIGITAL HELP, CLOSE TO HOME"
+msgstr "आपके पास डिजिटल सहायता"
+
+msgid "Technology should make everyday work simpler."
+msgstr "तकनीक से रोज़मर्रा के काम आसान होने चाहिए।"
+
+msgid "Clear steps, patient guidance and help understanding what is needed before you begin."
+msgstr "शुरू करने से पहले स्पष्ट चरण, धैर्यपूर्वक मार्गदर्शन और आवश्यकताओं को समझने में सहायता।"
+
+msgid "Know what to bring."
+msgstr "क्या लाना है, जानें।"
+
+msgid "Check the document list before visiting."
+msgstr "आने से पहले दस्तावेज़ों की सूची जाँचें।"
+
+msgid "Understand the charges."
+msgstr "शुल्क समझें।"
+
+msgid "Review the listed service charges before booking."
+msgstr "बुकिंग से पहले सूचीबद्ध सेवा शुल्क देखें।"
+
+msgid "Get local assistance."
+msgstr "स्थानीय सहायता पाएँ।"
+
+msgid "Contact the centre if you need help with the next step."
+msgstr "अगले चरण में मदद चाहिए तो केंद्र से संपर्क करें।"
+
+msgid "Three clear steps. Ask us whenever you need help."
+msgstr "तीन आसान चरण। सहायता चाहिए तो हमसे पूछें।"
+
+msgid "Choose your service"
+msgstr "अपनी सेवा चुनें"
+
+msgid "Find the service you need or call us if you are not sure which option to select."
+msgstr "अपनी ज़रूरत की सेवा चुनें। विकल्प समझ न आए तो हमें कॉल करें।"
+
+msgid "Check your documents"
+msgstr "अपने दस्तावेज़ जाँचें"
+
+msgid "Read the checklist and keep the required documents ready before you apply."
+msgstr "सूची पढ़ें और आवेदन से पहले आवश्यक दस्तावेज़ तैयार रखें।"
+
+msgid "Submit and track"
+msgstr "जमा करें और स्थिति देखें"
+
+msgid "After submission, keep your application number safe and use it to check progress."
+msgstr "आवेदन जमा करने के बाद अपना आवेदन नंबर सुरक्षित रखें और प्रगति जाँचने के लिए उसका उपयोग करें।"
+
+msgid "Find the service you need. Read the details and ask us before you apply."
+msgstr "अपनी ज़रूरत की सेवा खोजें। विवरण पढ़ें और आवेदन से पहले हमसे पूछें।"
+
+msgid "No services available at the moment."
+msgstr "अभी कोई सेवा उपलब्ध नहीं है।"
+
+msgid "See the listed service charges before you book. Official department fees, if any, may be separate."
+msgstr "बुकिंग से पहले सूचीबद्ध सेवा शुल्क देखें। सरकारी विभाग का शुल्क अलग हो सकता है।"
+
+msgid "Frequently Requested"
+msgstr "अक्सर अनुरोधित"
+
+msgid "/ session"
+msgstr "/ सत्र"
+
+msgid "Listed service charge"
+msgstr "सूचीबद्ध सेवा शुल्क"
+
+msgid "Book Now"
+msgstr "अभी बुक करें"
+
+msgid "Pricing information coming soon."
+msgstr "शुल्क की जानकारी जल्द उपलब्ध होगी।"
+
+msgid "A look at our centre and the work we do"
+msgstr "हमारे केंद्र और हमारे काम की एक झलक"
+
+msgid "No images in the gallery yet."
+msgstr "गैलरी में अभी कोई तस्वीर नहीं है।"
+
+msgid "Feedback shared by our customers"
+msgstr "हमारे ग्राहकों की प्रतिक्रियाएँ"
+
+msgid "No reviews yet. Be the first!"
+msgstr "अभी कोई समीक्षा नहीं है। पहली समीक्षा आप दें!"
+
+msgid "Monday – Saturday:"
+msgstr "सोमवार – शनिवार:"
+
+msgid "Sunday:"
+msgstr "रविवार:"
+
+msgid "Holidays:"
+msgstr "छुट्टियाँ:"
+
+msgid "Call us if you have a question or need help before visiting."
+msgstr "कोई सवाल हो या आने से पहले मदद चाहिए तो हमें कॉल करें।"
+
+msgid "Need help with an online form, application, document, print or scan? Digital Seva Kendra helps you understand the steps and complete your digital work with care, clear guidance and support."
+msgstr "ऑनलाइन फ़ॉर्म, आवेदन, दस्तावेज़, प्रिंट या स्कैन में मदद चाहिए? डिजिटल सेवा केंद्र आपको प्रक्रिया समझने और डिजिटल काम सावधानी, स्पष्ट मार्गदर्शन और सहयोग के साथ पूरा करने में मदद करता है।"
+
+msgid "A government form or online application can feel confusing when the instructions are long, documents are not ready, or the website is difficult to use. You should not have to guess what to do next."
+msgstr "लंबे निर्देशों, अधूरे दस्तावेज़ों या कठिन वेबसाइट के कारण सरकारी फ़ॉर्म या ऑनलाइन आवेदन उलझन भरा लग सकता है। आपको अगला कदम अनुमान से तय नहीं करना चाहिए।"
+
+msgid "At Digital Seva Kendra, we help people with everyday digital tasks. We explain the steps, help you prepare the documents required for a service, and guide you while using online portals. You can ask questions before starting and check your application status later."
+msgstr "डिजिटल सेवा केंद्र में हम रोज़मर्रा के डिजिटल कामों में मदद करते हैं। हम प्रक्रिया समझाते हैं, सेवा के लिए आवश्यक दस्तावेज़ तैयार करने में मदद करते हैं और ऑनलाइन पोर्टल इस्तेमाल करते समय मार्गदर्शन देते हैं। आप शुरू करने से पहले सवाल पूछ सकते हैं और बाद में आवेदन की स्थिति देख सकते हैं।"
+
+msgid "Whether you live nearby or travel from a village, our aim is to make digital services easier to understand and more convenient to access."
+msgstr "आप पास में रहते हों या गाँव से आते हों, हमारा उद्देश्य डिजिटल सेवाओं को समझना और उन तक पहुँचना आसान बनाना है।"
+
+msgid "Everyday digital work,"
+msgstr "रोज़मर्रा के डिजिटल काम,"
+
+msgid "View Services"
+msgstr "सेवाएँ देखें"
+
+msgid "Your local digital service centre"
+msgstr "आपका स्थानीय डिजिटल सेवा केंद्र"
+
+msgid "Browse Services"
+msgstr "सेवाएँ ब्राउज़ करें"
+
+msgid "Our"
+msgstr "हमारी"
+
+msgid "Service"
+msgstr "सेवा"
+
+msgid "Charges"
+msgstr "शुल्क"
+
+msgid "What"
+msgstr "क्या"
+
+msgid "Customers"
+msgstr "ग्राहक"
+
+msgid "Say"
+msgstr "कहते हैं"
+
+msgid "Book now"
+msgstr "अभी बुक करें"
+
+msgid "Digital Seva Kendra | Local Digital Services & Citizen Help"
+msgstr "डिजिटल सेवा केंद्र | स्थानीय डिजिटल सेवाएँ और नागरिक सहायता"
+
+msgid "Our promise"
+msgstr "हमारा वादा"
+
+msgid "Getting started is"
+msgstr "शुरुआत करना"
+
+msgid "simple"
+msgstr "आसान है"
+
+msgid "Business Timings"
+msgstr "व्यवसाय का समय"
+
+msgid "Get in Touch"
+msgstr "संपर्क करें"
+
+msgid "Certificates & Forms"
+msgstr "प्रमाणपत्र और फ़ॉर्म"
+
+msgid "Print & Scan"
+msgstr "प्रिंट और स्कैन"
+
+
+msgid "Local help for everyday digital work"
+msgstr "रोज़मर्रा के डिजिटल कामों के लिए स्थानीय सहायता"
+
+msgid "From online applications to document support, find the service you need. Not sure what to bring? Check the required documents before you apply."
+msgstr "ऑनलाइन आवेदन से लेकर दस्तावेज़ सहायता तक, अपनी ज़रूरत की सेवा खोजें। क्या लाना है, यह निश्चित नहीं है? आवेदन करने से पहले आवश्यक दस्तावेज़ देखें।"
+
+msgid "Search services"
+msgstr "सेवाएँ खोजें"
+
+msgid "Search Aadhaar, PAN, printing, scheme, job application…"
+msgstr "आधार, पैन, प्रिंटिंग, योजना या नौकरी आवेदन खोजें…"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "Clear"
+msgstr "साफ़ करें"
+
+msgid "Apply online"
+msgstr "ऑनलाइन आवेदन करें"
+
+msgid "Required documents"
+msgstr "आवश्यक दस्तावेज़"
+
+msgid "No services match your search"
+msgstr "आपकी खोज से कोई सेवा मेल नहीं खाती"
+
+msgid "Try a different keyword or browse the full list."
+msgstr "कोई दूसरा शब्द आज़माएँ या सेवाओं की पूरी सूची देखें।"
+
+msgid "Show all services"
+msgstr "सभी सेवाएँ देखें"
+
+msgid "Service pages"
+msgstr "सेवा पृष्ठ"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Page"
+msgstr "पृष्ठ"
+
+msgid "of"
+msgstr "में से"
+
+msgid "Next"
+msgstr "अगला"
+
+msgid "Before applying"
+msgstr "आवेदन करने से पहले"
+
+msgid "Service availability, official eligibility and department requirements can change. Check the document list or ask the centre if you need help."
+msgstr "सेवा की उपलब्धता, आधिकारिक पात्रता और विभागीय आवश्यकताएँ बदल सकती हैं। सहायता चाहिए तो दस्तावेज़ सूची देखें या केंद्र से पूछें।"
+
+msgid "← All services"
+msgstr "← सभी सेवाएँ"
+
+msgid "No specific documents have been configured. Contact the centre before applying."
+msgstr "कोई विशेष दस्तावेज़ सूचीबद्ध नहीं हैं। आवेदन करने से पहले केंद्र से संपर्क करें।"
+
+msgid "Apply for this service"
+msgstr "इस सेवा के लिए आवेदन करें"
+
+msgid "Login to apply"
+msgstr "आवेदन करने के लिए लॉग इन करें"
+
+msgid "Track Your Application"
+msgstr "अपने आवेदन को ट्रैक करें"
+
+msgid "Application help"
+msgstr "आवेदन सहायता"
+
+msgid "Enter the application number and the same mobile number used when you applied."
+msgstr "आवेदन संख्या और वही मोबाइल नंबर दर्ज करें जिसका उपयोग आपने आवेदन करते समय किया था।"
+
+msgid "Check application status"
+msgstr "आवेदन की स्थिति जाँचें"
+
+msgid "Your details are used only to find the matching application."
+msgstr "आपकी जानकारी का उपयोग केवल संबंधित आवेदन खोजने के लिए किया जाता है।"
+
+msgid "Application Number"
+msgstr "आवेदन संख्या"
+
+msgid "Registered Phone Number"
+msgstr "पंजीकृत मोबाइल नंबर"
+
+msgid "10 digit mobile number"
+msgstr "10 अंकों का मोबाइल नंबर"
+
+msgid "Check Status"
+msgstr "स्थिति जाँचें"
+
+msgid "Where can I find my number?"
+msgstr "मुझे अपना नंबर कहाँ मिलेगा?"
+
+msgid "Your application number is shown on the receipt or confirmation message you received after submitting the application."
+msgstr "आपकी आवेदन संख्या आवेदन जमा करने के बाद मिली रसीद या पुष्टि संदेश पर दी गई होती है।"
+
+msgid "Use the same phone number given in the form."
+msgstr "फ़ॉर्म में दिया गया वही मोबाइल नंबर इस्तेमाल करें।"
+
+msgid "Type the application number carefully."
+msgstr "आवेदन संख्या ध्यान से लिखें।"
+
+msgid "Contact the centre if you have misplaced your receipt."
+msgstr "रसीद खो गई हो तो केंद्र से संपर्क करें।"
+
+msgid "Need help? Contact the centre"
+msgstr "मदद चाहिए? केंद्र से संपर्क करें"
+
+msgid "Application found"
+msgstr "आवेदन मिला"
+
+msgid "Applicant"
+msgstr "आवेदक"
+
+msgid "Application status"
+msgstr "आवेदन की स्थिति"
+
+msgid "Payment status"
+msgstr "भुगतान की स्थिति"
+
+msgid "Submitted"
+msgstr "जमा किया गया"
+
+msgid "Additional information:"
+msgstr "अतिरिक्त जानकारी:"
+
+msgid "Open full application details"
+msgstr "आवेदन का पूरा विवरण खोलें"
+
+msgid "Your service requests"
+msgstr "आपके सेवा अनुरोध"
+
+msgid "See the services you have applied for, review payment information and open the latest status details."
+msgstr "आपके द्वारा किए गए सेवा आवेदनों को देखें, भुगतान की जानकारी जाँचें और नवीनतम स्थिति विवरण खोलें।"
+
+msgid "application(s)"
+msgstr "आवेदन"
+
+msgid "Application:"
+msgstr "आवेदन:"
+
+msgid "Payment:"
+msgstr "भुगतान:"
+
+msgid "View application details"
+msgstr "आवेदन का विवरण देखें"
+
+msgid "Application pages"
+msgstr "आवेदन पृष्ठ"
+
+msgid "No applications yet"
+msgstr "अभी तक कोई आवेदन नहीं"
+
+msgid "When you apply for a service, its status and details will appear here."
+msgstr "जब आप किसी सेवा के लिए आवेदन करेंगे, तो उसकी स्थिति और विवरण यहाँ दिखाई देंगे।"
+
+msgid "Browse services"
+msgstr "सेवाएँ देखें"
+
+msgid "Need to check an application without signing in?"
+msgstr "बिना लॉग इन किए आवेदन की स्थिति जाँचनी है?"
+
+msgid "Use your application number and registered mobile number on the Track Application page."
+msgstr "आवेदन ट्रैक पृष्ठ पर अपनी आवेदन संख्या और पंजीकृत मोबाइल नंबर का उपयोग करें।"
+
+msgid "Track an application"
+msgstr "आवेदन ट्रैक करें"
+
+msgid "Welcome Back"
+msgstr "वापसी पर स्वागत है"
+
+msgid "Sign in to your account"
+msgstr "अपने खाते में लॉग इन करें"
+
+msgid "Username"
+msgstr "उपयोगकर्ता नाम"
+
+msgid "Enter your username"
+msgstr "अपना उपयोगकर्ता नाम दर्ज करें"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Toggle password visibility"
+msgstr "पासवर्ड दिखाएँ या छिपाएँ"
+
+msgid "Remember me"
+msgstr "मुझे याद रखें"
+
+msgid "Forgot password?"
+msgstr "पासवर्ड भूल गए?"
+
+msgid "Sign In"
+msgstr "लॉग इन करें"
+
+msgid "Continue with Google"
+msgstr "Google के साथ जारी रखें"
+
+msgid "Don't have an account?"
+msgstr "क्या आपका खाता नहीं है?"
+
+msgid "Sign up"
+msgstr "साइन अप करें"
+
+msgid "Create Account"
+msgstr "खाता बनाएँ"
+
+msgid "Join us to access exclusive services"
+msgstr "विशेष सेवाओं का लाभ लेने के लिए जुड़ें"
+
+msgid "Sign Up"
+msgstr "पंजीकरण करें"
+
+msgid "Already have an account?"
+msgstr "क्या आपका पहले से खाता है?"
+
+msgid "Log in"
+msgstr "लॉग इन करें"
+
+msgid "By registering, you agree to our"
+msgstr "पंजीकरण करके, आप हमारी शर्तों से सहमत होते हैं"
+
+msgid "Terms of Service"
+msgstr "सेवा की शर्तें"
+
+msgid "and"
+msgstr "और"

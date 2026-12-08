@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 
-{% block title %}Register – Cyber Café{% endblock %}
+{% block title %}{% trans "Register" %} | Digital Seva Kendra{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -232,8 +233,8 @@
     <div class="register-card">
       <div class="card-header">
         <i class="fas fa-user-plus"></i>
-        <h2>Create Account</h2>
-        <p>Join us to access exclusive services</p>
+        <h2>{% trans "Create Account" %}</h2>
+        <p>{% trans "Join us to access exclusive services" %}</p>
       </div>
 
       {% if form.non_field_errors %}
@@ -280,22 +281,22 @@
         {% endfor %}
 
         <button type="submit" class="btn-register">
-          <i class="fas fa-user-check"></i> Sign Up
+          <i class="fas fa-user-check"></i> {% trans "Sign Up" %}
         </button>
       </form>
 
       <hr />
 
       <div class="login-link">
-        Already have an account?
-        <a href="{% url 'login' %}">Log in</a>
+        {% trans "Already have an account?" %}
+        <a href="{% url 'login' %}">{% trans "Log in" %}</a>
       </div>
 
       <div class="terms">
-        By registering, you agree to our
-        <a href="#">Terms of Service</a>
-        and
-        <a href="#">Privacy Policy</a>.
+        {% trans "By registering, you agree to our" %}
+        <a href="#">{% trans "Terms of Service" %}</a>
+        {% trans "and" %}
+        <a href="#">{% trans "Privacy Policy" %}</a>.
       </div>
     </div>
   </div>

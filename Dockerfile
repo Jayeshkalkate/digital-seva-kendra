@@ -7,13 +7,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential libpq-dev tesseract-ocr tesseract-ocr-mar poppler-utils \
+    build-essential libpq-dev gettext tesseract-ocr tesseract-ocr-mar poppler-utils \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./
 RUN pip install --upgrade pip setuptools wheel && pip install -r requirements.txt
 
 COPY . .
+RUN DEBUG=True SECRET_KEY=build-only-secret python manage.py compilemessages -l hi -l mr
 RUN mkdir -p /app/logs /app/media
 
 EXPOSE 10000

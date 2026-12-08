@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('coredigital-seva-kendra', '0016_alter_review_approved_and_more'),
+        ('core', '0016_alter_review_approved_and_more'),
     ]
 
     operations = [
@@ -61,7 +61,7 @@ class Migration(migrations.Migration):
                 ('razorpay_order_id', models.CharField(blank=True, max_length=100)),
                 ('webhook_data', models.JSONField(blank=True, default=dict)),
                 ('created_at', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('application', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='payment_logs', to='coredigital-seva-kendra.application')),
+                ('application', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='payment_logs', to='core.application')),
             ],
             options={
                 'verbose_name': 'Payment Log',

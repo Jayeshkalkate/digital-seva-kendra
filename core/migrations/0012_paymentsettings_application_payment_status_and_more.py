@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('coredigital-seva-kendra', '0011_remove_businessinfo_logo'),
+        ('core', '0011_remove_businessinfo_logo'),
     ]
 
     operations = [

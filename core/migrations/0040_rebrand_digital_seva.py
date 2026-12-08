@@ -3,7 +3,7 @@ import re
 
 
 def rebrand_business_info(apps, schema_editor):
-    BusinessInfo = apps.get_model("coredigital-seva-kendra", "BusinessInfo")
+    BusinessInfo = apps.get_model("core", "BusinessInfo")
     for info in BusinessInfo.objects.all().iterator():
         changed = []
         if "digital-seva-kendra" in (info.business_name or "").lower():
@@ -21,5 +21,5 @@ def rebrand_business_info(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [("coredigital-seva-kendra", "0039_alter_appointment_updated_at")]
+    dependencies = [("core", "0039_alter_appointment_updated_at")]
     operations = [migrations.RunPython(rebrand_business_info, migrations.RunPython.noop)]

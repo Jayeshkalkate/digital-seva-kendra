@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Digital Seva Kendra | Local Digital Services & Citizen Help{% endblock %}
+{% block title %}{% trans "Digital Seva Kendra | Local Digital Services & Citizen Help" %}{% endblock %}
 
 {% block extra_head %}
 <!-- ============================================================
@@ -924,51 +924,40 @@
 <section class="hero animate-on-load" id="home">
     <div class="container">
         <div class="hero-content">
-            <div class="hero-eyebrow"><i class="fas fa-handshake" aria-hidden="true"></i> Your local digital service centre</div>
+            <div class="hero-eyebrow"><i class="fas fa-handshake" aria-hidden="true"></i> {% trans "Your local digital service centre" %}</div>
             <h1>
-                Everyday digital work,<br />
-                <span>made easier.</span>
+                {% trans "Everyday digital work," %}<br />
+                <span>{% trans "made easier." %}</span>
             </h1>
-            <p>
-                Need help with an online form, application, document, print or scan?
-                Digital Seva Kendra helps you understand the steps and complete your digital work
-                with care, clear guidance and support.
-            </p>
-            <p class="hero-local-summary" lang="mr">ऑनलाइन फॉर्म, अर्ज, कागदपत्रे आणि प्रिंट-स्कॅनसाठी सोपी व समजण्यासारखी मदत.</p>
-            <div class="hero-trust-line hero-local-language" aria-label="Service categories in Marathi and Hindi">
-                <span lang="mr">ऑनलाइन फॉर्म • कागदपत्रे • अर्ज • प्रिंट आणि स्कॅन</span>
-                <span lang="hi">ऑनलाइन फ़ॉर्म • दस्तावेज़ • आवेदन • प्रिंट और स्कैन</span>
-            </div>
+            <p>{% blocktrans %}Need help with an online form, application, document, print or scan? Digital Seva Kendra helps you understand the steps and complete your digital work with care, clear guidance and support.{% endblocktrans %}</p>
             <div class="hero-buttons">
-                <a href="#services" class="btn-primary" aria-label="View available services">
-                    <i class="fas fa-list-check" aria-hidden="true"></i> View Services
-                    <small lang="mr">सेवा पाहा</small>
+                <a href="#services" class="btn-primary" aria-label="{% trans 'View available services' %}">
+                    <i class="fas fa-list-check" aria-hidden="true"></i> {% trans "View Services" %}
                 </a>
-                <a href="{% url 'track_application' %}" class="btn-outline" aria-label="Track your application">
-                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i> Track Status
-                    <small lang="mr">अर्जाची स्थिती तपासा</small>
+                <a href="{% url 'track_application' %}" class="btn-outline" aria-label="{% trans 'Track your application' %}">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i> {% trans "Track Status" %}
                 </a>
             </div>
         </div>
         <div class="hero-grid" aria-label="Common service categories">
-            <div class="quick-help-heading">What do you need help with?</div>
+            <div class="quick-help-heading">{% trans "What do you need help with?" %}</div>
             <a href="{% url 'services' %}" class="hero-grid-item">
-                <i class="fas fa-file-pen" aria-hidden="true"></i><span>Online Forms<small lang="mr">ऑनलाइन फॉर्म</small></span>
+                <i class="fas fa-file-pen" aria-hidden="true"></i><span>{% trans "Online Forms" %}</span>
             </a>
             <a href="{% url 'services' %}" class="hero-grid-item">
-                <i class="fas fa-id-card" aria-hidden="true"></i><span>Identity Documents<small lang="mr">ओळखपत्रे</small></span>
+                <i class="fas fa-id-card" aria-hidden="true"></i><span>{% trans "Identity Documents" %}</span>
             </a>
             <a href="{% url 'services' %}" class="hero-grid-item">
-                <i class="fas fa-landmark" aria-hidden="true"></i><span>Government Services<small lang="mr">शासकीय सेवा</small></span>
+                <i class="fas fa-landmark" aria-hidden="true"></i><span>{% trans "Government Services" %}</span>
             </a>
             <a href="{% url 'services' %}" class="hero-grid-item">
-                <i class="fas fa-passport" aria-hidden="true"></i><span>Certificates &amp; Forms<small lang="mr">दाखले आणि फॉर्म</small></span>
+                <i class="fas fa-passport" aria-hidden="true"></i><span>{% trans "Certificates & Forms" %}</span>
             </a>
             <a href="{% url 'services' %}" class="hero-grid-item">
-                <i class="fas fa-print" aria-hidden="true"></i><span>Print &amp; Scan<small lang="mr">प्रिंट आणि स्कॅन</small></span>
+                <i class="fas fa-print" aria-hidden="true"></i><span>{% trans "Print & Scan" %}</span>
             </a>
             <a href="{% url 'appointment' %}" class="hero-grid-item">
-                <i class="fas fa-calendar-check" aria-hidden="true"></i><span>Book a Visit<small lang="mr">भेटीची वेळ ठरवा</small></span>
+                <i class="fas fa-calendar-check" aria-hidden="true"></i><span>{% trans "Book a Visit" %}</span>
             </a>
         </div>
     </div>
@@ -977,35 +966,20 @@
 <section class="community-story" aria-labelledby="communityStoryTitle">
     <div class="container story-grid">
         <div class="story-copy">
-            <span class="story-kicker">DIGITAL HELP, CLOSE TO HOME</span>
-            <h2 id="communityStoryTitle">Technology should make everyday work simpler.</h2>
-            <p>
-                A government form or online application can feel confusing when the instructions are long,
-                documents are not ready, or the website is difficult to use. You should not have to guess
-                what to do next.
-            </p>
-            <p>
-                At Digital Seva Kendra, we help people with everyday digital tasks. We explain the steps,
-                help you prepare the documents required for a service, and guide you while using online
-                portals. You can ask questions before starting and check your application status later.
-            </p>
-            <p>
-                Whether you live nearby or travel from a village, our aim is to make digital services
-                easier to understand and more convenient to access.
-            </p>
-            <p class="story-marathi" lang="mr">
-                ऑनलाइन अर्ज किंवा फॉर्म भरताना अडचण येत असेल, तर आम्ही प्रक्रिया समजावून सांगू,
-                आवश्यक कागदपत्रांची यादी तपासण्यास मदत करू आणि पुढील टप्प्याबद्दल मार्गदर्शन करू.
-            </p>
+            <span class="story-kicker">{% trans "DIGITAL HELP, CLOSE TO HOME" %}</span>
+            <h2 id="communityStoryTitle">{% trans "Technology should make everyday work simpler." %}</h2>
+            <p>{% blocktrans %}A government form or online application can feel confusing when the instructions are long, documents are not ready, or the website is difficult to use. You should not have to guess what to do next.{% endblocktrans %}</p>
+            <p>{% blocktrans %}At Digital Seva Kendra, we help people with everyday digital tasks. We explain the steps, help you prepare the documents required for a service, and guide you while using online portals. You can ask questions before starting and check your application status later.{% endblocktrans %}</p>
+            <p>{% blocktrans %}Whether you live nearby or travel from a village, our aim is to make digital services easier to understand and more convenient to access.{% endblocktrans %}</p>
         </div>
         <div class="story-points">
             <div class="story-note">
-                <strong><i class="fas fa-circle-info" aria-hidden="true"></i> Our promise</strong>
-                <p>Clear steps, patient guidance and help understanding what is needed before you begin.</p>
+                <strong><i class="fas fa-circle-info" aria-hidden="true"></i> {% trans "Our promise" %}</strong>
+                <p>{% trans "Clear steps, patient guidance and help understanding what is needed before you begin." %}</p>
             </div>
-            <div class="story-point"><i class="fas fa-clipboard-list" aria-hidden="true"></i><span><strong>Know what to bring.</strong><br>Check the document list before visiting.</span></div>
-            <div class="story-point"><i class="fas fa-receipt" aria-hidden="true"></i><span><strong>Understand the charges.</strong><br>Review the listed service charges before booking.</span></div>
-            <div class="story-point"><i class="fas fa-location-dot" aria-hidden="true"></i><span><strong>Get local assistance.</strong><br>Contact the centre if you need help with the next step.</span></div>
+            <div class="story-point"><i class="fas fa-clipboard-list" aria-hidden="true"></i><span><strong>{% trans "Know what to bring." %}</strong><br>{% trans "Check the document list before visiting." %}</span></div>
+            <div class="story-point"><i class="fas fa-receipt" aria-hidden="true"></i><span><strong>{% trans "Understand the charges." %}</strong><br>{% trans "Review the listed service charges before booking." %}</span></div>
+            <div class="story-point"><i class="fas fa-location-dot" aria-hidden="true"></i><span><strong>{% trans "Get local assistance." %}</strong><br>{% trans "Contact the centre if you need help with the next step." %}</span></div>
         </div>
     </div>
 </section>
@@ -1013,29 +987,29 @@
 <section class="how-it-works" aria-labelledby="howItWorksTitle">
     <div class="container">
         <div class="section-header">
-            <h2 id="howItWorksTitle">Getting started is <span>simple</span></h2>
-            <p>Three clear steps. Ask us whenever you need help.</p>
+            <h2 id="howItWorksTitle">{% trans "Getting started is" %} <span>{% trans "simple" %}</span></h2>
+            <p>{% trans "Three clear steps. Ask us whenever you need help." %}</p>
         </div>
         <div class="steps-grid">
             <article class="step-card">
                 <div class="step-number">1</div>
-                <h3>Choose your service <small lang="mr">सेवा निवडा</small></h3>
-                <p>Find the service you need or call us if you are not sure which option to select.</p>
+                <h3>{% trans "Choose your service" %}</h3>
+                <p>{% trans "Find the service you need or call us if you are not sure which option to select." %}</p>
             </article>
             <article class="step-card">
                 <div class="step-number">2</div>
-                <h3>Check your documents <small lang="mr">कागदपत्रे तयार ठेवा</small></h3>
-                <p>Read the checklist and keep the required documents ready before you apply.</p>
+                <h3>{% trans "Check your documents" %}</h3>
+                <p>{% trans "Read the checklist and keep the required documents ready before you apply." %}</p>
             </article>
             <article class="step-card">
                 <div class="step-number">3</div>
-                <h3>Submit and track <small lang="mr">अर्ज सादर करा आणि स्थिती तपासा</small></h3>
-                <p>After submission, keep your application number safe and use it to check progress.</p>
+                <h3>{% trans "Submit and track" %}</h3>
+                <p>{% trans "After submission, keep your application number safe and use it to check progress." %}</p>
             </article>
         </div>
         <div class="hero-buttons" style="justify-content:center; margin-top:24px;">
-            <a href="{% url 'services' %}" class="btn-primary"><i class="fas fa-list" aria-hidden="true"></i> Browse Services</a>
-            <a href="{% url 'appointment' %}" class="btn-outline"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Visit</a>
+            <a href="{% url 'services' %}" class="btn-primary"><i class="fas fa-list" aria-hidden="true"></i> {% trans "Browse Services" %}</a>
+            <a href="{% url 'appointment' %}" class="btn-outline"><i class="fas fa-calendar-check" aria-hidden="true"></i> {% trans "Book a Visit" %}</a>
         </div>
     </div>
 </section>
@@ -1048,8 +1022,8 @@
 <section class="services animate-on-load" id="services">
     <div class="container">
         <div class="section-header">
-            <h2>Our <span>Services</span></h2>
-            <p>Find the service you need. Read the details and ask us before you apply.</p>
+            <h2>{% trans "Our" %} <span>{% trans "Services" %}</span></h2>
+            <p>{% trans "Find the service you need. Read the details and ask us before you apply." %}</p>
         </div>
         <div class="services-grid">
             {% for service in services %}
@@ -1063,7 +1037,7 @@
                 <p>{{ service.description|truncatechars:60 }}</p>
             </div>
             {% empty %}
-            <p class="no-data">No services available at the moment.</p>
+            <p class="no-data">{% trans "No services available at the moment." %}</p>
             {% endfor %}
         </div>
     </div>
@@ -1077,27 +1051,27 @@
 <section class="pricing animate-on-load" id="pricing">
     <div class="container">
         <div class="section-header">
-            <h2>Service <span>Charges</span></h2>
-            <p>See the listed service charges before you book. Official department fees, if any, may be separate.</p>
+            <h2>{% trans "Service" %} <span>{% trans "Charges" %}</span></h2>
+            <p>{% trans "See the listed service charges before you book. Official department fees, if any, may be separate." %}</p>
         </div>
         <div class="pricing-grid">
             {% for charge in charges %}
             <div class="pricing-card {% if forloop.counter == 2 %}popular{% endif %}">
                 {% if forloop.counter == 2 %}
-                <span class="badge">Frequently Requested</span>
+                <span class="badge">{% trans "Frequently Requested" %}</span>
                 {% endif %}
                 <div class="plan-name">{{ charge.service.name }}</div>
-                <div class="price">₹{{ charge.charge }} <small>/ session</small></div>
-                <div class="desc">Listed service charge</div>
+                <div class="price">₹{{ charge.charge }} <small>{% trans "/ session" %}</small></div>
+                <div class="desc">{% trans "Listed service charge" %}</div>
                 <ul>
                     <li><i class="fas fa-check" aria-hidden="true"></i> Guidance with the process</li>
                     <li><i class="fas fa-check" aria-hidden="true"></i> Updates when available</li>
                     <li><i class="fas fa-check" aria-hidden="true"></i> Help with required documents</li>
                 </ul>
-                <a href="{% url 'appointment' %}" class="btn-primary" aria-label="Book now">Book Now</a>
+                <a href="{% url 'appointment' %}" class="btn-primary" aria-label="{% trans 'Book now' %}">{% trans "Book Now" %}</a>
             </div>
             {% empty %}
-            <p class="no-data">Pricing information coming soon.</p>
+            <p class="no-data">{% trans "Pricing information coming soon." %}</p>
             {% endfor %}
         </div>
     </div>
@@ -1111,8 +1085,8 @@
 <section class="gallery animate-on-load" id="gallery">
     <div class="container">
         <div class="section-header">
-            <h2>Our <span>Gallery</span></h2>
-            <p>A look at our centre and the work we do</p>
+            <h2>{% trans "Our" %} <span>{% trans "Gallery" %}</span></h2>
+            <p>{% trans "A look at our centre and the work we do" %}</p>
         </div>
         <div class="gallery-grid">
             {% for img in gallery %}
@@ -1124,7 +1098,7 @@
                 </div>
                 {% endif %}
             {% empty %}
-                <p class="no-data">No images in the gallery yet.</p>
+                <p class="no-data">{% trans "No images in the gallery yet." %}</p>
             {% endfor %}
         </div>
     </div>
@@ -1138,8 +1112,8 @@
 <section class="reviews animate-on-load" id="reviews">
     <div class="container">
         <div class="section-header">
-            <h2>What <span>Customers</span> Say</h2>
-            <p>Feedback shared by our customers</p>
+            <h2>{% trans "What" %} <span>{% trans "Customers" %}</span> {% trans "Say" %}</h2>
+            <p>{% trans "Feedback shared by our customers" %}</p>
         </div>
         <div class="reviews-grid">
             {% for review in reviews %}
@@ -1158,7 +1132,7 @@
                 <div class="reviewer">— {{ review.customer_name }}</div>
             </div>
             {% empty %}
-            <p class="no-data">No reviews yet. Be the first!</p>
+            <p class="no-data">{% trans "No reviews yet. Be the first!" %}</p>
             {% endfor %}
         </div>
     </div>
@@ -1172,29 +1146,29 @@
 <section class="info-row animate-on-load" id="contact">
     <div class="container">
         <div class="timings-card">
-            <h3><i class="fas fa-clock" aria-hidden="true"></i> Business Timings</h3>
+            <h3><i class="fas fa-clock" aria-hidden="true"></i> {% trans "Business Timings" %}</h3>
             {% if business.business_hours %}
             <div class="timings-block">
                 {{ business.business_hours|linebreaksbr }}
             </div>
             {% else %}
             <div class="timings-block">
-                <strong>Monday – Saturday:</strong> 9:00 AM – 8:00 PM<br />
-                <strong>Sunday:</strong> 10:00 AM – 2:00 PM<br />
-                <strong>Holidays:</strong> Closed
+                <strong>{% trans "Monday – Saturday:" %}</strong> 9:00 AM – 8:00 PM<br />
+                <strong>{% trans "Sunday:" %}</strong> 10:00 AM – 2:00 PM<br />
+                <strong>{% trans "Holidays:" %}</strong> Closed
             </div>
             {% endif %}
         </div>
 
         <div class="contact-card">
-            <h3><i class="fas fa-phone-alt" aria-hidden="true"></i> Get in Touch</h3>
+            <h3><i class="fas fa-phone-alt" aria-hidden="true"></i> {% trans "Get in Touch" %}</h3>
             <div class="phone">
                 <i class="fas fa-mobile-alt" aria-hidden="true"></i>
                 <a href="tel:{{ business.phone }}" aria-label="Call us">
                     {{ business.phone }}
                 </a>
             </div>
-            <div class="sub">Call us if you have a question or need help before visiting.</div>
+            <div class="sub">{% trans "Call us if you have a question or need help before visiting." %}</div>
             <div class="contact-buttons">
                 <a href="tel:{{ business.phone }}" class="btn-primary" aria-label="Call now">
                     <i class="fas fa-phone" aria-hidden="true"></i> Call Now

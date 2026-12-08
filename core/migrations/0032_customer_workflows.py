@@ -6,7 +6,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("coredigital-seva-kendra", "0031_socialidentity_ratelimitbucket_document_encryption"),
+        ("core", "0031_socialidentity_ratelimitbucket_document_encryption"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
@@ -44,7 +44,7 @@ class Migration(migrations.Migration):
                 ("elapsed_seconds", models.PositiveIntegerField()),
                 ("used_ocr", models.BooleanField(default=False, db_index=True)),
                 ("created_at", models.DateTimeField(auto_now_add=True, db_index=True)),
-                ("service", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to="coredigital-seva-kendra.service")),
+                ("service", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to="core.service")),
                 ("user", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to=settings.AUTH_USER_MODEL)),
             ],
             options={"ordering": ["-created_at"]},

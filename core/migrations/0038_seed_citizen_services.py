@@ -25,8 +25,8 @@ AADHAAR_DOCS = [
 
 
 def seed_services(apps, schema_editor):
-    Service = apps.get_model("coredigital-seva-kendra", "Service")
-    RequiredDocument = apps.get_model("coredigital-seva-kendra", "RequiredDocument")
+    Service = apps.get_model("core", "Service")
+    RequiredDocument = apps.get_model("core", "RequiredDocument")
     for name, category, description in SERVICES:
         service, _ = Service.objects.get_or_create(
             name=name,
@@ -38,5 +38,5 @@ def seed_services(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [("coredigital-seva-kendra", "0037_user_profile_image")]
+    dependencies = [("core", "0037_user_profile_image")]
     operations = [migrations.RunPython(seed_services, migrations.RunPython.noop)]

@@ -28,6 +28,7 @@ services:
       DB_SSL: "False"
       ALLOWED_HOSTS: "localhost,127.0.0.1,web"
       DEBUG: "True"
+      PORT: "8000"
       SECRET_KEY: ${SECRET_KEY:-local-docker-development-only-change-me}
     ports:
       - "8000:8000"
