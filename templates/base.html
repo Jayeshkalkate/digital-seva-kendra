@@ -9,7 +9,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <!-- Theme color is updated dynamically via JavaScript -->
     <meta name="theme-color" content="#FFF8EE" id="themeColorMeta" />
-    <title>{% block title %}Matoshree Cyber | Citizen Digital Service Centre{% endblock %}</title>
+    <title>{% block title %}Digital Seva Kendra | Citizen Digital Service Centre{% endblock %}</title>
 
     <meta name="description" content="{% block description %}{{ seo.site_name }} offers online form filling, government scheme applications, printing, scanning and citizen assistance services.{% endblock %}">
     <meta name="robots" content="{% if seo.noindex %}noindex, nofollow{% else %}index, follow, max-image-preview:large{% endif %}">
@@ -33,7 +33,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Add Icon and Logo -->
-    <link rel="icon" type="image/x-icon" href="{% static 'images/matoshreelogo.png' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/digital-seva-mark.png' %}">
 
     <!-- Font Awesome (CDN) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -293,8 +293,21 @@
         }
         .nav-brand img {
             height: 38px;
-            width: auto;
+            width: 38px;
             display: block;
+            object-fit: contain;
+            transform-origin: center;
+            transition: transform .28s ease, filter .28s ease;
+        }
+        .nav-brand a:hover img,
+        .nav-brand a:focus-visible img {
+            transform: translateY(-2px) scale(1.07) rotate(-3deg);
+            filter: drop-shadow(0 5px 7px rgba(15, 66, 112, .22));
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .nav-brand img { transition: none; }
+            .nav-brand a:hover img,
+            .nav-brand a:focus-visible img { transform: none; }
         }
 
         /* ----- Hamburger (mobile) ----- */
@@ -1082,8 +1095,8 @@
     <div class="page-loader" id="pageLoader" aria-hidden="true" role="status" aria-live="polite">
         <div class="page-loader-card">
             <div class="loader-brand">
-                <img src="{% static 'images/matoshreelogo.png' %}" alt="" width="48" height="48">
-                <span>{{ business.business_name|default:"Matoshree Cyber" }}</span>
+                <img src="{% static 'images/digital-seva-mark.png' %}" alt="" width="48" height="48">
+                <span>{{ business.business_name|default:"Digital Seva Kendra" }}</span>
             </div>
             <div class="loader-spinner" aria-hidden="true"></div>
             <strong>Please wait…</strong>
@@ -1098,8 +1111,8 @@
                 <!-- Brand -->
                 <div class="nav-brand">
                     <a href="{% url 'home' %}" aria-label="Home">
-                        <img src="{% static 'images/matoshreelogo.png' %}" alt="Logo" loading="lazy">
-                        <span class="brand-highlight">{{ business.business_name|default:"Matoshree Cyber Center" }}</span>
+                        <img src="{% static 'images/digital-seva-mark.png' %}" alt="" width="48" height="48" loading="lazy">
+                        <span class="brand-highlight">{{ business.business_name|default:"Digital Seva Kendra" }}</span>
                     </a>
                 </div>
 
@@ -1427,7 +1440,7 @@
             "use strict";
 
             // ─── CONFIG ───
-            const STORAGE_KEY = 'matoshree_theme';
+            const STORAGE_KEY = 'digital_seva_theme';
             const DARK_CLASS = 'dark-mode';
             const TOGGLE_BTN_ID = 'themeToggleBtn';
 

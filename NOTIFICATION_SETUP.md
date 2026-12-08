@@ -1,6 +1,6 @@
-# Matoshree Cyber notification setup (no Twilio)
+# Digital Seva Kendra notification setup (no Twilio)
 
-Matoshree Cyber sends automated customer status updates and reminders through **Fast2SMS SMS only**.
+Digital Seva Kendra sends automated customer status updates and reminders through **Fast2SMS SMS only**.
 
 ## Render environment
 

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: matoshree-cyber
+    name: digital-seva-kendra
     runtime: docker
     plan: free
     region: oregon
@@ -14,11 +14,11 @@ services:
       - key: DEBUG
         value: "False"
       - key: ALLOWED_HOSTS
-        value: "matoshree-cyber.onrender.com,localhost,127.0.0.1"
+        value: "digital-seva-kendra.onrender.com,localhost,127.0.0.1"
       - key: CSRF_TRUSTED_ORIGINS
-        value: "https://matoshree-cyber.onrender.com"
+        value: "https://digital-seva-kendra.onrender.com"
       - key: BASE_URL
-        value: "https://matoshree-cyber.onrender.com"
+        value: "https://digital-seva-kendra.onrender.com"
       - key: PYTHON_VERSION
         value: "3.12.3"
       - key: CLOUDINARY_CLOUD_NAME
@@ -44,7 +44,7 @@ services:
       - key: GOOGLE_OAUTH_CLIENT_SECRET
         sync: false
       - key: GOOGLE_OAUTH_REDIRECT_URI
-        value: "https://matoshree-cyber.onrender.com/auth/google/callback/"
+        value: "https://digital-seva-kendra.onrender.com/auth/google/callback/"
       - key: FILE_ENCRYPTION_KEY
         sync: false
       - key: FAST2SMS_API_KEY
@@ -62,7 +62,7 @@ services:
 
   # Free static site (never sleeps): shows "Application loading" and wakes the Django service.
   - type: web
-    name: matoshree-cyber-loader
+    name: digital-seva-kendra-loader
     runtime: static
     staticPublishPath: ./loader
     pullRequestPreviewsEnabled: false
@@ -85,7 +85,7 @@ services:
   # Scheduled worker: refresh the shared job feed and send idempotent reminders.
   # Render Cron is billed separately from the web service (see README).
   - type: cron
-    name: matoshree-cyber-scheduled-tasks
+    name: digital-seva-kendra-scheduled-tasks
     runtime: python
     plan: starter
     region: oregon
@@ -105,10 +105,10 @@ services:
       - key: DEBUG
         value: "False"
       - key: ALLOWED_HOSTS
-        value: "matoshree-cyber.onrender.com,localhost,127.0.0.1"
+        value: "digital-seva-kendra.onrender.com,localhost,127.0.0.1"
       - key: DB_SSL
         value: "True"
       - key: BASE_URL
-        value: "https://matoshree-cyber.onrender.com"
+        value: "https://digital-seva-kendra.onrender.com"
       - key: FAST2SMS_API_KEY
         sync: false

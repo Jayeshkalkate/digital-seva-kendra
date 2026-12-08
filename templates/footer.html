@@ -8,12 +8,12 @@
       <!-- Column 1: Brand & Contact -->
       <div class="footer-col">
         <div class="brand-small">
-          <div class="icon"><i class="fas fa-laptop-code"></i></div>
+          <div class="icon"><img src="{% static 'images/digital-seva-mark.png' %}" alt="" width="44" height="44"></div>
           <div class="name">
             {% if business.business_name %}
               {{ business.business_name }}
             {% else %}
-              {{ business.business_name|default:"Matoshree" }}
+              {{ business.business_name|default:"Digital Seva Kendra" }}
             {% endif %}
           </div>
         </div>
@@ -70,8 +70,8 @@
     <div class="footer-safety-note">
       <p><strong>Stay safe online:</strong> Never share your UPI PIN, banking password or account password. Read OTP prompts carefully and enter an OTP yourself only when you understand the action.</p>
       <p class="footer-marathi" lang="mr"><strong>ऑनलाइन सुरक्षितता:</strong> तुमचा UPI PIN, बँकेचा पासवर्ड किंवा OTP कोणालाही सांगू नका. OTP कशासाठी वापरला जात आहे हे समजल्यावरच तो स्वतः भरा.</p>
-      <p><strong>Please note:</strong> Matoshree Cyber is an independent digital service centre, not a government department. Government offices make the final decisions on applications, approvals, official fees and processing times.</p>
-      <p class="footer-marathi" lang="mr"><strong>महत्त्वाची सूचना:</strong> मातोश्री सायबर हे स्वतंत्र डिजिटल सेवा केंद्र आहे; शासकीय कार्यालय नाही. अर्ज मंजूर करणे, अधिकृत शुल्क आणि प्रक्रियेचा कालावधी याबाबतचा अंतिम निर्णय संबंधित शासकीय विभाग घेतो.</p>
+      <p><strong>Please note:</strong> Digital Seva Kendra is an independent digital service centre, not a government department. Government offices make the final decisions on applications, approvals, official fees and processing times.</p>
+      <p class="footer-marathi" lang="mr"><strong>महत्त्वाची सूचना:</strong> हे एक स्वतंत्र डिजिटल सेवा केंद्र आहे; शासकीय कार्यालय नाही. अर्ज मंजूर करणे, अधिकृत शुल्क आणि प्रक्रियेचा कालावधी याबाबतचा अंतिम निर्णय संबंधित शासकीय विभाग घेतो.</p>
     </div>
 
     <!-- Social Icons Row -->
@@ -101,7 +101,7 @@
       <p>
         {% now "Y" as current_year %}
         
-          &copy; {% now "Y" %} {{ business.business_name|default:"Matoshree" }}. All rights reserved.
+          &copy; {% now "Y" %} {{ business.business_name|default:"Digital Seva Kendra" }}. All rights reserved.
         
       </p>
       <p class="developer-credit">
@@ -203,6 +203,19 @@
     color: var(--neon-cyan, #A95012);
     width: 40px;
     text-align: center;
+  }
+
+  .brand-small .icon img {
+    display: block; margin: 0 auto; object-fit: contain;
+    transition: transform .28s ease, filter .28s ease;
+  }
+  .brand-small:hover .icon img {
+    transform: translateY(-2px) scale(1.06);
+    filter: drop-shadow(0 4px 6px rgba(15, 66, 112, .2));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand-small .icon img { transition: none; }
+    .brand-small:hover .icon img { transform: none; }
   }
 
   .brand-small .name {

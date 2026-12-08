@@ -5,9 +5,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>{% if user.role == 'superadmin' %}Super Admin Dashboard{% else %}Admin Dashboard{% endif %} – Matoshree Cyber Admin</title>
+    <title>{% if user.role == 'superadmin' %}Super Admin Dashboard{% else %}Admin Dashboard{% endif %} – Digital Seva Kendra Admin</title>
 
-    <link rel="icon" type="image/x-icon" href="{% static 'images/matoshreelogo.png' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/digital-seva-mark.png' %}">
 
     <!-- Google Fonts & Font Awesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +19,7 @@
 
     <style>
         /* =====================================================================
-           MATOSHREE CYBER ADMIN — CITIZEN SERVICE THEME (shared by both roles)
+           DIGITAL SEVA KENDRA ADMIN — CITIZEN SERVICE THEME (shared by both roles)
            ===================================================================== */
 
         :root {
@@ -188,6 +188,18 @@
             border-bottom: 1px solid var(--border-soft);
             margin-bottom: 1.5rem;
             flex-shrink: 0;
+        }
+        .sidebar .logo img {
+            width: 36px; height: 36px; object-fit: contain; flex: 0 0 36px;
+            transition: transform .28s ease, filter .28s ease;
+        }
+        .sidebar .logo:hover img {
+            transform: translateY(-2px) scale(1.07) rotate(-3deg);
+            filter: drop-shadow(0 4px 7px rgba(15, 66, 112, .3));
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .sidebar .logo img { transition: none; }
+            .sidebar .logo:hover img { transform: none; }
         }
         .sidebar .logo i {
             color: var(--neon-cyan);
@@ -1160,7 +1172,7 @@
 
     <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
-        <div class="logo"><i class="fas fa-laptop" aria-hidden="true"></i> Matoshree Admin</div>
+        <div class="logo"><img src="{% static 'images/digital-seva-mark.png' %}" alt="" width="36" height="36"> Digital Seva Kendra Admin</div>
         <nav>
             <ul>
                 <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-tachometer-alt" aria-hidden="true"></i> Dashboard</a></li>
@@ -2553,14 +2565,14 @@
             const label = button ? button.querySelector('span') : null;
             const icon = button ? button.querySelector('i') : null;
             let preference = 'light';
-            try { preference = localStorage.getItem('matoshree_theme') || 'light'; } catch (e) {}
+            try { preference = localStorage.getItem('digital_seva_theme') || 'light'; } catch (e) {}
             function applyTheme(theme, save) {
                 const dark = theme === 'dark';
                 root.classList.toggle('dark-mode', dark);
                 if (button) button.setAttribute('aria-pressed', dark ? 'true' : 'false');
                 if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
                 if (icon) icon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
-                if (save) { try { localStorage.setItem('matoshree_theme', theme); } catch (e) {} }
+                if (save) { try { localStorage.setItem('digital_seva_theme', theme); } catch (e) {} }
             }
             applyTheme(preference, false);
             if (button) button.addEventListener('click', function () {

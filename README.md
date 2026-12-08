@@ -1,4 +1,4 @@
-# Matoshree Cyber / CSC Center
+# Digital Seva Kendra / CSC Center
 
 A Django application for a local CSC/cyber center: public service information, customer accounts, service applications, document uploads, appointments, manual UPI/cash payment verification, receipts, notifications, admin operations, reports, government schemes, jobs, gallery, downloads and reviews.
 
@@ -6,13 +6,13 @@ A Django application for a local CSC/cyber center: public service information, c
 
 The public website and admin dashboard use a calmer, locally familiar visual system: warm sandalwood surfaces, kumkum and saffron accents, and turmeric-gold success states (no green or blue). Light and dark appearance preferences are available. The interface uses larger form controls and touch targets, simpler navigation, a plain-language homepage story, a three-step service guide, and shared loading feedback for navigation and form submissions. The homepage includes short Marathi and Hindi service-category labels; the rest of the application is not yet fully translated, so do not present the site as fully multilingual until all form and workflow text has been reviewed and translated.
 
-The footer includes practical online-safety guidance and clarifies that Matoshree Cyber is an independent service centre, not a government department. Government authorities retain control over approvals, official fees and processing times. Hard-coded customer/experience counts were removed from the About page so the site does not publish unverified statistics.
+The footer includes practical online-safety guidance and clarifies that Digital Seva Kendra is an independent service centre, not a government department. Government authorities retain control over approvals, official fees and processing times. Hard-coded customer/experience counts were removed from the About page so the site does not publish unverified statistics.
 
 ## Production-ready changes in this version
 
 - Public informational pages no longer require login.
 - Password-reset templates are included.
-- Applications receive a customer-facing number such as `MAT-20261008-000123`.
+- Applications receive a customer-facing number such as `DSK-20261008-000123`.
 - Application status history, customer notifications and admin audit logs are stored.
 - Appointment double-booking is blocked for active slots.
 - Customer documents are served through an authenticated download endpoint instead of exposing direct file URLs.
@@ -140,24 +140,24 @@ The command keeps legacy files in place if encryption fails. Existing legacy doc
 
 Render's free web services sleep after 15 minutes without traffic, and Render shows its own
 wake-up page while they start. That page cannot be customised, so the project ships a tiny
-**static site** (`loader/index.html`, deployed as `matoshree-cyber-loader` via `render.yaml`).
+**static site** (`loader/index.html`, deployed as `digital-seva-kendra-loader` via `render.yaml`).
 Static sites never sleep. The loader shows "Application loading…", polls
 `/healthz/?deep=1` on the Django service (which also wakes the database), and redirects the
 visitor as soon as the site answers.
 
-**Use the loader URL as the public address** (e.g. `https://matoshree-cyber-loader.onrender.com`,
+**Use the loader URL as the public address** (e.g. `https://digital-seva-kendra-loader.onrender.com`,
 or a custom domain pointed at the static site) for QR codes, social profiles, WhatsApp
 shares and Google Business listings. Deep links work: `…loader…/services/` opens `/services/`
 on the main site after the wake-up.
 
 Notes
-- If the Django service URL differs from `https://matoshree-cyber.onrender.com`, change the
+- If the Django service URL differs from `https://digital-seva-kendra.onrender.com`, change the
   `SITE` constant at the top of the script in `loader/index.html`.
 - `/healthz/` must stay reachable without login and keep its `Access-Control-Allow-Origin`
   header, otherwise the loader cannot read the answer.
 - Someone who opens the Django URL directly (old bookmark, Google result) still gets Render's
   own page. To avoid that entirely, keep the service awake with a free uptime monitor
-  (e.g. UptimeRobot, 5-minute interval) pinging `https://matoshree-cyber.onrender.com/healthz/`.
+  (e.g. UptimeRobot, 5-minute interval) pinging `https://digital-seva-kendra.onrender.com/healthz/`.
   Render gives 750 free instance hours per workspace per month; one always-on service uses
   about 744, so this only fits if it is your only free web service.
 
@@ -203,7 +203,7 @@ The application form records elapsed time from the form GET to a successful subm
 - `Dockerfile` installs PostgreSQL client build tools, Tesseract and Poppler, then runs migrations, collects static assets and starts Gunicorn.
 - `docker-compose.yml` starts Django with PostgreSQL and persistent media volumes. Copy `.env.example` to `.env` before running `docker compose up --build`.
 - `.github/workflows/ci.yml` compiles Python, runs Django checks, checks for migration drift, and runs the test suite on push and pull request.
-- `corematoshree/views/` now splits the former monolithic `views.py` into authentication, public, dashboard, applications, payments, reports, system and shared helper modules. `corematoshree.views` re-exports them to keep the URL configuration stable.
+- `core/views/` now splits the former monolithic `views.py` into authentication, public, dashboard, applications, payments, reports, system and shared helper modules. `core.views` re-exports them to keep the URL configuration stable.
 
 ## Design system: Indian-inspired palette (light + dark)
 
@@ -243,3 +243,10 @@ Official portal links are external references. Applicants should confirm current
 ## Profile images
 
 Customers can add or replace their profile photo from My Profile. JPG, PNG and WebP images are accepted, maximum 5 MB. The profile image is stored through the configured media storage backend.
+
+
+## Rebranding and compatibility
+
+The public identity is now **Digital Seva Kendra** and the selected text-free symbol is stored at `static/images/digital-seva-mark.png`. The Django Python packages are `config` and `core`. The historical Django app label and PostgreSQL Compose identifiers are intentionally retained so existing tables, migrations, local database volumes, encrypted document files and previously issued receipt QR codes continue to work. They are internal compatibility identifiers, not visible brand names.
+
+The Render blueprint now uses `digital-seva-kendra` service names. Before deploying, make sure the corresponding Render service hostname exists and update the Google OAuth redirect URI in the Google Cloud console to match the deployed domain.

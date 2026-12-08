@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}Complete Payment{% endblock %}
-{% block description %}Secure payment for your Matoshree service application.{% endblock %}
+{% block description %}Secure payment for your Digital Seva Kendra service application.{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -96,7 +96,7 @@
    try{
      const r=await fetch("{% url 'create_razorpay_order' %}",{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-CSRFToken':csrf},body:new URLSearchParams({app_id:'{{ application.id }}'})});
      const data=await r.json(); if(data.error) throw new Error(data.error);
-     new Razorpay({key:data.key,amount:data.amount,currency:data.currency,name:"{{ business.business_name|default:'Matoshree'|escapejs }}",description:"Service payment",order_id:data.order_id,handler:function(resp){
+     new Razorpay({key:data.key,amount:data.amount,currency:data.currency,name:"{{ business.business_name|default:'Digital Seva Kendra'|escapejs }}",description:"Service payment",order_id:data.order_id,handler:function(resp){
        const f=document.createElement('form'); f.method='POST'; f.action="{% url 'payment_success' %}?app_id={{ application.id }}";
        Object.entries({...resp,csrfmiddlewaretoken:csrf}).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)});document.body.appendChild(f);f.submit();
      }}).open();

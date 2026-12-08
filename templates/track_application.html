@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Track Your Application | Matoshree Cyber{% endblock %}
-{% block description %}Check the latest Matoshree Cyber application status using your application number and registered phone number.{% endblock %}
+{% block title %}Track Your Application | Digital Seva Kendra{% endblock %}
+{% block description %}Check the latest Digital Seva Kendra application status using your application number and registered phone number.{% endblock %}
 {% block content %}
 <section class="citizen-page">
   <div class="citizen-container">
@@ -17,7 +17,7 @@
           {% csrf_token %}
           <div class="citizen-field">
             <label for="application_number">Application Number <span>अर्ज क्रमांक</span></label>
-            <input id="application_number" class="form-control" name="application_number" required autocomplete="off" placeholder="e.g. MAT-20261129-000123" value="{{ request.POST.application_number|default:'' }}">
+            <input id="application_number" class="form-control" name="application_number" required autocomplete="off" placeholder="e.g. DSK-20261129-000123" value="{{ request.POST.application_number|default:'' }}">
           </div>
           <div class="citizen-field">
             <label for="phone">Registered Phone Number <span>नोंदणीकृत मोबाईल नंबर</span></label>

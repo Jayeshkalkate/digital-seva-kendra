@@ -17,4 +17,4 @@ COPY . .
 RUN mkdir -p /app/logs /app/media
 
 EXPOSE 8000
-CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py collectstatic --noinput && exec gunicorn Matoshree.wsgi:application --workers 2 --timeout 90 --bind 0.0.0.0:8000"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py collectstatic --noinput && exec gunicorn config.wsgi:application --workers 2 --timeout 90 --bind 0.0.0.0:8000"]
