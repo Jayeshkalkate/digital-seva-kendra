@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('corematoshree', '0023_alter_application_utr_number'),
+        ('coredigital-seva-kendra', '0023_alter_application_utr_number'),
     ]
 
     operations = [

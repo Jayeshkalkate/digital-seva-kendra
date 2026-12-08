@@ -201,7 +201,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('document_name', models.CharField(max_length=200, verbose_name='Document Name')),
-                ('service', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='corematoshree.service', verbose_name='Service')),
+                ('service', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='coredigital-seva-kendra.service', verbose_name='Service')),
             ],
             options={
                 'verbose_name': 'Required Document',
@@ -220,7 +220,7 @@ class Migration(migrations.Migration):
                 ('message', models.TextField(blank=True, verbose_name='Message')),
                 ('status', models.CharField(choices=[('Pending', 'Pending'), ('Confirmed', 'Confirmed'), ('Completed', 'Completed'), ('Cancelled', 'Cancelled')], default='Pending', max_length=20, verbose_name='Status')),
                 ('created_at', models.DateTimeField(auto_now_add=True, verbose_name='Created At')),
-                ('service', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='corematoshree.service', verbose_name='Service')),
+                ('service', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='coredigital-seva-kendra.service', verbose_name='Service')),
             ],
             options={
                 'verbose_name': 'Appointment',
@@ -233,7 +233,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('charge', models.DecimalField(decimal_places=2, max_digits=8, verbose_name='Charge')),
-                ('service', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='corematoshree.service', verbose_name='Service')),
+                ('service', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='coredigital-seva-kendra.service', verbose_name='Service')),
             ],
             options={
                 'verbose_name': 'Service Charge',

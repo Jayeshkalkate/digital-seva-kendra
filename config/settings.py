@@ -116,7 +116,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-AUTH_USER_MODEL = 'corematoshree.User'
+AUTH_USER_MODEL = 'coredigital-seva-kendra.User'
 LOGIN_REDIRECT_URL = '/'
 LOGIN_URL = 'login'
 

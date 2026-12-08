@@ -3,13 +3,17 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: matoshree
-      POSTGRES_USER: matoshree
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-matoshree-local-only}
+      POSTGRES_DB: digital-seva-kendra
+      POSTGRES_USER: digital-seva-kendra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-digital-seva-kendra-local-only}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U matoshree -d matoshree"]
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U digital-seva-kendra -d digital-seva-kendra",
+        ]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -20,7 +24,7 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql://matoshree:${POSTGRES_PASSWORD:-matoshree-local-only}@db:5432/matoshree
+      DATABASE_URL: postgresql://digital-seva-kendra:${POSTGRES_PASSWORD:-digital-seva-kendra-local-only}@db:5432/digital-seva-kendra
       DB_SSL: "False"
       ALLOWED_HOSTS: "localhost,127.0.0.1,web"
       DEBUG: "True"

@@ -139,7 +139,7 @@ def appointment_available_slots(request):
 def verify_receipt(request, token):
     payload = None
     # Accept old receipt QR codes while issuing all new codes under the new brand salt.
-    for token_salt in ("digital-seva-receipt-verification", "matoshree-receipt-verification"):
+    for token_salt in ("digital-seva-receipt-verification", "digital-seva-kendra-receipt-verification"):
         try:
             payload = signing.loads(token, salt=token_salt, max_age=60 * 60 * 24 * 365 * 10)
             break

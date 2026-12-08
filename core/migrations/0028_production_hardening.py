@@ -5,7 +5,7 @@ import django.utils.timezone
 
 
 def backfill_application_numbers(apps, schema_editor):
-    Application = apps.get_model('corematoshree', 'Application')
+    Application = apps.get_model('coredigital-seva-kendra', 'Application')
     for app in Application.objects.filter(application_number__isnull=True).order_by('id'):
         created = app.created_at or django.utils.timezone.now()
         app.application_number = f"MAT-{created.strftime('%Y%m%d')}-{app.pk:06d}"
@@ -13,13 +13,13 @@ def backfill_application_numbers(apps, schema_editor):
 
 
 def reverse_application_numbers(apps, schema_editor):
-    Application = apps.get_model('corematoshree', 'Application')
+    Application = apps.get_model('coredigital-seva-kendra', 'Application')
     Application.objects.update(application_number=None)
 
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('corematoshree', '0027_alter_governmentscheme_options_and_more'),
+        ('coredigital-seva-kendra', '0027_alter_governmentscheme_options_and_more'),
     ]
 
     operations = [
@@ -50,7 +50,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddField(
             model_name='documentupload', name='verified_by',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='verified_documents', to='corematoshree.user'),
+            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='verified_documents', to='coredigital-seva-kendra.user'),
         ),
         migrations.CreateModel(
             name='ApplicationStatusHistory',
@@ -60,8 +60,8 @@ class Migration(migrations.Migration):
                 ('new_status', models.CharField(max_length=20)),
                 ('note', models.TextField(blank=True)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('application', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='status_history', to='corematoshree.application')),
-                ('changed_by', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='application_status_changes', to='corematoshree.user')),
+                ('application', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='status_history', to='coredigital-seva-kendra.application')),
+                ('changed_by', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='application_status_changes', to='coredigital-seva-kendra.user')),
             ],
             options={'ordering':['created_at']},
         ),
@@ -73,8 +73,8 @@ class Migration(migrations.Migration):
                 ('message', models.TextField()),
                 ('is_read', models.BooleanField(db_index=True, default=False)),
                 ('created_at', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('application', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='notifications', to='corematoshree.application')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='notifications', to='corematoshree.user')),
+                ('application', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='notifications', to='coredigital-seva-kendra.application')),
+                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='notifications', to='coredigital-seva-kendra.user')),
             ],
             options={'ordering':['-created_at']},
         ),
@@ -88,7 +88,7 @@ class Migration(migrations.Migration):
                 ('details', models.JSONField(blank=True, default=dict)),
                 ('ip_address', models.GenericIPAddressField(blank=True, null=True)),
                 ('created_at', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('actor', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='audit_logs', to='corematoshree.user')),
+                ('actor', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='audit_logs', to='coredigital-seva-kendra.user')),
             ],
             options={'ordering':['-created_at']},
         ),

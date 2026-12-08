@@ -29,7 +29,7 @@ def _fernet() -> Fernet:
         # Domain-separated fallback keeps local installs working and ties the
         # key to the SECRET_KEY, which must be kept stable to preserve files.
         digest = hashlib.sha256(
-            b"Matoshree-Cyber/document-files/v1:" + str(settings.SECRET_KEY).encode("utf-8")
+            b"digital-seva-kendra-Cyber/document-files/v1:" + str(settings.SECRET_KEY).encode("utf-8")
         ).digest()
         key = base64.urlsafe_b64encode(digest)
     try:

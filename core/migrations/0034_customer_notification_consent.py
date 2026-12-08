@@ -3,7 +3,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("corematoshree", "0033_appointment_updated_at"),
+        ("coredigital-seva-kendra", "0033_appointment_updated_at"),
     ]
 
     operations = [

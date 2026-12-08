@@ -3,13 +3,13 @@ from django.utils import timezone
 
 
 def populate_appointment_updated_at(apps, schema_editor):
-    Appointment = apps.get_model("corematoshree", "Appointment")
+    Appointment = apps.get_model("coredigital-seva-kendra", "Appointment")
     Appointment.objects.filter(updated_at__isnull=True).update(updated_at=timezone.now())
 
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("corematoshree", "0032_customer_workflows"),
+        ("coredigital-seva-kendra", "0032_customer_workflows"),
     ]
 
     operations = [

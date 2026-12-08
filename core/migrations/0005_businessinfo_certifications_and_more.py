@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('corematoshree', '0004_application_documentupload'),
+        ('coredigital-seva-kendra', '0004_application_documentupload'),
     ]
 
     operations = [

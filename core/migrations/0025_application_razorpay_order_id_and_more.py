@@ -8,7 +8,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('corematoshree', '0024_announcement_updated_at_service_updated_at'),
+        ('coredigital-seva-kendra', '0024_announcement_updated_at_service_updated_at'),
     ]
 
     operations = [
@@ -60,7 +60,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='documentupload',
             name='application',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='documents', to='corematoshree.application', verbose_name='Application'),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='documents', to='coredigital-seva-kendra.application', verbose_name='Application'),
         ),
         migrations.AlterField(
             model_name='paymentlog',
@@ -70,7 +70,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='paymentlog',
             name='application',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='payment_logs', to='corematoshree.application', verbose_name='Application'),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='payment_logs', to='coredigital-seva-kendra.application', verbose_name='Application'),
         ),
         migrations.AlterField(
             model_name='paymentlog',

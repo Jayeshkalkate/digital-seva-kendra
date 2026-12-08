@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('corematoshree', '0022_alter_application_payment_method'),
+        ('coredigital-seva-kendra', '0022_alter_application_payment_method'),
     ]
 
     operations = [

@@ -3,7 +3,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("corematoshree", "0034_customer_notification_consent"),
+        ("coredigital-seva-kendra", "0034_customer_notification_consent"),
     ]
 
     operations = [

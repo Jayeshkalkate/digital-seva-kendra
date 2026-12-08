@@ -8,7 +8,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ('auth', '0012_alter_user_first_name_max_length'),
-        ('corematoshree', '0006_alter_application_phone_alter_appointment_phone_and_more'),
+        ('coredigital-seva-kendra', '0006_alter_application_phone_alter_appointment_phone_and_more'),
     ]
 
     operations = [

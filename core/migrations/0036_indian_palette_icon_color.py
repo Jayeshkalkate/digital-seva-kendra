@@ -6,14 +6,14 @@ NEW_DEFAULT = "#ff6600"
 
 def recolor_services(apps, schema_editor):
     """Move services that still use the old cyan/blue default to the saffron default."""
-    Service = apps.get_model("corematoshree", "Service")
+    Service = apps.get_model("coredigital-seva-kendra", "Service")
     Service.objects.filter(icon_color__in=OLD_DEFAULTS).update(icon_color=NEW_DEFAULT)
 
 
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("corematoshree", "0035_sms_only_notification_consent_labels"),
+        ("coredigital-seva-kendra", "0035_sms_only_notification_consent_labels"),
     ]
 
     operations = [

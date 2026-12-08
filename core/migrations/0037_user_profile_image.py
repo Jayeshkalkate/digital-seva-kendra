@@ -2,7 +2,7 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-    dependencies = [("corematoshree", "0036_indian_palette_icon_color")]
+    dependencies = [("coredigital-seva-kendra", "0036_indian_palette_icon_color")]
 
     operations = [
         migrations.AddField(

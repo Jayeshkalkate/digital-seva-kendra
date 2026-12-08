@@ -12,5 +12,5 @@ class Command(BaseCommand):
         backup_dir.mkdir(parents=True, exist_ok=True)
         filename = backup_dir / f"backup-{timezone.now().strftime('%Y%m%d-%H%M%S')}.json"
         with filename.open('w', encoding='utf-8') as handle:
-            call_command('dumpdata', 'corematoshree', '--natural-foreign', '--natural-primary', indent=2, stdout=handle)
+            call_command('dumpdata', 'coredigital-seva-kendra', '--natural-foreign', '--natural-primary', indent=2, stdout=handle)
         self.stdout.write(self.style.SUCCESS(f'Backup created: {filename}'))
